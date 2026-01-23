@@ -5,107 +5,42 @@
 This section handles the curtain, lock, and key animations that play when the page loads.
 It also includes the logic for the falling flower animation.
 */
-function startUnlock() {
-    const key = document.getElementById("key");
-    const locker = document.getElementById("locker");
-    const unlockContainer = document.getElementById("unlock-container");
-
-    // Stop floating/bounce animations
-    key.style.animation = "none";
-    locker.style.animation = "none";
-
-    // Move lock & key to center (simulate overlap)
-    locker.style.transform = "translateY(40px)";
-    key.style.transform = "translateY(-65px) translateX(10px)";
-
-    // After reaching center, rotate key
+/* 🕒 Automatic Entry Logic */
+window.onload = function() {
     setTimeout(() => {
-        key.style.transition = "transform 0.8s ease";
-        key.style.transform = "translateY(-65px) translateX(10px) rotate(360deg)";
-    }, 1000);
+        const leftCurtain = document.getElementById("curtain-left");
+        const rightCurtain = document.getElementById("curtain-right");
+        const loader = document.getElementById("unlock-container");
 
-    // Change lock emoji to unlocked
-    setTimeout(() => {
-        locker.innerText = "🔓";
-    }, 1800);
+        // 1. Move curtains first
+        leftCurtain.classList.add("curtain-open-left");
+        rightCurtain.classList.add("curtain-open-right");
 
-    // Curtains open + page visible
-    setTimeout(() => {
-        document.getElementById("curtain-left").style.transform = "translateX(-100%)";
-        document.getElementById("curtain-right").style.transform = "translateX(100%)";
-        unlockContainer.style.display = "none";
-        document.getElementById("chatbot-wrapper").style.display = "block";
-        document.getElementById("main-content").style.display = "block";
-        document.body.style.overflow = "auto";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-
+        // 2. Start fading the universe slowly as curtains move
         setTimeout(() => {
-            createFlowers();
-        }, 2000);
-    }, 2200);
-}
+            loader.style.opacity = "0";
+            loader.style.visibility = "hidden";
 
+            // 3. Show content once fade is almost done
+            setTimeout(() => {
+                loader.style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                document.getElementById("chatbot-wrapper").style.display = "block";
+                document.body.style.overflow = "auto";
+                if (typeof createFlowers === "function") createFlowers();
+            }, 1000);
+        }, 500); // Universe starts fading shortly after curtains start
+    }, 4000);
+};
 
-
-// Handle 'Enter' key press on the password input field
-function handleCurtainKeydown(event) {
-    if (event.key === 'Enter') {
-        startUnlock();
-    }
-}
-
-// Function to create and animate falling flowers
-function createFlowers() {
-    const flowerContainer = document.getElementById("flower-container");
-    flowerContainer.style.display = "block";
-    const starEmojis = ['⭐', '🌟', '✨', '💫', '🌠'];
-    const numFlowers = 30;
-
-    for (let i = 0; i < numFlowers; i++) {
-        const flower = document.createElement("div");
-        flower.classList.add("flower");
-        flower.innerText = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
-
-        // Randomize starting position and animation duration
-        const startLeft = Math.random() * 100;
-        const duration = 2; // Fixed duration of 2 seconds
-        const delay = Math.random() * 0.5; // Shorter delay to make them appear faster
-
-        flower.style.left = `${startLeft}vw`;
-        flower.style.animationDuration = `${duration}s`;
-        flower.style.animationDelay = `${delay}s`;
-
-        flowerContainer.appendChild(flower);
-
-        // Remove the flower after it falls to prevent memory leaks
-        flower.addEventListener('animationend', () => {
-            flower.remove();
-        });
-    }
-    // Fade out the flower container after 2 seconds
-    setTimeout(() => {
-        flowerContainer.style.opacity = 0;
-        setTimeout(() => {
-            flowerContainer.style.display = 'none';
-            flowerContainer.style.opacity = 1; // Reset opacity for next time
-        }, 1000);
-    }, 2000);
-}
-
-
-
-/* NEW: Password visibility toggle function */
-function togglePasswordVisibility(inputId) {
-    const passwordInput = document.getElementById(inputId);
-    const toggleIcon = passwordInput.nextElementSibling; // Get the next sibling, which is the eye icon
-
-    if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
-        toggleIcon.innerText = '🙈'; // Change to a closed eye emoji
-    } else {
-        passwordInput.type = 'password';
-        toggleIcon.innerText = '👁️'; // Change back to an open eye
-    }
+/* 📄 Direct Resume Download (Simplified) */
+function promptDownload() {
+    const link = document.createElement("a");
+    link.href = "resume.pdf"; // Double check: is the file named resume.pdf in your folder?
+    link.download = "Alajingi_Ganesh_Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }
 
 
@@ -502,46 +437,15 @@ It validates the user-entered passkey and triggers the download on success.
 */
 
 // Function to show the resume download prompt
+/* 📄 Direct Resume Download (Simplified) */
 function promptDownload() {
-    document.getElementById("resumePrompt").style.display = "flex";
-    document.getElementById("resumeKey").value = "";
-    document.getElementById("errorMsg").innerText = "";
-    document.getElementById("successTick").style.display = "none";
+    const link = document.createElement("a");
+    link.href = "resume.pdf"; // Double check: is the file named resume.pdf in your folder?
+    link.download = "Alajingi_Ganesh_Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
 }
-
-// Function to close the resume download prompt
-function closePrompt() {
-    document.getElementById("resumePrompt").style.display = "none";
-    document.getElementById("popupBox").classList.remove("shake");
-}
-
-// Function to verify the entered passkey
-function verifyKey() {
-    const key = document.getElementById("resumeKey").value.trim();
-    const correctKey = "cherry#2003";
-    const errorMsg = document.getElementById("errorMsg");
-    const popup = document.getElementById("popupBox");
-
-    if (key === correctKey) {
-        document.getElementById("successTick").style.display = "block";
-        errorMsg.innerText = "";
-
-        setTimeout(() => {
-            const link = document.createElement("a");
-            link.href = "resume.pdf";
-            link.download = "Alajingi_Ganesh_Resume.pdf";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            closePrompt();
-        }, 1000);
-    } else {
-        popup.classList.add("shake");
-        errorMsg.innerText = "❌ Incorrect passkey!";
-        setTimeout(() => popup.classList.remove("shake"), 500);
-    }
-}
-
 
 /* ================================================================= */
 /* === SKILL SECTION MODAL & ANIMATION LOGIC === */

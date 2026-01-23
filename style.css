@@ -16,192 +16,90 @@ body {
 /* Styles for the main unlock container with blur effect */
 /* Unlock container with animated colorful gradient */
 /* Unlock container with animated gradient */
+/* Update the #unlock-container to be a dark universe */
 #unlock-container {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: none;
+    /* Reset the translate from your old code */
     z-index: 25;
-    width: 280px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    padding: 30px;
-    background: linear-gradient(270deg, #ff6a00, #ee0979, #00c6ff, #6a11cb);
-    background-size: 600% 600%;
-    animation: gradientShift 8s ease infinite;
-    border-radius: 20px;
-    backdrop-filter: blur(8px);
-    text-align: center;
-    height: 100vh;
+    background: radial-gradient(circle at center, #1B2735 0%, #090A0F 100%);
+    overflow: hidden;
 }
 
-/* Big centered lock */
-#locker {
-    font-size: 5rem;
-    cursor: pointer;
-    transition: all 1s ease;
-    display: inline-block;
-    position: relative;
+/* Create a "Starfield" effect using a box-shadow trick */
+#unlock-container::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    /* This creates 50 random white stars */
+    box-shadow: 10vw 20vh #fff, 30vw 50vh #fff, 70vw 10vh #fff, 85vw 80vh #fff, 25vw 90vh #fff, 55vw 40vh #fff, 15vw 15vh #fff, 40vw 60vh #fff;
+    animation: starsMoving 100s linear infinite;
 }
 
-/* Key styling */
-#key {
-    font-size: 3rem;
-    cursor: pointer;
-    transition: all 1s ease;
-    display: inline-block;
-    position: relative;
-}
-
-/* Tap message styling */
-.tap-msg {
-    font-size: 2rem;
-    font-weight: bold;
-    cursor: pointer;
-    color: #fff;
-    font-family: "Comic Sans MS", "Poppins", cursive;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7),
-        0 0 20px rgba(255, 0, 255, 0.5);
-    animation: pulseText 1.5s infinite;
-}
-
-/* Background animation */
-@keyframes gradientShift {
-    0% {
-        background-position: 0% 50%;
+@keyframes starsMoving {
+    from {
+        transform: translateY(0);
     }
 
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
+    to {
+        transform: translateY(-100vh);
     }
 }
 
-/* Pulse animation for Tap */
-@keyframes pulseText {
-
-    0%,
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.1);
-        opacity: 0.7;
-    }
+/* Add a glowing loading text */
+#unlock-container::after {
+    content: "";
+    color: #00d2ff;
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px #00d2ff;
+    animation: pulseText 2s infinite;
 }
 
 /* ----------------------------------------------------------------- */
 /* GENERAL ANIMATIONS */
 /* ----------------------------------------------------------------- */
-
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-40px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Hover effect for links */
-a:hover {
-    background-color: #ffd700 !important;
-    color: black !important;
-    transform: scale(1.05);
-    box-shadow: 0 0 15px #ffd700;
-}
-
-@keyframes slideFadeIn {
-    0% {
-        opacity: 0;
-        transform: translateY(-40px) scale(0.95);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* ================================================================= */
-/* === CURTAIN AND UNLOCK ANIMATION === */
-/* ================================================================= */
-
-/* Left curtain styling */
-#curtain-left {
+/* 🌌 Universe Loader Styling */
+#unlock-container {
     position: fixed;
     top: 0;
     left: 0;
-    width: 50vw;
+    width: 100vw;
     height: 100vh;
-    background: url('curtain.jpg') center/cover no-repeat;
-    z-index: 20;
-    transition: transform 2s ease-in-out;
-}
-
-/* Right curtain styling */
-#curtain-right {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 50vw;
-    height: 100vh;
-    background: url('curtain.jpg') center/cover no-repeat;
-    z-index: 20;
-    transition: transform 2s ease-in-out;
-}
-
-/* Unlock container styling (before key animation) */
-#unlock-container {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at center, #00172D 0%, #000000 100%);
     z-index: 25;
-    width: 120px;
-    height: 120px;
-    cursor: pointer;
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    color: #00d2ff;
+    font-family: 'Raleway', sans-serif;
+    transition: opacity 1s ease;
 }
 
-/* Locker emoji styling */
-#locker {
-    font-size: 50px;
+/* 🎭 Curtain Movement Logic */
+.curtain-open-left {
+    transform: translateX(-100%);
 }
 
-/* Key emoji styling and animation */
-#key {
-    font-size: 40px;
-    margin-top: 10px;
-    transition: transform 2s ease, top 2s ease;
-    position: relative;
+.curtain-open-right {
+    transform: translateX(100%);
 }
+/* 🌌 Universe Loader - Smooth Fade */
+#unlock-container {
+    transition: opacity 2s ease, visibility 2s;
+}
+
 
 /* ================================================================= */
 /* === SMART RESUME CHATBOT STYLES === */
@@ -396,9 +294,33 @@ body.dark-mode .chatbot-container {
 /* Container for the video background */
 .navbar-video-container {
     position: relative;
-    height: 200px;
-    /* reduced height */
+    height: 250px;
+    /* Adjusted for better spacing */
     overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Add a semi-transparent overlay to the video area */
+.navbar-video-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    /* Darkens the video slightly */
+    backdrop-filter: blur(4px);
+    /* Blurs the video behind the text */
+    z-index: 1;
+}
+
+/* Ensure your text stays ABOVE the blur */
+.welcome-text-container {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+    /* Makes name "pop" */
 }
 
 /* Video background itself */
@@ -1806,4 +1728,85 @@ footer {
 
 .footer-scroll-btn:hover {
     transform: scale(1.1);
+}
+
+
+/* ================================================================= */
+/* === RESPONSIVE LAYOUT (All Screens) === */
+/* ================================================================= */
+
+/* For Tablets and smaller Laptops */
+@media (max-width: 1024px) {
+    .projects-container {
+        gap: 20px;
+    }
+
+    .project-box {
+        width: 350px;
+        height: 260px;
+    }
+
+    .grid-skills {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* For Mobile Phones */
+
+@media (max-width: 600px) {
+    .welcome-text-container h1 {
+        font-size: 22px;
+        padding: 0 10px;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .project-box {
+        width: 90vw;
+        height: 220px;
+    }
+
+    .grid-skills {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stack skills vertically */
+    .profile-pic {
+        width: 180px;
+        height: 180px;
+    }
+
+    .about-section p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    #unlock-container {
+        padding: 20px;
+    }
+
+    .loader-content h2 {
+        font-size: 1.5rem; /* Smaller for phones */
+        letter-spacing: 2px;
+        white-space: normal; /* Allows text to wrap to 2 lines */
+        width: 100%;
+    }
+}
+
+/* Ensure the video background doesn't distort */
+.video-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

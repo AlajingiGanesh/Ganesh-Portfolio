@@ -21,9 +21,9 @@
     <div id="curtain-right"></div>
 
 <div id="unlock-container">
-    <div id="locker" tabindex="0" onclick="startUnlock()">🔒</div>
-    <div class="tap-msg" onclick="startUnlock()">Tap</div>
-    <div id="key" onclick="startUnlock()">🗝️</div>
+    <div class="loader-content">
+        <h2 style="letter-spacing: 8px; animation: pulse 2s infinite;"></h2>
+    </div>
 </div>
 
 
@@ -56,7 +56,7 @@
 
             <div class="welcome-text-container">
                 <h1>
-                    Welcome to <span>Alajingi Ganesh</span> Portfolio Website
+                    Welcome to <span>Alajingi Ganesh</span> Portfolio
                 </h1>
             </div>
         </div>
@@ -68,21 +68,10 @@
             <a href="#certificate">Certificates</a>
             <a href="#education">Education</a>
             <a href="#Contact">Contact Me</a>
-            <a href="#" onclick="promptDownload()">🔐 Download Resume</a>
+            <a href="#" onclick="promptDownload()"> Download Resume</a>
         </nav>
     </div>
 
-    <div id="resumePrompt" class="resume-prompt">
-        <div id="popupBox" class="popup-box">
-            <h3>🔐 Enter Passkey to Download Resume</h3>
-            <input type="password" id="resumeKey" placeholder="Enter passkey..." />
-            <br>
-            <button onclick="verifyKey()">Submit</button>
-            <button onclick="closePrompt()">Cancel</button>
-            <div id="errorMsg" class="error-msg"></div>
-            <div id="successTick">✅</div>
-        </div>
-    </div>
 
     <section id="Myself" class="about-section">
         <div class="bg-glow"></div>
