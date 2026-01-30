@@ -498,30 +498,38 @@ This section controls the interactive notebook popups for the projects.
 It handles opening, closing, and navigating through the pages of each notebook.
 */
 
-let currentPages = { pages1: 0, pages2: 0 };
+let currentPages = {};
 
-// Function to open a specific notebook
 function openNotebook(id) {
     document.getElementById(id).style.display = 'block';
+    const pagesDiv = document.querySelector(`#${id} .pages`);
+    currentPages[pagesDiv.id] = 0;
+    pagesDiv.style.transform = 'translateX(0)';
 }
 
-// Function to close a notebook and reset its page
 function closeNotebook(id) {
     document.getElementById(id).style.display = 'none';
-    const pageContainerId = id === 'notebook1' ? 'pages1' : 'pages2';
-    currentPages[pageContainerId] = 0;
-    document.getElementById(pageContainerId).style.transform = 'translateX(0)';
 }
 
-// Function to change the page in a notebook
 function changePage(containerId, step) {
     const container = document.getElementById(containerId);
     const pages = container.querySelectorAll('.notebook-page');
+
+    if (!(containerId in currentPages))
+        currentPages[containerId] = 0;
+
     currentPages[containerId] += step;
-    if (currentPages[containerId] < 0) currentPages[containerId] = 0;
-    if (currentPages[containerId] >= pages.length) currentPages[containerId] = pages.length - 1;
-    container.style.transform = `translateX(-${currentPages[containerId] * 100}%)`;
+
+    if (currentPages[containerId] < 0)
+        currentPages[containerId] = 0;
+
+    if (currentPages[containerId] >= pages.length)
+        currentPages[containerId] = pages.length - 1;
+
+    container.style.transform =
+        `translateX(-${currentPages[containerId] * 100}%)`;
 }
+
 
 
 /* ================================================================= */

@@ -171,6 +171,15 @@
                 <div class="project-title">E-commerce Project</div>
             </div>
             <div>
+                <div class="project-box" onclick="openNotebook('notebook3')" style="background-image: url('ai-resume.png');">
+                    <a href="https://alajingiganesh.github.io/AI-Resume-Analyzer/" target="_blank" class="project-link"
+                        onclick="event.stopPropagation();">
+                        🔗
+                    </a>
+                </div>
+                <div class="project-title">AI Resume Analyzer</div>
+            </div>
+            <div>
                 <div class="project-box" onclick="openNotebook('notebook2')"
                     style="background-image: url('expense tracker.jpg');">
                     <a href="https://drive.google.com/drive/folders/1T2NLsAJ7xBF0aM9E6vbG2zvdA1V9wuky?usp=sharing"
@@ -303,6 +312,122 @@
         </div>
         <button class="prev-btn" onclick="changePage('pages1', -1)">Prev</button>
         <button class="next-btn" onclick="changePage('pages1', 1)">Next</button>
+    </div>
+
+    <div id="notebook3" class="notebook">
+        <div class="close-btn" onclick="closeNotebook('notebook3')">✖</div>
+        <div class="pages" id="pages3">
+
+            <!-- Page 1 -->
+            <div class="notebook-page">
+                <h1>AI Resume Analyzer</h1>
+                <h2>🧭 Objective</h2>
+                <ul class="project-list">
+                    <li>Build an intelligent AI-based platform to analyze resumes.</li>
+                    <li>Extract key skills, experience, and strengths from PDF resumes.</li>
+                    <li>Provide ATS-friendly resume feedback.</li>
+                    <li>Generate improved resume versions using AI.</li>
+                    <li>Suggest personalized skill roadmaps.</li>
+                    <li>Simulate mock interviews with scoring.</li>
+                    <li>Help students prepare for real job interviews.</li>
+                    <li>Provide chatbot assistant for career guidance.</li>
+                    <li>Allow users to download analyzed results as PDF.</li>
+                    <li>Store interview history for future review.</li>
+                </ul>
+            </div>
+
+            <!-- Page 2 -->
+            <div class="notebook-page">
+                <h2>🧩 Features</h2>
+                <ul class="project-list">
+                    <li><strong>PDF Resume Upload</strong></li>
+                    <li><strong>AI Resume Analysis</strong></li>
+                    <li><strong>Resume Rewrite (AI Improved)</strong></li>
+                    <li><strong>Skill Roadmap Generator</strong></li>
+                    <li><strong>Mock Interview System</strong></li>
+                    <li><strong>Interview Scoring</strong></li>
+                    <li><strong>History Tracking</strong></li>
+                    <li><strong>PDF Export</strong></li>
+                    <li><strong>AI Chatbot (Jarvis)</strong></li>
+                    <li><strong>Glassmorphism UI</strong></li>
+                </ul>
+            </div>
+
+            <!-- Page 3 -->
+            <div class="notebook-page">
+                <h2>🛠 Tools & Technologies</h2>
+                <ul class="project-list">
+                    <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+                    <li><strong>Backend:</strong> FastAPI (Python)</li>
+                    <li><strong>AI:</strong> Groq LLM</li>
+                    <li><strong>PDF:</strong> pdfplumber</li>
+                    <li><strong>Auth:</strong> JWT</li>
+                    <li><strong>Deployment:</strong> Render</li>
+                    <li><strong>Version Control:</strong> Git & GitHub</li>
+                    <li><strong>Editor:</strong> VS Code</li>
+                </ul>
+            </div>
+
+            <!-- Page 4 -->
+            <div class="notebook-page">
+                <h2>✅ Functional Requirements</h2>
+                <ul class="project-list">
+                    <li>Upload resume in PDF format.</li>
+                    <li>Extract resume content.</li>
+                    <li>Send data to AI model.</li>
+                    <li>Display analysis results.</li>
+                    <li>Generate rewritten resume.</li>
+                    <li>Conduct AI interview.</li>
+                    <li>Calculate interview score.</li>
+                    <li>Store results.</li>
+                    <li>Allow PDF download.</li>
+                </ul>
+            </div>
+
+            <!-- Page 5 -->
+            <div class="notebook-page">
+                <h2>⚙ Non-Functional Requirements</h2>
+                <ul class="project-list">
+                    <li>Fast response time.</li>
+                    <li>Simple UI.</li>
+                    <li>Mobile friendly.</li>
+                    <li>Secure token-based auth.</li>
+                    <li>High availability.</li>
+                    <li>Scalable backend.</li>
+                    <li>Readable modular code.</li>
+                </ul>
+            </div>
+
+            <!-- Page 6 -->
+            <div class="notebook-page">
+                <h2>⚠ Limitations</h2>
+                <ul class="project-list">
+                    <li>Depends on AI accuracy.</li>
+                    <li>No live recruiter feedback.</li>
+                    <li>Interview limited to text.</li>
+                    <li>No video interview yet.</li>
+                    <li>No real company database.</li>
+                </ul>
+            </div>
+
+            <!-- Page 7 -->
+            <div class="notebook-page">
+                <h2>Ai chatbot & Architecture</h2>
+                <img src="ai-uml.png" class="notebook-image">
+                <img src="ai-architecture.png" class="notebook-image">
+            </div>
+
+            <!-- Page 8 -->
+            <div class="notebook-page">
+                <h2>Website Screenshots</h2>
+                <img src="ai-home.png" class="notebook-image">
+                <img src="ai-interview.png" class="notebook-image">
+            </div>
+
+        </div>
+
+        <button class="prev-btn" onclick="changePage('pages3', -1)">Prev</button>
+        <button class="next-btn" onclick="changePage('pages3', 1)">Next</button>
     </div>
 
     <div id="notebook2" class="notebook">
