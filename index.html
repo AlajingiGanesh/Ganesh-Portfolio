@@ -69,6 +69,7 @@
             <a href="#education">Education</a>
             <a href="#Contact">Contact Me</a>
             <a href="#" onclick="promptDownload()"> Download Resume</a>
+            <a href="#" onclick="openDocuments()">Personal Docs 🔒</a>
         </nav>
     </div>
 
@@ -169,6 +170,19 @@
                     </a>
                 </div>
                 <div class="project-title">E-commerce Project</div>
+            </div>
+            <div>
+                <div class="project-box" onclick="openNotebook('notebook4')" style="background-image: url('finalyearproject.png');">
+                    <a href="YOUR_FINAL_YEAR_PROJECT_LINK" target="_blank" class="project-link" onclick="event.stopPropagation();">
+                        🔗
+                    </a>
+                </div>
+                <div class="project-title">
+                    Calorie Estimation <br>
+                    <span style="font-size: 14px; color: #ccc;">
+                        (Final Year Project)
+                    </span>
+                </div>
             </div>
             <div>
                 <div class="project-box" onclick="openNotebook('notebook3')" style="background-image: url('ai-resume.png');">
@@ -312,6 +326,323 @@
         </div>
         <button class="prev-btn" onclick="changePage('pages1', -1)">Prev</button>
         <button class="next-btn" onclick="changePage('pages1', 1)">Next</button>
+    </div>
+
+
+    <!-- NOTEBOOK -->
+    <div id="notebook4" class="notebook">
+
+        <div class="close-btn" onclick="closeNotebook('notebook4')">
+            ✖
+        </div>
+
+        <div class="pages" id="pages4">
+
+            <!-- PAGE 1 -->
+            <div class="notebook-page">
+
+                <h1>
+                    Deep Learning Based Smart Dietary Analysis System
+                </h1>
+                <h2>🧭 Objective</h2>
+                <ul class="project-list">
+                    <li>
+                        Develop an automated AI-based food recognition and calorie estimation system.
+                    </li>
+                    <li>
+                        Reduce manual calorie tracking and dietary monitoring efforts.
+                    </li>
+
+                    <li>
+                        Use EfficientNet deep learning model for accurate food classification.
+                    </li>
+
+                    <li>
+                        Support nutrition mapping and calorie prediction using food images.
+                    </li>
+
+                    <li>
+                        Handle real-world food image variations like lighting and food overlap.
+                    </li>
+
+                    <li>
+                        Provide real-time smart dietary analysis and monitoring.
+                    </li>
+
+                    <li>
+                        Create an end-to-end automated pipeline for food recognition.
+                    </li>
+
+                    <li>
+                        Support future healthcare and fitness monitoring applications.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PAGE 2 -->
+            <div class="notebook-page">
+
+                <h2>🧩 Technologies & Modules Used</h2>
+
+                <ul class="project-list">
+
+                    <li>
+                        <strong>Frontend:</strong>
+                        Streamlit used for interactive web interface and dashboard.
+                    </li>
+
+                    <li>
+                        <strong>Programming Language:</strong>
+                        Python used for backend processing and AI integration.
+                    </li>
+
+                    <li>
+                        <strong>Deep Learning:</strong>
+                        EfficientNet CNN model used for food classification.
+                    </li>
+
+                    <li>
+                        <strong>Machine Learning Framework:</strong>
+                        TensorFlow and Keras used for model training.
+                    </li>
+
+                    <li>
+                        <strong>Image Processing:</strong>
+                        OpenCV used for preprocessing uploaded food images.
+                    </li>
+
+                    <li>
+                        <strong>Dataset:</strong>
+                        Food-101 dataset with 101 classes and 101,000 images.
+                    </li>
+
+                    <li>
+                        <strong>Nutrition Mapping:</strong>
+                        Calorie database used for food nutrition analysis.
+                    </li>
+
+                    <li>
+                        <strong>Data Augmentation:</strong>
+                        Rotation, flipping, zooming, and cropping techniques used.
+                    </li>
+
+                    <li>
+                        <strong>Model Evaluation:</strong>
+                        Accuracy curves, confusion matrix, precision-recall analysis.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PAGE 3 -->
+            <div class="notebook-page">
+
+                <h2>✅ Functional Requirements</h2>
+
+                <ul class="project-list">
+
+                    <li>
+                        Upload food images through Streamlit interface.
+                    </li>
+
+                    <li>
+                        Perform food image preprocessing automatically.
+                    </li>
+
+                    <li>
+                        Detect and classify food items using EfficientNet.
+                    </li>
+
+                    <li>
+                        Estimate calorie values automatically.
+                    </li>
+
+                    <li>
+                        Provide nutrition mapping and dietary analysis.
+                    </li>
+
+                    <li>
+                        Generate real-time prediction results.
+                    </li>
+
+                    <li>
+                        Handle multiple food items from a single image.
+                    </li>
+
+                    <li>
+                        Display user-friendly food analysis dashboard.
+                    </li>
+
+                </ul>
+
+
+                <h2>✅ Non-Functional Requirements</h2>
+
+                <ul class="project-list">
+
+                    <li>
+                        Fast and efficient real-time processing.
+                    </li>
+
+                    <li>
+                        High classification accuracy using deep learning.
+                    </li>
+
+                    <li>
+                        Responsive and simple user interface.
+                    </li>
+
+                    <li>
+                        Scalable architecture for future deployment.
+                    </li>
+
+                    <li>
+                        Reliable performance on real-world food images.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PAGE 4 -->
+            <div class="notebook-page">
+
+                <h2>📊 Experiments & Results</h2>
+
+                <ul class="project-list">
+
+                    <li>
+                        Model trained using Food-101 dataset.
+                    </li>
+
+                    <li>
+                        Dataset contains 101 classes and 101,000 food images.
+                    </li>
+
+                    <li>
+                        Training completed with stable convergence and validation performance.
+                    </li>
+
+                    <li>
+                        Achieved 87.6% test accuracy using EfficientNet model.
+                    </li>
+
+                    <li>
+                        Confusion matrix showed strong food classification capability.
+                    </li>
+
+                    <li>
+                        Precision-recall analysis performed for weakest and strongest classes.
+                    </li>
+
+                    <li>
+                        Proposed model outperformed traditional CNN and MobileNet approaches.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PAGE 5 -->
+            <div class="notebook-page">
+
+                <h2>📈 Architecture & Analysis</h2>
+
+                <img src="final2.jpg" alt="System Architecture" class="notebook-image" />
+
+                <img src="final3.jpg" alt="EfficientNet Training Analysis" class="notebook-image" />
+
+            </div>
+
+            <!-- PAGE 6 -->
+            <div class="notebook-page">
+
+                <h2>🖼️ Project Screenshots</h2>
+
+                <img src="final4.jpg" alt="Food Upload Interface" class="notebook-image" />
+
+                <img src="final5.jpg" alt="Calorie Estimation Result" class="notebook-image" />
+
+                <img src="final6.jpg" alt="Diet Recommendation" class="notebook-image" />
+
+            </div>
+
+            <!-- PAGE 7 -->
+            <div class="notebook-page">
+
+                <h2>⚠️ Limitations</h2>
+
+                <ul class="project-list">
+
+                    <li>
+                        Complex mixed foods may reduce prediction accuracy.
+                    </li>
+
+                    <li>
+                        Portion size estimation is challenging from single images.
+                    </li>
+
+                    <li>
+                        Lighting and camera angles affect image quality.
+                    </li>
+
+                    <li>
+                        Some regional food classes may not exist in dataset.
+                    </li>
+
+                    <li>
+                        High computational power required for training.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- PAGE 8 -->
+            <div class="notebook-page">
+
+                <h2>🚀 Future Scope</h2>
+
+                <ul class="project-list">
+
+                    <li>
+                        Real-time mobile deployment using lightweight AI models.
+                    </li>
+
+                    <li>
+                        Personalized diet recommendations and fitness tracking.
+                    </li>
+
+                    <li>
+                        Integration with healthcare monitoring systems.
+                    </li>
+
+                    <li>
+                        Improved portion size estimation using depth analysis.
+                    </li>
+
+                    <li>
+                        Deployment for real-world dietary and nutrition applications.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <button class="prev-btn" onclick="changePage('pages4', -1)">
+            Prev
+        </button>
+
+        <button class="next-btn" onclick="changePage('pages4', 1)">
+            Next
+        </button>
+
     </div>
 
     <div id="notebook3" class="notebook">
@@ -634,6 +965,90 @@
     </footer>
 
     <script src="script.js"></script>
+
+
+    <!-- PERSONAL DOCUMENTS POPUP -->
+    <div id="docPopup" class="popup">
+
+        <div class="popup-content">
+
+            <span class="close-btn" onclick="closeDocuments()">&times;</span>
+
+            <h2>Personal Documents</h2>
+
+            <button onclick="openDoc('documents/Aadhar.pdf')">Aadhar Card</button>
+
+            <button onclick="openDoc('documents/10th.pdf')">10th Certificate</button>
+
+            <button onclick="openDoc('documents/12th.pdf')">Intermediate Certificate</button>
+
+            <button onclick="openDoc('documents/bank passbook.pdf')">Bank Passbook</button>
+
+            <button onclick="openDoc('documents/caste_certificate.pdf')">Caste Certificate</button>
+
+            <button onclick="openDoc('documents/income certificate.pdf')">Income Certificate</button>
+
+            <button onclick="openDoc('documents/medical.pdf')">Medical Certificate</button>
+
+            <button onclick="openDoc('documents/sign.pdf')">Signature</button>
+
+            <button onclick="openDoc('documents/atm and pan.pdf')">ATM and PAN Cards</button>
+
+        </div>
+
+    </div>
+
+    <div id="customAlert" class="custom-alert">
+
+        <div class="custom-alert-box">
+
+            <h2>Please Verify Ganesh</h2>
+
+            <p>Wrong Password!</p>
+
+            <button onclick="closeAlert()">OK</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function openDocuments() {
+
+            let password = prompt("Enter Password");
+
+            if (password === "JMTGN") {
+
+                document.getElementById("docPopup").style.display = "flex";
+
+            }
+            else {
+
+                document.getElementById("customAlert").style.display = "flex";
+
+            }
+        }
+
+        function closeDocuments() {
+
+            document.getElementById("docPopup").style.display = "none";
+
+        }
+
+        function openDoc(filePath) {
+
+            window.open(filePath, "_blank");
+
+        }
+
+        function closeAlert() {
+
+                document.getElementById("customAlert").style.display = "none";
+
+            }
+
+    </script>
 
 </body>
 

@@ -323,6 +323,7 @@ body.dark-mode .chatbot-container {
     /* Makes name "pop" */
 }
 
+
 /* Video background itself */
 .video-bg {
     position: absolute;
@@ -1809,4 +1810,100 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+
+/*Documents uploading section*/
+
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup-content {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    position: relative;
+}
+
+.popup-content h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.popup-content button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background: cyan;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.popup-content button:hover {
+    background: white;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.custom-alert {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.custom-alert-box {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 320px;
+}
+
+.custom-alert-box h2 {
+    color: cyan;
+    margin-bottom: 10px;
+}
+
+.custom-alert-box p {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.custom-alert-box button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    background: cyan;
+    cursor: pointer;
+    font-weight: bold;
 }
