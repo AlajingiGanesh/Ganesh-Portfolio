@@ -1,1517 +1,1143 @@
 <!DOCTYPE html>
+
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="download.jpeg" />
-    <title>Ganesh Portfolio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="download.jpeg" rel="icon" type="image/png"/>
+<meta content="Alajingi Ganesh — Computer Science graduate, software developer and AI project builder. Explore projects, skills, internships and achievements." name="description"/>
+<meta content="Alajingi Ganesh, Software Developer, Python, SQL, Generative AI, FastAPI, Portfolio" name="keywords"/>
+<meta content="Alajingi Ganesh" name="author"/>
+<meta content="#080d18" name="theme-color"/>
+<meta name="color-scheme" content="dark"/>
+<meta content="Alajingi Ganesh | Developer Portfolio" property="og:title"/>
+<meta content="Explore my projects, skills, internships and journey in software development and AI." property="og:description"/>
+<meta content="website" property="og:type"/>
+<title>Alajingi Ganesh | Developer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="style.css?v=20261220" rel="stylesheet"/>
+<link href="enhancements.css?v=20261220" rel="stylesheet"/>
 </head>
-
-<body>
-
-    <div id="curtain-left"></div>
-    <div id="curtain-right"></div>
-
-<div id="unlock-container">
-    <div class="loader-content">
-        <h2 style="letter-spacing: 8px; animation: pulse 2s infinite;"></h2>
-    </div>
+<body class="dark-mode">
+<div id="curtain-left"></div>
+<div id="curtain-right"></div>
+<div aria-hidden="true" id="intro-edge-light"></div>
+<div aria-label="Welcome to my portfolio" id="unlock-container">
+<div class="loader-content intro-content">
+<p class="intro-kicker">WELCOME TO MY DIGITAL SPACE</p>
+<h1 class="intro-name">Alajingi <span>Ganesh</span></h1>
+<p class="intro-caption">Developer · Creator · Lifelong Learner</p>
+<div aria-hidden="true" class="intro-loader"><span></span></div>
 </div>
-
-
-
-
-    <div id="flower-container"></div>
-
-    <div id="chatbot-wrapper" style="display: none;">
-        <button id="smartBtn" onclick="openChatbot()">Smart Search 💡</button>
-        <div class="chatbot-container" id="chatbox">
-            <div class="chat-header">
-                Resume Chatbot
-                <button id="toggleTheme" title="Toggle theme">🌙</button>
-                <button class="chat-close" onclick="closeChatbot()">×</button>
-            </div>
-            <div class="chat-body" id="chat"></div>
-            <div class="chat-input">
-                <input type="text" id="question" placeholder="Ask anything..." disabled />
-                <button onclick="askQuestion()" id="askBtn" disabled>Ask</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="main-content" style="display: none;">
-        <div class="navbar-video-container">
-            <video autoplay muted loop playsinline class="video-bg">
-                <source src="namebg.mp4" type="video/mp4">
+</div>
+<div id="flower-container"></div>
+<div id="chatbot-wrapper" style="display: none;">
+<button id="smartBtn" onclick="openChatbot()">Ask About Me ✨</button>
+<div aria-hidden="true" class="chat-smoke" id="chatSmoke"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="chatbot-container" id="chatbox">
+<div class="chat-header"><span>🍒 Cherry — Ganesh’s Assistant</span><button aria-label="Close Cherry chatbot" class="chat-close" onclick="closeChatbot()">×</button></div>
+<div class="chat-body" id="chat"></div>
+<div class="chat-input">
+<input disabled="" id="question" placeholder="Ask Cherry about Ganesh, projects, skills or links…" type="text"/>
+<button disabled="" id="askBtn" onclick="askQuestion()">Send</button>
+</div>
+</div>
+</div>
+<div id="main-content" style="display: none;">
+<div class="navbar-video-container" id="home">
+<video autoplay="" class="video-bg" loop="" muted="" playsinline="" preload="metadata">
+<source src="namebg.mp4" type="video/mp4"/>
                 Your browser does not support the video tag.
             </video>
-
-            <div class="welcome-text-container">
-                <h1>
-                    Welcome to <span>Alajingi Ganesh</span> Portfolio
-                </h1>
-            </div>
-        </div>
-
-        <nav class="nav-links">
-            <a href="#Myself">Myself</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#certificate">Certificates</a>
-            <a href="#education">Education</a>
-            <a href="#Contact">Contact Me</a>
-            <a href="#" onclick="promptDownload()"> Download Resume</a>
-            <a href="#" onclick="openDocuments()">Personal Docs 🔒</a>
-        </nav>
-    </div>
-
-
-    <section id="Myself" class="about-section">
-        <div class="bg-glow"></div>
-        <div class="about-content">
-            <div class="profile-pic">
-                <img src="ganesh linkdin 1.png" alt="Ganesh">
-            </div>
-            <h2>👋 Hey there!</h2>
-            <p>
-                I'm <strong>Alajingi Ganesh</strong>, a Computer Science undergraduate at IIIT Trichy.<br><br>
-                A quick learner, passionate coder, and innovative thinker — I enjoy building meaningful solutions that
-                combine design and logic.<br><br>
-                Proud member of <strong>GDSC</strong> and <strong>Carrom Club Coordinator</strong>, I'm always eager to
-                learn, lead, and grow.
-            </p>
-        </div>
-    </section>
-
-    <section id="skills" class="skills-section">
-        <h1 class="skills-heading">Ganesh's Skill World 🌐</h1>
-
-        <div class="grid-skills">
-            <div class="skill-box"
-                onclick="openModal('Python', 'Advanced level. Used in data analysis and automation.', event)">Python
-            </div>
-            <div class="skill-box"
-                onclick="openModal('C++, C, Java', 'Basic understanding for academic use and OOP concepts.', event)">
-                C++, C,
-                Java</div>
-            <div class="skill-box" onclick="openModal('HTML', 'Expert in HTML5. Semantic, accessible code.', event)">
-                HTML
-            </div>
-            <div class="skill-box" onclick="openModal('CSS', 'Mastered Flexbox, Grid, animations.', event)">CSS</div>
-            <div class="skill-box"
-                onclick="openModal('JavaScript', 'Used for frontend interactivity and logic.', event)">
-                JavaScript</div>
-            <div class="skill-box" onclick="openModal('Bootstrap', 'Responsive UI design using Bootstrap 5.', event)">
-                Bootstrap</div>
-            <div class="skill-box" onclick="openModal('MySQL', 'Used for relational DBMS and CRUD operations.', event)">
-                MySQL</div>
-            <div class="skill-box" onclick="openModal('SQL', 'Good at writing complex queries and joins.', event)">SQL
-            </div>
-            <div class="skill-box" onclick="openModal('MS Word', 'Used for documentation and reports.', event)">MS Word
-            </div>
-            <div class="skill-box" onclick="openModal('Excel', 'Used for data entry and formatting.', event)">Excel
-            </div>
-            <div class="skill-box"
-                onclick="openModal('Windows', 'Daily use. Comfortable with system operations.', event)">
-                Windows</div>
-            <div class="skill-box" onclick="openModal('Linux', 'Basic terminal knowledge. Used Ubuntu/Debian.', event)">
-                Linux</div>
-
-            <div class="skill-box more-btn" onclick="openSkillPopup()">+ More</div>
-        </div>
-
-        <div class="modal" id="skillModal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal()">&times;</span>
-                <h2 id="modal-title">Skill Title</h2>
-                <p id="modal-description">Skill Description</p>
-            </div>
-        </div>
-
-        <div id="skills-popup" class="skills-popup">
-            <div class="skills-popup-content">
-                <span class="close-popup" onclick="closeSkillPopup()">&times;</span>
-                <h2>All Skills</h2>
-                <div class="skills-popup-grid">
-                    <div class="skill-box">Python</div>
-                    <div class="skill-box">C++, C, Java</div>
-                    <div class="skill-box">HTML</div>
-                    <div class="skill-box">CSS</div>
-                    <div class="skill-box">JavaScript</div>
-                    <div class="skill-box">Bootstrap</div>
-                    <div class="skill-box">MySQL</div>
-                    <div class="skill-box">SQL</div>
-                    <div class="skill-box">MS Word</div>
-                    <div class="skill-box">Excel</div>
-                    <div class="skill-box">Windows</div>
-                    <div class="skill-box">Linux</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="projects-section">
-        <h1 class="project-heading">My Projects</h1>
-        <div class="projects-container">
-            <div>
-                <div class="project-box" onclick="openNotebook('notebook1')"
-                    style="background-image: url('ecommerce.jpg');">
-                    <a href="https://alajingiganesh.github.io/ecommerce-website/" target="_blank" class="project-link"
-                        onclick="event.stopPropagation();">
+<div class="welcome-text-container">
+<h1>Alajingi Ganesh</h1>
+<p class="hero-tagline">Software Engineer | Full-Stack Developer | AI &amp; Data Enthusiast</p>
+</div>
+</div>
+<nav aria-label="Main navigation" class="nav-links"><a href="#home">Home</a>
+<a href="#Myself">About Me</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#internships">Internships</a>
+<a href="#achievements">Leadership</a>
+<a href="#certificate">Certificates</a>
+<a href="#education">Education</a>
+<a href="#Contact">Contact Me</a>
+<a download="Alajingi_Ganesh_Resume.pdf" href="resume.pdf">Download Resume</a>
+</nav>
+<div aria-label="Circular mobile navigation" class="mobile-wheel" id="mobileWheel">
+<button aria-expanded="false" aria-label="Open circular navigation" class="wheel-toggle" id="wheelToggle" type="button">☰</button>
+<nav aria-label="Quick navigation" class="wheel-menu" id="wheelMenu"><a href="#home" style="--wheel-index:0">Home</a>
+<a href="#Myself" style="--wheel-index:1">About</a>
+<a href="#skills" style="--wheel-index:2">Skills</a>
+<a href="#projects" style="--wheel-index:3">Projects</a>
+<a href="#internships" style="--wheel-index:4">Internships</a>
+<a href="#achievements" style="--wheel-index:5">Leadership</a>
+<a href="#certificate" style="--wheel-index:6">Certificates</a>
+<a href="#education" style="--wheel-index:7">Education</a>
+<a href="#Contact" style="--wheel-index:8">Contact</a></nav>
+</div>
+</div>
+<section class="about-section" id="Myself">
+<div class="bg-glow"></div>
+<div class="about-content">
+<div class="profile-pic">
+<img alt="Ganesh" decoding="async" loading="lazy" src="profile_pic.png"/>
+</div>
+<h2><span class="hello-wave">👋</span> Hey there!</h2>
+<p>I'm <strong>Alajingi Ganesh</strong>, a Computer Science and Engineering graduate from <strong>IIIT Tiruchirappalli (2022–2026)</strong>, passionate about software development, problem-solving and emerging technologies.</p>
+<p>I enjoy building practical applications, developing backend solutions using Python and FastAPI, working with databases and exploring AI/ML and Generative AI. Through my internship and academic and personal projects, I've gained hands-on experience in web development, data analysis, machine learning and building AI-powered applications.</p>
+<p>Beyond technology, I've actively participated in campus activities, including coordinating the Carrom Club and taking part in student innovation challenges. I'm always eager to learn, experiment with new technologies and turn ideas into meaningful solutions.</p>
+<p><strong>Currently exploring opportunities in Software Engineering, Full-Stack Development, AI/ML and Data Analytics, where I can contribute, learn and grow as a developer.</strong></p>
+</div>
+</section>
+<section class="skills-section" id="skills">
+<h1 class="skills-heading">Technical Skills &amp; Strengths</h1>
+<p class="skills-intro">Technologies and strengths developed through my projects and experience.</p>
+<div class="skills-legend" aria-label="Highlighted skill groups">
+<span><i class="skill-legend-key core"></i>Core technical skills</span>
+<span><i class="skill-legend-key ai-data"></i>AI &amp; data focus</span>
+</div>
+<div class="skills-categories">
+<article class="skill-category">
+<h2><span class="skill-category-number">01</span>Programming Languages</h2>
+<ul class="skill-list">
+<li class="skill-chip core">Python</li><li class="skill-chip core">SQL</li><li class="skill-chip">C</li><li class="skill-chip">C++ (Basics)</li><li class="skill-chip">JavaScript (Basics)</li>
+</ul>
+</article>
+<article class="skill-category">
+<h2><span class="skill-category-number">02</span>Software &amp; Web Development</h2>
+<ul class="skill-list">
+<li class="skill-chip core">FastAPI</li><li class="skill-chip core">REST API Development</li><li class="skill-chip core">HTML</li><li class="skill-chip core">CSS</li><li class="skill-chip">Responsive Web Design</li><li class="skill-chip">API Integration</li><li class="skill-chip">JSON</li><li class="skill-chip">JWT Authentication</li>
+</ul>
+</article>
+<article class="skill-category">
+<h2><span class="skill-category-number">03</span>Database Management</h2>
+<ul class="skill-list">
+<li class="skill-chip core">MySQL</li><li class="skill-chip core">MongoDB</li><li class="skill-chip">JSON-based Data Storage</li>
+</ul>
+</article>
+<article class="skill-category">
+<h2><span class="skill-category-number">04</span>AI &amp; Machine Learning</h2>
+<ul class="skill-list">
+<li class="skill-chip ai-data">Machine Learning</li><li class="skill-chip ai-data">Deep Learning</li><li class="skill-chip ai-data">Generative AI</li><li class="skill-chip ai-data">Large Language Models (LLMs)</li><li class="skill-chip ai-data">Prompt Engineering</li><li class="skill-chip">Natural Language Processing (NLP)</li><li class="skill-chip">Computer Vision</li><li class="skill-chip ai-data">PyTorch</li><li class="skill-chip ai-data">OpenCV</li><li class="skill-chip">Scikit-learn</li>
+</ul>
+</article>
+<article class="skill-category">
+<h2><span class="skill-category-number">05</span>Data Analytics</h2>
+<ul class="skill-list">
+<li class="skill-chip ai-data">Data Analysis</li><li class="skill-chip ai-data">Pandas</li><li class="skill-chip ai-data">NumPy</li><li class="skill-chip">Data Visualization</li><li class="skill-chip ai-data">Tableau</li><li class="skill-chip">Data Preprocessing</li><li class="skill-chip">Exploratory Data Analysis (EDA)</li>
+</ul>
+</article>
+<article class="skill-category">
+<h2><span class="skill-category-number">06</span>Developer Tools</h2>
+<ul class="skill-list">
+<li class="skill-chip core">Git</li><li class="skill-chip core">GitHub</li><li class="skill-chip">VS Code</li><li class="skill-chip">Postman</li><li class="skill-chip">Jupyter Notebook</li><li class="skill-chip">Streamlit</li><li class="skill-chip">Linux (Basics)</li>
+</ul>
+</article>
+<article class="skill-category">
+<h2><span class="skill-category-number">07</span>Professional Skills</h2>
+<ul class="skill-list">
+<li class="skill-chip">Problem-Solving</li><li class="skill-chip">Analytical Thinking</li><li class="skill-chip">Communication</li><li class="skill-chip">Teamwork</li><li class="skill-chip">Adaptability</li><li class="skill-chip">Leadership</li>
+</ul>
+</article>
+</div>
+</section>
+<section class="projects-section" id="projects">
+<h1 class="project-heading">My Projects</h1>
+<div class="projects-container">
+<div>
+<div class="project-box" onclick="openNotebook('notebook1')" style="background-image: url('ecommerce.jpg');">
+<a class="project-link" href="https://alajingiganesh.github.io/ecommerce-website/" onclick="event.stopPropagation();" target="_blank">
                         🔗
                     </a>
-                </div>
-                <div class="project-title">E-commerce Project</div>
-            </div>
-            <div>
-                <div class="project-box" onclick="openNotebook('notebook4')" style="background-image: url('finalyearproject.png');">
-                    <a href="https://smart-dietary-analysis-system-dg2mhg6pcybwqgrmpbmtaw.streamlit.app/" target="_blank" class="project-link" onclick="event.stopPropagation();">
+</div>
+<div class="project-title">E-commerce Project</div>
+<div class="project-actions old-project-actions"><a href="https://github.com/AlajingiGanesh/ecommerce-website" rel="noopener noreferrer" target="_blank">GitHub Repository ↗</a><a href="https://alajingiganesh.github.io/ecommerce-website/" rel="noopener noreferrer" target="_blank">Live Website ↗</a><button class="project-details-link" onclick="openNotebook('notebook1')" type="button">Explore project details ↗</button></div>
+</div>
+<div>
+<div class="project-box" onclick="openNotebook('notebook4')" style="background-image: url('finalyearproject.webp');">
+<a class="project-link" href="https://smart-dietary-analysis-system-dg2mhg6pcybwqgrmpbmtaw.streamlit.app/" onclick="event.stopPropagation();" target="_blank">
                         🔗
                     </a>
-                </div>
-                <div class="project-title">
-                    Calorie Estimation <br>
-                    <span style="font-size: 14px; color: #ccc;">
+</div>
+<div class="project-title">
+                    Calorie Estimation <br/>
+<span style="font-size: 14px; color: #ccc;">
                         (Final Year Project)
                     </span>
-                </div>
-            </div>
-            <div>
-                <div class="project-box" onclick="openNotebook('notebook3')" style="background-image: url('ai-resume.png');">
-                    <a href="https://alajingiganesh.github.io/AI-Resume-Analyzer/" target="_blank" class="project-link"
-                        onclick="event.stopPropagation();">
+</div>
+                    <div class="project-actions old-project-actions"><a href="https://github.com/AlajingiGanesh/smart-dietary-analysis-system" rel="noopener noreferrer" target="_blank">GitHub Repository ↗</a><a href="https://smart-dietary-analysis-system-dg2mhg6pcybwqgrmpbmtaw.streamlit.app/" rel="noopener noreferrer" target="_blank">Live Website ↗</a><button class="project-details-link" onclick="openNotebook('notebook4')" type="button">Explore project details ↗</button></div>
+</div>
+<div>
+<div class="project-box" onclick="openNotebook('notebook3')" style="background-image: url('ai-resume.webp');">
+<a class="project-link" href="https://alajingiganesh.github.io/AI-Resume-Analyzer/" onclick="event.stopPropagation();" target="_blank">
                         🔗
                     </a>
-                </div>
-                <div class="project-title">AI Resume Analyzer</div>
-            </div>
-            <div>
-                <div class="project-box" onclick="openNotebook('notebook5')" style="background-image: url('codex.png');">
-
-                    <a href="https://codex-ten-theta.vercel.app" target="_blank" class="project-link"
-                        onclick="event.stopPropagation();">
+</div>
+<div class="project-title">AI Resume Analyzer</div>
+<div class="project-actions old-project-actions"><a href="https://github.com/AlajingiGanesh/AI-Resume-Analyzer" rel="noopener noreferrer" target="_blank">GitHub Repository ↗</a><a href="https://alajingiganesh.github.io/AI-Resume-Analyzer/" rel="noopener noreferrer" target="_blank">Live Website ↗</a><button class="project-details-link" onclick="openNotebook('notebook3')" type="button">Explore project details ↗</button></div>
+</div>
+<div>
+<div class="project-box" onclick="openNotebook('notebook5')" style="background-image: url('codex.webp');">
+<a class="project-link" href="https://codex-ten-theta.vercel.app" onclick="event.stopPropagation();" target="_blank">
                         🔗
                     </a>
-
-                </div>
-                <div class="project-title">Codex - Coding Contest Platform</div>
-            </div>
-            <div>
-                <div class="project-box" onclick="openNotebook('notebook2')"
-                    style="background-image: url('expense tracker.jpg');">
-                    <a href="https://drive.google.com/drive/folders/1T2NLsAJ7xBF0aM9E6vbG2zvdA1V9wuky?usp=sharing"
-                        target="_blank" class="project-link" onclick="event.stopPropagation();">
+</div>
+<div class="project-title">Codex - Coding Contest Platform</div>
+<div class="project-actions old-project-actions"><a href="https://github.com/AlajingiGanesh/Codex" rel="noopener noreferrer" target="_blank">GitHub Repository ↗</a><a href="https://codex-ten-theta.vercel.app" rel="noopener noreferrer" target="_blank">Live Website ↗</a><button class="project-details-link" onclick="openNotebook('notebook5')" type="button">Explore project details ↗</button></div>
+</div>
+<div>
+<div class="project-box" onclick="openNotebook('notebook2')" style="background-image: url('expense tracker.jpg');">
+<a class="project-link" href="https://drive.google.com/drive/folders/1T2NLsAJ7xBF0aM9E6vbG2zvdA1V9wuky?usp=sharing" onclick="event.stopPropagation();" target="_blank">
                         🔗
                     </a>
-                </div>
-                <div class="project-title">Expense Tracker</div>
-            </div>
-            <div>
-                <div class="project-box" onclick="openNotebook('notebook6')" style="background-image: url('iiit-chatbot.png');">
-
-                    <a href="https://alajingiganesh.github.io/IIIT-Trichy-chatbot/" target="_blank" class="project-link"
-                        onclick="event.stopPropagation();">
+</div>
+<div class="project-title">Expense Tracker</div>
+<div class="project-actions old-project-actions"><a href="https://github.com/AlajingiGanesh/Personal-Expense-Tracker" rel="noopener noreferrer" target="_blank">GitHub Repository ↗</a><a href="https://drive.google.com/drive/folders/1T2NLsAJ7xBF0aM9E6vbG2zvdA1V9wuky?usp=sharing" rel="noopener noreferrer" target="_blank">Project Files ↗</a><button class="project-details-link" onclick="openNotebook('notebook2')" type="button">Explore project details ↗</button></div>
+</div>
+<div>
+<div class="project-box" onclick="openNotebook('notebook6')" style="background-image: url('iiit-chatbot.webp');">
+<a class="project-link" href="https://alajingiganesh.github.io/IIIT-Trichy-chatbot/" onclick="event.stopPropagation();" target="_blank">
                         💻
                     </a>
-
-                    <a href="YOUR_LIVE_LINK_HERE" target="_blank" class="project-link" style="right:50px;"
-                        onclick="event.stopPropagation();">
-                        🌐
-                    </a>
-
-                </div>
-
-                <div class="project-title">
+</div>
+<div class="project-title">
                     IIIT Trichy Voice-Enabled Chatbot
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <div id="notebook1" class="notebook">
-        <div class="close-btn" onclick="closeNotebook('notebook1')">✖</div>
-        <div class="pages" id="pages1">
-            <div class="notebook-page">
-                <h1>E-Commerce Website</h1>
-                <h2>🧭 Objective</h2>
-                <ul class="project-list">
-                    <li>Develop a fully client-side responsive E-Commerce website.</li>
-                    <li>Allow users to explore a wide range of products efficiently.</li>
-                    <li>Enable smooth product Browse with an intuitive UI.</li>
-                    <li>Implement a fast and accurate product search feature.</li>
-                    <li>Provide detailed product information including name, price, and image.</li>
-                    <li>Allow users to add and remove items from a shopping cart.</li>
-                    <li>Use JavaScript and <code>localStorage</code> to persist cart data without backend.</li>
-                    <li>Support checkout process on the same page without reloading.</li>
-                    <li>Offer organized product categories like Men, Women, Kids, Gifts, Others.</li>
-                    <li>Include visual enhancements like high-quality product images and descriptions.</li>
-                    <li>Provide easy product filtering and quick navigation.</li>
-                    <li>Ensure fully mobile-responsive and cross-browser compatible design.</li>
-                    <li>Create glowing animated project cards for visual appeal.</li>
-                    <li>Showcase frontend development skills without server-side logic.</li>
-                    <li>Lay a scalable foundation for future backend integration and real-world deployment.</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>🧩 List of Modules Used</h2>
-                <ul class="project-list">
-                    <li><strong>Frontend Development:</strong> HTML, CSS, and JavaScript used to build all pages and
+<div class="project-actions old-project-actions"><a href="https://github.com/AlajingiGanesh/IIIT-Trichy-chatbot" rel="noopener noreferrer" target="_blank">GitHub Repository ↗</a><a href="https://alajingiganesh.github.io/IIIT-Trichy-chatbot/" rel="noopener noreferrer" target="_blank">Live Website ↗</a><button class="project-details-link" onclick="openNotebook('notebook6')" type="button">Explore project details ↗</button></div>
+</div>
+<article class="project-extra-card"><div class="project-extra-visual attendance-visual"><span>▥</span><small>FASTAPI · MONGODB · STREAMLIT</small></div><div class="project-extra-content"><h3>Employee Attendance &amp; Analytics</h3><p>Full-stack attendance tracking, employee management, audit history and workforce analytics.</p><div class="project-actions"><a href="https://github.com/AlajingiGanesh/employee-attendance-analytics-api" target="_blank" rel="noopener">GitHub Repository ↗</a><button class="project-details-link" onclick="openNotebook('notebook7')" type="button">Explore project details ↗</button></div></div></article>
+<article class="project-extra-card"><div class="project-extra-visual creative-visual"><span>✦</span><small>NEXT.JS · REACT · TYPESCRIPT</small></div><div class="project-extra-content"><h3>Creative Solutions AI Assistant</h3><p>Website-grounded AI assistant with retrieval, source links, responsive chat and server-side AI integration.</p><div class="project-actions"><a href="https://creative-solutions-ai-assistant.vercel.app/" target="_blank" rel="noopener">Live Website ↗</a><a href="https://github.com/AlajingiGanesh/creative-solutions-ai-assistant" target="_blank" rel="noopener">GitHub ↗</a><button class="project-details-link" onclick="openNotebook('notebook8')" type="button">Explore project details ↗</button></div></div></article>
+<article class="project-extra-card"><div class="project-extra-visual employee-visual"><span>▤</span><small>JAVA · SWING · JDBC · MYSQL</small></div><div class="project-extra-content"><h3>Employee Management System</h3><p>Java desktop application for employee records with CRUD operations and MySQL connectivity.</p><div class="project-actions"><a href="https://github.com/AlajingiGanesh/Employee-Management-System" target="_blank" rel="noopener">GitHub Repository ↗</a><button class="project-details-link" onclick="openNotebook('notebook9')" type="button">Explore project details ↗</button></div></div></article>
+<article class="project-extra-card"><div class="project-extra-visual ray-visual"><span>◉</span><small>C++ · CMAKE · COMPUTER GRAPHICS</small></div><div class="project-extra-content"><h3>Custom Ray Tracing Engine</h3><p>CPU-based ray tracer with custom geometry, materials, texture mapping and camera enhancements.</p><div class="project-actions"><a href="https://github.com/AlajingiGanesh/Ray_Tracing" target="_blank" rel="noopener">GitHub Repository ↗</a><button class="project-details-link" onclick="openNotebook('notebook10')" type="button">Explore project details ↗</button></div></div></article>
+<article class="project-extra-card"><div class="project-extra-visual expense-visual"><span>↗</span><small>PYTHON · FASTAPI · PYDANTIC</small></div><div class="project-extra-content"><h3>Smart Expense Tracker API</h3><p>REST API to add, filter, total and delete expenses with validation and persistent JSON storage.</p><div class="project-actions"><a href="https://github.com/AlajingiGanesh/smart-expense-tracker-api" target="_blank" rel="noopener">GitHub Repository ↗</a><button class="project-details-link" onclick="openNotebook('notebook11')" type="button">Explore project details ↗</button></div></div></article>
+</div>
+</section>
+<div class="notebook" id="notebook1">
+<div class="close-btn" onclick="closeNotebook('notebook1')">✖</div>
+<div class="pages" id="pages1">
+<div class="notebook-page">
+<h1>E-Commerce Website</h1>
+<h2>🧭 Objective</h2>
+<ul class="project-list">
+<li>Develop a fully client-side responsive E-Commerce website.</li>
+<li>Allow users to explore a wide range of products efficiently.</li>
+<li>Enable smooth product Browse with an intuitive UI.</li>
+<li>Implement a fast and accurate product search feature.</li>
+<li>Provide detailed product information including name, price, and image.</li>
+<li>Allow users to add and remove items from a shopping cart.</li>
+<li>Use JavaScript and <code>localStorage</code> to persist cart data without backend.</li>
+<li>Support checkout process on the same page without reloading.</li>
+<li>Offer organized product categories like Men, Women, Kids, Gifts, Others.</li>
+<li>Include visual enhancements like high-quality product images and descriptions.</li>
+<li>Provide easy product filtering and quick navigation.</li>
+<li>Ensure fully mobile-responsive and cross-browser compatible design.</li>
+<li>Create glowing animated project cards for visual appeal.</li>
+<li>Showcase frontend development skills without server-side logic.</li>
+<li>Lay a scalable foundation for future backend integration and real-world deployment.</li>
+</ul>
+</div>
+<div class="notebook-page">
+<h2>🧩 List of Modules Used</h2>
+<ul class="project-list">
+<li><strong>Frontend Development:</strong> HTML, CSS, and JavaScript used to build all pages and
                         interfaces.</li>
-                    <li><strong>User Interface Design:</strong> Clean and responsive UI for Browse, searching, and
+<li><strong>User Interface Design:</strong> Clean and responsive UI for Browse, searching, and
                         viewing products.</li>
-                    <li><strong>Cart Management:</strong> JavaScript used to add, update, and remove items dynamically
+<li><strong>Cart Management:</strong> JavaScript used to add, update, and remove items dynamically
                         in the cart.</li>
-                    <li><strong>Product Display Pages:</strong> Each product has a dedicated HTML page with images and
+<li><strong>Product Display Pages:</strong> Each product has a dedicated HTML page with images and
                         descriptions.</li>
-                    <li><strong>Category-wise Browse:</strong> Organized product categories like Men, Women, Kids,
+<li><strong>Category-wise Browse:</strong> Organized product categories like Men, Women, Kids,
                         Gifts, Others.</li>
-                    <li><strong>Search Functionality:</strong> JavaScript-powered search to find products by name or
+<li><strong>Search Functionality:</strong> JavaScript-powered search to find products by name or
                         category.</li>
-                    <li><strong>Data Handling:</strong> Static product data managed via product.json (no
+<li><strong>Data Handling:</strong> Static product data managed via product.json (no
                         backend/database).</li>
-                    <li><strong>Image and Media Assets:</strong> All product and UI images stored locally in structured
+<li><strong>Image and Media Assets:</strong> All product and UI images stored locally in structured
                         folders.</li>
-                    <li><strong>Navigation System:</strong> Navbar and footer components used for smooth page
+<li><strong>Navigation System:</strong> Navbar and footer components used for smooth page
                         transitions.</li>
-                    <li><strong>Local Hosting & Testing:</strong> Can be opened in any browser or run using Live Server
+<li><strong>Local Hosting &amp; Testing:</strong> Can be opened in any browser or run using Live Server
                         extensions (e.g., VS Code Live Server).</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>✅ Functional Requirements</h2>
-                <p>These define what the system should do:</p>
-                <ul class="project-list">
-                    <li><strong>Product Browse:</strong> Users must be able to browse through product categories such as
+</ul>
+</div>
+<div class="notebook-page">
+<h2>✅ Functional Requirements</h2>
+<p>These define what the system should do:</p>
+<ul class="project-list">
+<li><strong>Product Browse:</strong> Users must be able to browse through product categories such as
                         Men, Women, Kids, Gifts, and Others.</li>
-                    <li><strong>Product Detail View:</strong> Clicking on a product redirects users to a dedicated
+<li><strong>Product Detail View:</strong> Clicking on a product redirects users to a dedicated
                         product detail page.</li>
-                    <li><strong>Dynamic Shopping Cart:</strong> Users can add products to a shopping cart.</li>
-                    <li><strong>Search Functionality:</strong> A search bar is available for users to find products by
+<li><strong>Dynamic Shopping Cart:</strong> Users can add products to a shopping cart.</li>
+<li><strong>Search Functionality:</strong> A search bar is available for users to find products by
                         name or keyword.</li>
-                    <li><strong>Navigation Between Pages:</strong> Users can navigate smoothly between Home, Categories,
+<li><strong>Navigation Between Pages:</strong> Users can navigate smoothly between Home, Categories,
                         About, Contact, Cart, and Checkout pages.</li>
-                    <li><strong>Checkout View:</strong> Users can proceed to a static Checkout page to review cart items
+<li><strong>Checkout View:</strong> Users can proceed to a static Checkout page to review cart items
                         and total cost.</li>
-                    <li><strong>Responsive Design:</strong> The layout adjusts to different screen sizes and devices
+<li><strong>Responsive Design:</strong> The layout adjusts to different screen sizes and devices
                         (desktop, tablet, mobile).</li>
-                </ul>
-                <h2>✅ Non-Functional Requirements</h2>
-                <p>These define how well the system performs:</p>
-                <ul class="project-list">
-                    <li><strong>Performance:</strong> The website should load quickly and respond to user interactions
+</ul>
+<h2>✅ Non-Functional Requirements</h2>
+<p>These define how well the system performs:</p>
+<ul class="project-list">
+<li><strong>Performance:</strong> The website should load quickly and respond to user interactions
                         (like cart updates and search) within 1–2 seconds.</li>
-                    <li><strong>Usability:</strong> The interface is clean, simple, and intuitive, allowing users to
+<li><strong>Usability:</strong> The interface is clean, simple, and intuitive, allowing users to
                         browse, search, and manage their cart with ease.</li>
-                    <li><strong>Portability:</strong> The system is fully browser-based and can run on any modern device
+<li><strong>Portability:</strong> The system is fully browser-based and can run on any modern device
                         with a web browser.</li>
-                    <li><strong>Security:</strong> No login or sensitive data is collected, minimizing security risks.
+<li><strong>Security:</strong> No login or sensitive data is collected, minimizing security risks.
                     </li>
-                    <li><strong>Maintainability:</strong> The codebase is organized into clearly structured folders
+<li><strong>Maintainability:</strong> The codebase is organized into clearly structured folders
                         (like <code>categories/</code>, <code>components/</code>, etc.).</li>
-                    <li><strong>Reliability:</strong> Since it’s a static site with no backend, there are fewer points
+<li><strong>Reliability:</strong> Since it’s a static site with no backend, there are fewer points
                         of failure.</li>
-                    <li><strong>Scalability (Limited):</strong> New product pages or categories can be easily added by
+<li><strong>Scalability (Limited):</strong> New product pages or categories can be easily added by
                         duplicating templates and updating data in <code>product.json</code> (if used).</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>Limitations of the Project</h2>
-                <ul class="project-list">
-                    <li><strong>No Backend Integration:</strong> The site is purely frontend-based with no support for
+</ul>
+</div>
+<div class="notebook-page">
+<h2>Limitations of the Project</h2>
+<ul class="project-list">
+<li><strong>No Backend Integration:</strong> The site is purely frontend-based with no support for
                         real-time database or user login features.</li>
-                    <li><strong>No Payment Gateway:</strong> Checkout is static — there is no integration with
+<li><strong>No Payment Gateway:</strong> Checkout is static — there is no integration with
                         real-world payment systems like Razorpay or Stripe.</li>
-                    <li><strong>No Order History:</strong> Users cannot view previous orders or receive confirmation
+<li><strong>No Order History:</strong> Users cannot view previous orders or receive confirmation
                         since there’s no server or database handling transactions.</li>
-                    <li><strong>Static Product Data:</strong> All product details are hardcoded or stored in static
+<li><strong>Static Product Data:</strong> All product details are hardcoded or stored in static
                         JSON. There's no dynamic product management or inventory system.</li>
-                    <li><strong>Limited Security:</strong> No user authentication or data encryption, as it doesn’t
+<li><strong>Limited Security:</strong> No user authentication or data encryption, as it doesn’t
                         handle any personal/user-sensitive information.</li>
-                    <li><strong>No Admin Panel:</strong> There’s no backend dashboard to add or remove products
+<li><strong>No Admin Panel:</strong> There’s no backend dashboard to add or remove products
                         dynamically. Everything must be edited manually.</li>
-                    <li><strong>Limited Scalability:</strong> While new products can be added manually, there’s no CMS
+<li><strong>Limited Scalability:</strong> While new products can be added manually, there’s no CMS
                         or auto-generated product pages.</li>
-                    <li><strong>No Cart Persistence after Checkout:</strong> Cart is cleared on checkout but doesn’t
+<li><strong>No Cart Persistence after Checkout:</strong> Cart is cleared on checkout but doesn’t
                         generate or store any invoice or summary.</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>Page 5: UML Diagrams</h2>
-                <img src="class diagram.jpg" alt="Class Diagram" class="notebook-image" />
-                <img src="sequnce diagram.jpg" alt="Sequence Diagram" class="notebook-image" />
-            </div>
-            <div class="notebook-page">
-                <h2>Page 6: Website Screenshots</h2>
-                <img src="home ecommerce.jpeg" alt="E-Commerce Home Page" class="notebook-image" />
-                <img src="product ecommerce.jpeg" alt="E-Commerce Product Page" class="notebook-image" />
-            </div>
-        </div>
-        <button class="prev-btn" onclick="changePage('pages1', -1)">Prev</button>
-        <button class="next-btn" onclick="changePage('pages1', 1)">Next</button>
-    </div>
-
-
-    <!-- NOTEBOOK -->
-    <div id="notebook4" class="notebook">
-
-        <div class="close-btn" onclick="closeNotebook('notebook4')">
+</ul>
+</div>
+<div class="notebook-page">
+<h2>Page 5: UML Diagrams</h2>
+<img alt="Class Diagram" class="notebook-image" decoding="async" loading="lazy" src="class diagram.jpg"/>
+<img alt="Sequence Diagram" class="notebook-image" decoding="async" loading="lazy" src="sequnce diagram.jpg"/>
+</div>
+<div class="notebook-page">
+<h2>Page 6: Website Screenshots</h2>
+<img alt="E-Commerce Home Page" class="notebook-image" decoding="async" loading="lazy" src="home ecommerce.jpeg"/>
+<img alt="E-Commerce Product Page" class="notebook-image" decoding="async" loading="lazy" src="product ecommerce.jpeg"/>
+</div>
+</div>
+<button class="prev-btn" onclick="changePage('pages1', -1)">Prev</button>
+<button class="next-btn" onclick="changePage('pages1', 1)">Next</button>
+</div>
+<!-- NOTEBOOK -->
+<div class="notebook" id="notebook4">
+<div class="close-btn" onclick="closeNotebook('notebook4')">
             ✖
         </div>
-
-        <div class="pages" id="pages4">
-
-            <!-- PAGE 1 -->
-            <div class="notebook-page">
-
-                <h1>
+<div class="pages" id="pages4">
+<!-- PAGE 1 -->
+<div class="notebook-page">
+<h1>
                     Deep Learning Based Smart Dietary Analysis System
                 </h1>
-                <h2>🧭 Objective</h2>
-                <ul class="project-list">
-                    <li>
+<h2>🧭 Objective</h2>
+<ul class="project-list">
+<li>
                         Develop an automated AI-based food recognition and calorie estimation system.
                     </li>
-                    <li>
+<li>
                         Reduce manual calorie tracking and dietary monitoring efforts.
                     </li>
-
-                    <li>
+<li>
                         Use EfficientNet deep learning model for accurate food classification.
                     </li>
-
-                    <li>
+<li>
                         Support nutrition mapping and calorie prediction using food images.
                     </li>
-
-                    <li>
+<li>
                         Handle real-world food image variations like lighting and food overlap.
                     </li>
-
-                    <li>
+<li>
                         Provide real-time smart dietary analysis and monitoring.
                     </li>
-
-                    <li>
+<li>
                         Create an end-to-end automated pipeline for food recognition.
                     </li>
-
-                    <li>
+<li>
                         Support future healthcare and fitness monitoring applications.
                     </li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 2 -->
-            <div class="notebook-page">
-
-                <h2>🧩 Technologies & Modules Used</h2>
-
-                <ul class="project-list">
-
-                    <li>
-                        <strong>Frontend:</strong>
+</ul>
+</div>
+<!-- PAGE 2 -->
+<div class="notebook-page">
+<h2>🧩 Technologies &amp; Modules Used</h2>
+<ul class="project-list">
+<li>
+<strong>Frontend:</strong>
                         Streamlit used for interactive web interface and dashboard.
                     </li>
-
-                    <li>
-                        <strong>Programming Language:</strong>
+<li>
+<strong>Programming Language:</strong>
                         Python used for backend processing and AI integration.
                     </li>
-
-                    <li>
-                        <strong>Deep Learning:</strong>
+<li>
+<strong>Deep Learning:</strong>
                         EfficientNet CNN model used for food classification.
                     </li>
-
-                    <li>
-                        <strong>Machine Learning Framework:</strong>
+<li>
+<strong>Machine Learning Framework:</strong>
                         TensorFlow and Keras used for model training.
                     </li>
-
-                    <li>
-                        <strong>Image Processing:</strong>
+<li>
+<strong>Image Processing:</strong>
                         OpenCV used for preprocessing uploaded food images.
                     </li>
-
-                    <li>
-                        <strong>Dataset:</strong>
+<li>
+<strong>Dataset:</strong>
                         Food-101 dataset with 101 classes and 101,000 images.
                     </li>
-
-                    <li>
-                        <strong>Nutrition Mapping:</strong>
+<li>
+<strong>Nutrition Mapping:</strong>
                         Calorie database used for food nutrition analysis.
                     </li>
-
-                    <li>
-                        <strong>Data Augmentation:</strong>
+<li>
+<strong>Data Augmentation:</strong>
                         Rotation, flipping, zooming, and cropping techniques used.
                     </li>
-
-                    <li>
-                        <strong>Model Evaluation:</strong>
+<li>
+<strong>Model Evaluation:</strong>
                         Accuracy curves, confusion matrix, precision-recall analysis.
                     </li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 3 -->
-            <div class="notebook-page">
-
-                <h2>✅ Functional Requirements</h2>
-
-                <ul class="project-list">
-
-                    <li>
+</ul>
+</div>
+<!-- PAGE 3 -->
+<div class="notebook-page">
+<h2>✅ Functional Requirements</h2>
+<ul class="project-list">
+<li>
                         Upload food images through Streamlit interface.
                     </li>
-
-                    <li>
+<li>
                         Perform food image preprocessing automatically.
                     </li>
-
-                    <li>
+<li>
                         Detect and classify food items using EfficientNet.
                     </li>
-
-                    <li>
+<li>
                         Estimate calorie values automatically.
                     </li>
-
-                    <li>
+<li>
                         Provide nutrition mapping and dietary analysis.
                     </li>
-
-                    <li>
+<li>
                         Generate real-time prediction results.
                     </li>
-
-                    <li>
+<li>
                         Handle multiple food items from a single image.
                     </li>
-
-                    <li>
+<li>
                         Display user-friendly food analysis dashboard.
                     </li>
-
-                </ul>
-
-
-                <h2>✅ Non-Functional Requirements</h2>
-
-                <ul class="project-list">
-
-                    <li>
+</ul>
+<h2>✅ Non-Functional Requirements</h2>
+<ul class="project-list">
+<li>
                         Fast and efficient real-time processing.
                     </li>
-
-                    <li>
+<li>
                         High classification accuracy using deep learning.
                     </li>
-
-                    <li>
+<li>
                         Responsive and simple user interface.
                     </li>
-
-                    <li>
+<li>
                         Scalable architecture for future deployment.
                     </li>
-
-                    <li>
+<li>
                         Reliable performance on real-world food images.
                     </li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 4 -->
-            <div class="notebook-page">
-
-                <h2>📊 Experiments & Results</h2>
-
-                <ul class="project-list">
-
-                    <li>
+</ul>
+</div>
+<!-- PAGE 4 -->
+<div class="notebook-page">
+<h2>📊 Experiments &amp; Results</h2>
+<ul class="project-list">
+<li>
                         Model trained using Food-101 dataset.
                     </li>
-
-                    <li>
+<li>
                         Dataset contains 101 classes and 101,000 food images.
                     </li>
-
-                    <li>
+<li>
                         Training completed with stable convergence and validation performance.
                     </li>
-
-                    <li>
+<li>
                         Achieved 87.6% test accuracy using EfficientNet model.
                     </li>
-
-                    <li>
+<li>
                         Confusion matrix showed strong food classification capability.
                     </li>
-
-                    <li>
+<li>
                         Precision-recall analysis performed for weakest and strongest classes.
                     </li>
-
-                    <li>
+<li>
                         Proposed model outperformed traditional CNN and MobileNet approaches.
                     </li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 5 -->
-            <div class="notebook-page">
-
-                <h2>📈 Architecture & Analysis</h2>
-
-                <img src="final2.jpg" alt="System Architecture" class="notebook-image" />
-
-                <img src="final3.jpg" alt="EfficientNet Training Analysis" class="notebook-image" />
-
-            </div>
-
-            <!-- PAGE 6 -->
-            <div class="notebook-page">
-
-                <h2>🖼️ Project Screenshots</h2>
-
-                <img src="final4.jpg" alt="Food Upload Interface" class="notebook-image" />
-
-                <img src="final5.jpg" alt="Calorie Estimation Result" class="notebook-image" />
-
-                <img src="final6.jpg" alt="Diet Recommendation" class="notebook-image" />
-
-            </div>
-
-            <!-- PAGE 7 -->
-            <div class="notebook-page">
-
-                <h2>⚠️ Limitations</h2>
-
-                <ul class="project-list">
-
-                    <li>
+</ul>
+</div>
+<!-- PAGE 5 -->
+<div class="notebook-page">
+<h2>📈 Architecture &amp; Analysis</h2>
+<img alt="System Architecture" class="notebook-image" decoding="async" loading="lazy" src="final2.jpg"/>
+<img alt="EfficientNet Training Analysis" class="notebook-image" decoding="async" loading="lazy" src="final3.jpg"/>
+</div>
+<!-- PAGE 6 -->
+<div class="notebook-page">
+<h2>🖼️ Project Screenshots</h2>
+<img alt="Food Upload Interface" class="notebook-image" decoding="async" loading="lazy" src="final4.jpg"/>
+<img alt="Calorie Estimation Result" class="notebook-image" decoding="async" loading="lazy" src="final5.jpg"/>
+<img alt="Diet Recommendation" class="notebook-image" decoding="async" loading="lazy" src="final6.jpg"/>
+</div>
+<!-- PAGE 7 -->
+<div class="notebook-page">
+<h2>⚠️ Limitations</h2>
+<ul class="project-list">
+<li>
                         Complex mixed foods may reduce prediction accuracy.
                     </li>
-
-                    <li>
+<li>
                         Portion size estimation is challenging from single images.
                     </li>
-
-                    <li>
+<li>
                         Lighting and camera angles affect image quality.
                     </li>
-
-                    <li>
+<li>
                         Some regional food classes may not exist in dataset.
                     </li>
-
-                    <li>
+<li>
                         High computational power required for training.
                     </li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 8 -->
-            <div class="notebook-page">
-
-                <h2>🚀 Future Scope</h2>
-
-                <ul class="project-list">
-
-                    <li>
+</ul>
+</div>
+<!-- PAGE 8 -->
+<div class="notebook-page">
+<h2>🚀 Future Scope</h2>
+<ul class="project-list">
+<li>
                         Real-time mobile deployment using lightweight AI models.
                     </li>
-
-                    <li>
+<li>
                         Personalized diet recommendations and fitness tracking.
                     </li>
-
-                    <li>
+<li>
                         Integration with healthcare monitoring systems.
                     </li>
-
-                    <li>
+<li>
                         Improved portion size estimation using depth analysis.
                     </li>
-
-                    <li>
+<li>
                         Deployment for real-world dietary and nutrition applications.
                     </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-
-        <button class="prev-btn" onclick="changePage('pages4', -1)">
+</ul>
+</div>
+</div>
+<button class="prev-btn" onclick="changePage('pages4', -1)">
             Prev
         </button>
-
-        <button class="next-btn" onclick="changePage('pages4', 1)">
+<button class="next-btn" onclick="changePage('pages4', 1)">
             Next
         </button>
-
-    </div>
-
-    <div id="notebook3" class="notebook">
-        <div class="close-btn" onclick="closeNotebook('notebook3')">✖</div>
-        <div class="pages" id="pages3">
-
-            <!-- Page 1 -->
-            <div class="notebook-page">
-                <h1>AI Resume Analyzer</h1>
-                <h2>🧭 Objective</h2>
-                <ul class="project-list">
-                    <li>Build an intelligent AI-based platform to analyze resumes.</li>
-                    <li>Extract key skills, experience, and strengths from PDF resumes.</li>
-                    <li>Provide ATS-friendly resume feedback.</li>
-                    <li>Generate improved resume versions using AI.</li>
-                    <li>Suggest personalized skill roadmaps.</li>
-                    <li>Simulate mock interviews with scoring.</li>
-                    <li>Help students prepare for real job interviews.</li>
-                    <li>Provide chatbot assistant for career guidance.</li>
-                    <li>Allow users to download analyzed results as PDF.</li>
-                    <li>Store interview history for future review.</li>
-                </ul>
-            </div>
-
-            <!-- Page 2 -->
-            <div class="notebook-page">
-                <h2>🧩 Features</h2>
-                <ul class="project-list">
-                    <li><strong>PDF Resume Upload</strong></li>
-                    <li><strong>AI Resume Analysis</strong></li>
-                    <li><strong>Resume Rewrite (AI Improved)</strong></li>
-                    <li><strong>Skill Roadmap Generator</strong></li>
-                    <li><strong>Mock Interview System</strong></li>
-                    <li><strong>Interview Scoring</strong></li>
-                    <li><strong>History Tracking</strong></li>
-                    <li><strong>PDF Export</strong></li>
-                    <li><strong>AI Chatbot (Jarvis)</strong></li>
-                    <li><strong>Glassmorphism UI</strong></li>
-                </ul>
-            </div>
-
-            <!-- Page 3 -->
-            <div class="notebook-page">
-                <h2>🛠 Tools & Technologies</h2>
-                <ul class="project-list">
-                    <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
-                    <li><strong>Backend:</strong> FastAPI (Python)</li>
-                    <li><strong>AI:</strong> Groq LLM</li>
-                    <li><strong>PDF:</strong> pdfplumber</li>
-                    <li><strong>Auth:</strong> JWT</li>
-                    <li><strong>Deployment:</strong> Render</li>
-                    <li><strong>Version Control:</strong> Git & GitHub</li>
-                    <li><strong>Editor:</strong> VS Code</li>
-                </ul>
-            </div>
-
-            <!-- Page 4 -->
-            <div class="notebook-page">
-                <h2>✅ Functional Requirements</h2>
-                <ul class="project-list">
-                    <li>Upload resume in PDF format.</li>
-                    <li>Extract resume content.</li>
-                    <li>Send data to AI model.</li>
-                    <li>Display analysis results.</li>
-                    <li>Generate rewritten resume.</li>
-                    <li>Conduct AI interview.</li>
-                    <li>Calculate interview score.</li>
-                    <li>Store results.</li>
-                    <li>Allow PDF download.</li>
-                </ul>
-            </div>
-
-            <!-- Page 5 -->
-            <div class="notebook-page">
-                <h2>⚙ Non-Functional Requirements</h2>
-                <ul class="project-list">
-                    <li>Fast response time.</li>
-                    <li>Simple UI.</li>
-                    <li>Mobile friendly.</li>
-                    <li>Secure token-based auth.</li>
-                    <li>High availability.</li>
-                    <li>Scalable backend.</li>
-                    <li>Readable modular code.</li>
-                </ul>
-            </div>
-
-            <!-- Page 6 -->
-            <div class="notebook-page">
-                <h2>⚠ Limitations</h2>
-                <ul class="project-list">
-                    <li>Depends on AI accuracy.</li>
-                    <li>No live recruiter feedback.</li>
-                    <li>Interview limited to text.</li>
-                    <li>No video interview yet.</li>
-                    <li>No real company database.</li>
-                </ul>
-            </div>
-
-            <!-- Page 7 -->
-            <div class="notebook-page">
-                <h2>Ai chatbot & Architecture</h2>
-                <img src="ai-uml.png" class="notebook-image">
-                <img src="ai-architecture.png" class="notebook-image">
-            </div>
-
-            <!-- Page 8 -->
-            <div class="notebook-page">
-                <h2>Website Screenshots</h2>
-                <img src="ai-home.png" class="notebook-image">
-                <img src="ai-interview.png" class="notebook-image">
-            </div>
-
-        </div>
-
-        <button class="prev-btn" onclick="changePage('pages3', -1)">Prev</button>
-        <button class="next-btn" onclick="changePage('pages3', 1)">Next</button>
-    </div>
-
-
-
-
-    <div id="notebook5" class="notebook">
-
-        <div class="close-btn" onclick="closeNotebook('notebook5')">✖</div>
-
-        <div class="pages" id="pages5">
-
-            <!-- Page 1 -->
-            <div class="notebook-page">
-                <h1>Codex - Coding Contest Platform</h1>
-
-                <h2>🧭 Objective</h2>
-
-                <ul class="project-list">
-
-                    <li>Build a full-stack coding contest platform for programmers.</li>
-
-                    <li>Allow users to register and participate in coding contests.</li>
-
-                    <li>Provide real-time problem solving environment.</li>
-
-                    <li>Evaluate code submissions automatically.</li>
-
-                    <li>Generate real-time leaderboards.</li>
-
-                    <li>Manage contests and coding problems efficiently.</li>
-
-                    <li>Support competitive programming practice.</li>
-
-                    <li>Provide secure authentication system.</li>
-
-                    <li>Create a responsive and user-friendly interface.</li>
-
-                    <li>Offer a scalable online coding platform.</li>
-
-                </ul>
-            </div>
-
-            <!-- Page 2 -->
-            <div class="notebook-page">
-
-                <h2>🧩 Features</h2>
-
-                <ul class="project-list">
-
-                    <li><strong>User Authentication</strong></li>
-
-                    <li><strong>Contest Creation & Management</strong></li>
-
-                    <li><strong>Coding Problem Management</strong></li>
-
-                    <li><strong>Online Code Submission</strong></li>
-
-                    <li><strong>Automatic Code Evaluation</strong></li>
-
-                    <li><strong>Real-Time Leaderboard</strong></li>
-
-                    <li><strong>Contest Participation</strong></li>
-
-                    <li><strong>Submission Tracking</strong></li>
-
-                    <li><strong>Responsive Dashboard</strong></li>
-
-                    <li><strong>Secure User Access</strong></li>
-
-                </ul>
-
-            </div>
-
-            <!-- Page 3 -->
-            <div class="notebook-page">
-
-                <h2>🛠 Tools & Technologies</h2>
-
-                <ul class="project-list">
-
-                    <li><strong>Frontend:</strong> React, TypeScript, Vite</li>
-
-                    <li><strong>Styling:</strong> Tailwind CSS</li>
-
-                    <li><strong>Backend:</strong> Node.js, Express.js</li>
-
-                    <li><strong>Database:</strong> MongoDB Atlas</li>
-
-                    <li><strong>Authentication:</strong> JWT</li>
-
-                    <li><strong>API Testing:</strong> Postman</li>
-
-                    <li><strong>Version Control:</strong> Git & GitHub</li>
-
-                    <li><strong>Deployment:</strong> Vercel & Render</li>
-
-                    <li><strong>Editor:</strong> VS Code</li>
-
-                </ul>
-
-            </div>
-
-            <!-- Page 4 -->
-            <div class="notebook-page">
-
-                <h2>✅ Functional Requirements</h2>
-
-                <ul class="project-list">
-
-                    <li>User registration and login.</li>
-
-                    <li>Create and manage contests.</li>
-
-                    <li>Add coding problems.</li>
-
-                    <li>Submit code solutions.</li>
-
-                    <li>Evaluate submissions automatically.</li>
-
-                    <li>Generate real-time rankings.</li>
-
-                    <li>Track participant performance.</li>
-
-                    <li>Store contest and submission data.</li>
-
-                    <li>Provide leaderboard updates.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- Page 5 -->
-            <div class="notebook-page">
-
-                <h2>⚙ Non-Functional Requirements</h2>
-
-                <ul class="project-list">
-
-                    <li>Fast response time.</li>
-
-                    <li>Responsive user interface.</li>
-
-                    <li>Secure authentication system.</li>
-
-                    <li>High system availability.</li>
-
-                    <li>Scalable architecture.</li>
-
-                    <li>Reliable data storage.</li>
-
-                    <li>Maintainable codebase.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- Page 6 -->
-            <div class="notebook-page">
-
-                <h2>⚠ Limitations</h2>
-
-                <ul class="project-list">
-
-                    <li>Limited programming language support.</li>
-
-                    <li>Heavy traffic may impact performance.</li>
-
-                    <li>Requires stable internet connection.</li>
-
-                    <li>Advanced plagiarism detection not implemented.</li>
-
-                    <li>Large-scale contest handling can be improved.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- Page 7 -->
-            <div class="notebook-page">
-
-                <h2>Architecture & Database Design</h2>
-
-                <img src="codex-architecture.png" class="notebook-image">
-
-                <img src="codex-database.png" class="notebook-image">
-
-            </div>
-
-            <!-- Page 8 -->
-            <div class="notebook-page">
-
-                <h2>Website Screenshots</h2>
-
-                <img src="codex-home.png" class="notebook-image">
-
-                <img src="codex-leaderboard.png" class="notebook-image">
-
-            </div>
-
-        </div>
-
-        <button class="prev-btn" onclick="changePage('pages5', -1)">Prev</button>
-
-        <button class="next-btn" onclick="changePage('pages5', 1)">Next</button>
-
-    </div>
-
-
-    <div id="notebook2" class="notebook">
-        <div class="close-btn" onclick="closeNotebook('notebook2')">✖</div>
-        <div class="pages" id="pages2">
-            <div class="notebook-page">
-                <h2>Expense Tracker - Page 1: Objective</h2>
-                <ul class="project-list">
-                    <li>To build a simple, user-friendly platform for managing personal income and expenses.</li>
-                    <li>Allow users to record daily transactions and categorize them effectively.</li>
-                    <li>Enable automatic calculation and display of balance, total income, and expenses.</li>
-                    <li>Provide monthly financial summaries to support better budgeting.</li>
-                    <li>Ensure each user’s data is secure and isolated using session-based login.</li>
-                    <li>Support features like editing, deleting, and filtering of transactions.</li>
-                    <li>Design the system to be responsive and work on multiple devices.</li>
-                    <li>Minimize backend complexity while ensuring accurate and consistent data management.</li>
-                    <li>Enhance financial discipline by helping users track and visualize their spending habits.</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>Page 2: Features</h2>
-                <ul class="project-list">
-                    <li><strong>Login System:</strong> Secure login with session tracking to protect user data.</li>
-                    <li><strong>Income Entry:</strong> Users can input income with date, amount, and source.</li>
-                    <li><strong>Expense Entry:</strong> Add expense details with category, amount, and purpose.</li>
-                    <li><strong>Transaction Management:</strong> Edit, delete, and update transaction records easily.
+</div>
+<div class="notebook" id="notebook3">
+<div class="close-btn" onclick="closeNotebook('notebook3')">✖</div>
+<div class="pages" id="pages3">
+<!-- Page 1 -->
+<div class="notebook-page">
+<h1>AI Resume Analyzer</h1>
+<h2>🧭 Objective</h2>
+<ul class="project-list">
+<li>Build an intelligent AI-based platform to analyze resumes.</li>
+<li>Extract key skills, experience, and strengths from PDF resumes.</li>
+<li>Provide ATS-friendly resume feedback.</li>
+<li>Generate improved resume versions using AI.</li>
+<li>Suggest personalized skill roadmaps.</li>
+<li>Simulate mock interviews with scoring.</li>
+<li>Help students prepare for real job interviews.</li>
+<li>Provide chatbot assistant for career guidance.</li>
+<li>Allow users to download analyzed results as PDF.</li>
+<li>Store interview history for future review.</li>
+</ul>
+</div>
+<!-- Page 2 -->
+<div class="notebook-page">
+<h2>🧩 Features</h2>
+<ul class="project-list">
+<li><strong>PDF Resume Upload</strong></li>
+<li><strong>AI Resume Analysis</strong></li>
+<li><strong>Resume Rewrite (AI Improved)</strong></li>
+<li><strong>Skill Roadmap Generator</strong></li>
+<li><strong>Mock Interview System</strong></li>
+<li><strong>Interview Scoring</strong></li>
+<li><strong>History Tracking</strong></li>
+<li><strong>PDF Export</strong></li>
+<li><strong>AI Chatbot (Jarvis)</strong></li>
+<li><strong>Glassmorphism UI</strong></li>
+</ul>
+</div>
+<!-- Page 3 -->
+<div class="notebook-page">
+<h2>🛠 Tools &amp; Technologies</h2>
+<ul class="project-list">
+<li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+<li><strong>Backend:</strong> FastAPI (Python)</li>
+<li><strong>AI:</strong> Groq LLM</li>
+<li><strong>PDF:</strong> pdfplumber</li>
+<li><strong>Auth:</strong> JWT</li>
+<li><strong>Deployment:</strong> Render</li>
+<li><strong>Version Control:</strong> Git &amp; GitHub</li>
+<li><strong>Editor:</strong> VS Code</li>
+</ul>
+</div>
+<!-- Page 4 -->
+<div class="notebook-page">
+<h2>✅ Functional Requirements</h2>
+<ul class="project-list">
+<li>Upload resume in PDF format.</li>
+<li>Extract resume content.</li>
+<li>Send data to AI model.</li>
+<li>Display analysis results.</li>
+<li>Generate rewritten resume.</li>
+<li>Conduct AI interview.</li>
+<li>Calculate interview score.</li>
+<li>Store results.</li>
+<li>Allow PDF download.</li>
+</ul>
+</div>
+<!-- Page 5 -->
+<div class="notebook-page">
+<h2>⚙ Non-Functional Requirements</h2>
+<ul class="project-list">
+<li>Fast response time.</li>
+<li>Simple UI.</li>
+<li>Mobile friendly.</li>
+<li>Secure token-based auth.</li>
+<li>High availability.</li>
+<li>Scalable backend.</li>
+<li>Readable modular code.</li>
+</ul>
+</div>
+<!-- Page 6 -->
+<div class="notebook-page">
+<h2>⚠ Limitations</h2>
+<ul class="project-list">
+<li>Depends on AI accuracy.</li>
+<li>No live recruiter feedback.</li>
+<li>Interview limited to text.</li>
+<li>No video interview yet.</li>
+<li>No real company database.</li>
+</ul>
+</div>
+<!-- Page 7 -->
+<div class="notebook-page">
+<h2>Ai chatbot &amp; Architecture</h2>
+<img class="notebook-image" decoding="async" loading="lazy" src="ai-uml.png"/>
+<img class="notebook-image" decoding="async" loading="lazy" src="ai-architecture.png"/>
+</div>
+<!-- Page 8 -->
+<div class="notebook-page">
+<h2>Website Screenshots</h2>
+<img class="notebook-image" decoding="async" loading="lazy" src="ai-home.png"/>
+<img class="notebook-image" decoding="async" loading="lazy" src="ai-interview.png"/>
+</div>
+</div>
+<button class="prev-btn" onclick="changePage('pages3', -1)">Prev</button>
+<button class="next-btn" onclick="changePage('pages3', 1)">Next</button>
+</div>
+<div class="notebook" id="notebook5">
+<div class="close-btn" onclick="closeNotebook('notebook5')">✖</div>
+<div class="pages" id="pages5">
+<!-- Page 1 -->
+<div class="notebook-page">
+<h1>Codex - Coding Contest Platform</h1>
+<h2>🧭 Objective</h2>
+<ul class="project-list">
+<li>Build a full-stack coding contest platform for programmers.</li>
+<li>Allow users to register and participate in coding contests.</li>
+<li>Provide real-time problem solving environment.</li>
+<li>Evaluate code submissions automatically.</li>
+<li>Generate real-time leaderboards.</li>
+<li>Manage contests and coding problems efficiently.</li>
+<li>Support competitive programming practice.</li>
+<li>Provide secure authentication system.</li>
+<li>Create a responsive and user-friendly interface.</li>
+<li>Offer a scalable online coding platform.</li>
+</ul>
+</div>
+<!-- Page 2 -->
+<div class="notebook-page">
+<h2>🧩 Features</h2>
+<ul class="project-list">
+<li><strong>User Authentication</strong></li>
+<li><strong>Contest Creation &amp; Management</strong></li>
+<li><strong>Coding Problem Management</strong></li>
+<li><strong>Online Code Submission</strong></li>
+<li><strong>Automatic Code Evaluation</strong></li>
+<li><strong>Real-Time Leaderboard</strong></li>
+<li><strong>Contest Participation</strong></li>
+<li><strong>Submission Tracking</strong></li>
+<li><strong>Responsive Dashboard</strong></li>
+<li><strong>Secure User Access</strong></li>
+</ul>
+</div>
+<!-- Page 3 -->
+<div class="notebook-page">
+<h2>🛠 Tools &amp; Technologies</h2>
+<ul class="project-list">
+<li><strong>Frontend:</strong> React, TypeScript, Vite</li>
+<li><strong>Styling:</strong> Tailwind CSS</li>
+<li><strong>Backend:</strong> Node.js, Express.js</li>
+<li><strong>Database:</strong> MongoDB Atlas</li>
+<li><strong>Authentication:</strong> JWT</li>
+<li><strong>API Testing:</strong> Postman</li>
+<li><strong>Version Control:</strong> Git &amp; GitHub</li>
+<li><strong>Deployment:</strong> Vercel &amp; Render</li>
+<li><strong>Editor:</strong> VS Code</li>
+</ul>
+</div>
+<!-- Page 4 -->
+<div class="notebook-page">
+<h2>✅ Functional Requirements</h2>
+<ul class="project-list">
+<li>User registration and login.</li>
+<li>Create and manage contests.</li>
+<li>Add coding problems.</li>
+<li>Submit code solutions.</li>
+<li>Evaluate submissions automatically.</li>
+<li>Generate real-time rankings.</li>
+<li>Track participant performance.</li>
+<li>Store contest and submission data.</li>
+<li>Provide leaderboard updates.</li>
+</ul>
+</div>
+<!-- Page 5 -->
+<div class="notebook-page">
+<h2>⚙ Non-Functional Requirements</h2>
+<ul class="project-list">
+<li>Fast response time.</li>
+<li>Responsive user interface.</li>
+<li>Secure authentication system.</li>
+<li>High system availability.</li>
+<li>Scalable architecture.</li>
+<li>Reliable data storage.</li>
+<li>Maintainable codebase.</li>
+</ul>
+</div>
+<!-- Page 6 -->
+<div class="notebook-page">
+<h2>⚠ Limitations</h2>
+<ul class="project-list">
+<li>Limited programming language support.</li>
+<li>Heavy traffic may impact performance.</li>
+<li>Requires stable internet connection.</li>
+<li>Advanced plagiarism detection not implemented.</li>
+<li>Large-scale contest handling can be improved.</li>
+</ul>
+</div>
+<!-- Page 7 -->
+<div class="notebook-page">
+<h2>Architecture &amp; Database Design</h2>
+<img class="notebook-image" decoding="async" loading="lazy" src="codex-architecture.webp"/>
+<img class="notebook-image" decoding="async" loading="lazy" src="codex-database.webp"/>
+</div>
+<!-- Page 8 -->
+<div class="notebook-page">
+<h2>Website Screenshots</h2>
+<img class="notebook-image" decoding="async" loading="lazy" src="codex-home.png"/>
+<img class="notebook-image" decoding="async" loading="lazy" src="codex-leaderboard.png"/>
+</div>
+</div>
+<button class="prev-btn" onclick="changePage('pages5', -1)">Prev</button>
+<button class="next-btn" onclick="changePage('pages5', 1)">Next</button>
+</div>
+<div class="notebook" id="notebook2">
+<div class="close-btn" onclick="closeNotebook('notebook2')">✖</div>
+<div class="pages" id="pages2">
+<div class="notebook-page">
+<h2>Expense Tracker - Page 1: Objective</h2>
+<ul class="project-list">
+<li>To build a simple, user-friendly platform for managing personal income and expenses.</li>
+<li>Allow users to record daily transactions and categorize them effectively.</li>
+<li>Enable automatic calculation and display of balance, total income, and expenses.</li>
+<li>Provide monthly financial summaries to support better budgeting.</li>
+<li>Ensure each user’s data is secure and isolated using session-based login.</li>
+<li>Support features like editing, deleting, and filtering of transactions.</li>
+<li>Design the system to be responsive and work on multiple devices.</li>
+<li>Minimize backend complexity while ensuring accurate and consistent data management.</li>
+<li>Enhance financial discipline by helping users track and visualize their spending habits.</li>
+</ul>
+</div>
+<div class="notebook-page">
+<h2>Page 2: Features</h2>
+<ul class="project-list">
+<li><strong>Login System:</strong> Secure login with session tracking to protect user data.</li>
+<li><strong>Income Entry:</strong> Users can input income with date, amount, and source.</li>
+<li><strong>Expense Entry:</strong> Add expense details with category, amount, and purpose.</li>
+<li><strong>Transaction Management:</strong> Edit, delete, and update transaction records easily.
                     </li>
-                    <li><strong>Dashboard View:</strong> Summarized view of balance, income, and expenses.</li>
-                    <li><strong>Monthly Report:</strong> View categorized monthly summaries of expenses and income.</li>
-                    <li><strong>Category Filtering:</strong> Quickly filter records by category like food, rent, travel,
+<li><strong>Dashboard View:</strong> Summarized view of balance, income, and expenses.</li>
+<li><strong>Monthly Report:</strong> View categorized monthly summaries of expenses and income.</li>
+<li><strong>Category Filtering:</strong> Quickly filter records by category like food, rent, travel,
                         etc.</li>
-                    <li><strong>Password Change:</strong> Update password using form with validation.</li>
-                    <li><strong>Responsive Layout:</strong> Accessible and usable on mobile, tablet, and desktop.</li>
-                    <li><strong>User Feedback:</strong> Error messages and success alerts provided after actions.</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>Page 3: Tools Used</h2>
-                <ul class="project-list">
-                    <li><strong>HTML5:</strong> Used to create the basic structure and layout of web pages.</li>
-                    <li><strong>CSS3:</strong> Styling for UI design, form controls, dashboard layout, and
+<li><strong>Password Change:</strong> Update password using form with validation.</li>
+<li><strong>Responsive Layout:</strong> Accessible and usable on mobile, tablet, and desktop.</li>
+<li><strong>User Feedback:</strong> Error messages and success alerts provided after actions.</li>
+</ul>
+</div>
+<div class="notebook-page">
+<h2>Page 3: Tools Used</h2>
+<ul class="project-list">
+<li><strong>HTML5:</strong> Used to create the basic structure and layout of web pages.</li>
+<li><strong>CSS3:</strong> Styling for UI design, form controls, dashboard layout, and
                         responsiveness.</li>
-                    <li><strong>JavaScript:</strong> Dynamic behavior for forms, validation, and interactivity.</li>
-                    <li><strong>PHP:</strong> Server-side logic for handling user login, data insertion, updates, etc.
+<li><strong>JavaScript:</strong> Dynamic behavior for forms, validation, and interactivity.</li>
+<li><strong>PHP:</strong> Server-side logic for handling user login, data insertion, updates, etc.
                     </li>
-                    <li><strong>MySQL:</strong> Database for storing users, income, expense records.</li>
-                    <li><strong>XAMPP:</strong> Local web server used for development and testing.</li>
-                    <li><strong>Sessions:</strong> PHP sessions used to store login info and restrict access.</li>
-                    <li><strong>VS Code:</strong> Main editor used for writing and managing code.</li>
-                    <li><strong>File Structure:</strong> Organized directories for PHP files, assets, and modules.</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>Page 4: Functional Requirements</h2>
-                <ul class="project-list">
-                    <li><strong>User Login:</strong> Secure login with validation and session-based access control.</li>
-                    <li><strong>Transaction Input:</strong> Add income and expense records with relevant details.</li>
-                    <li><strong>Transaction Update:</strong> Edit or delete previous records from the dashboard.</li>
-                    <li><strong>Dashboard View:</strong> Visual summary of income, expense, and balance in real time.
+<li><strong>MySQL:</strong> Database for storing users, income, expense records.</li>
+<li><strong>XAMPP:</strong> Local web server used for development and testing.</li>
+<li><strong>Sessions:</strong> PHP sessions used to store login info and restrict access.</li>
+<li><strong>VS Code:</strong> Main editor used for writing and managing code.</li>
+<li><strong>File Structure:</strong> Organized directories for PHP files, assets, and modules.</li>
+</ul>
+</div>
+<div class="notebook-page">
+<h2>Page 4: Functional Requirements</h2>
+<ul class="project-list">
+<li><strong>User Login:</strong> Secure login with validation and session-based access control.</li>
+<li><strong>Transaction Input:</strong> Add income and expense records with relevant details.</li>
+<li><strong>Transaction Update:</strong> Edit or delete previous records from the dashboard.</li>
+<li><strong>Dashboard View:</strong> Visual summary of income, expense, and balance in real time.
                     </li>
-                    <li><strong>Category-Based Filtering:</strong> Sort records by categories (like Food, Travel, Rent).
+<li><strong>Category-Based Filtering:</strong> Sort records by categories (like Food, Travel, Rent).
                     </li>
-                    <li><strong>Monthly Reports:</strong> View expense/income records based on month or date range.</li>
-                    <li><strong>Password Management:</strong> Allow users to change password securely.</li>
-                    <li><strong>Logout:</strong> Proper logout mechanism to end sessions and secure data.</li>
-                    <li><strong>Error Handling:</strong> Show user-friendly error messages on invalid input.</li>
-                    <li><strong>Navigation:</strong> Smooth transitions between login, dashboard, entry forms, and
+<li><strong>Monthly Reports:</strong> View expense/income records based on month or date range.</li>
+<li><strong>Password Management:</strong> Allow users to change password securely.</li>
+<li><strong>Logout:</strong> Proper logout mechanism to end sessions and secure data.</li>
+<li><strong>Error Handling:</strong> Show user-friendly error messages on invalid input.</li>
+<li><strong>Navigation:</strong> Smooth transitions between login, dashboard, entry forms, and
                         reports.</li>
-                </ul>
-            </div>
-            <div class="notebook-page">
-                <h2>Page 5: UML Diagrams</h2>
-                <img src="architecture pet.jpeg" alt="Class Diagram" class="notebook-image" />
-                <img src="er pet.jpeg" alt="Sequence Diagram" class="notebook-image" />
-            </div>
-            <div class="notebook-page">
-                <h2>Page 6: Website Screenshots</h2>
-                <img src="class pet.jpeg" alt="E-Commerce Home Page" class="notebook-image" />
-                <img src="home pet.jpeg" alt="E-Commerce Product Page" class="notebook-image" />
-            </div>
-        </div>
-        <button class="prev-btn" onclick="changePage('pages2', -1)">Prev</button>
-        <button class="next-btn" onclick="changePage('pages2', 1)">Next</button>
-    </div>
-
-
-
-    <!-- NOTEBOOK -->
-    <div id="notebook6" class="notebook">
-
-        <div class="close-btn" onclick="closeNotebook('notebook6')">
+</ul>
+</div>
+<div class="notebook-page">
+<h2>Page 5: UML Diagrams</h2>
+<img alt="Class Diagram" class="notebook-image" decoding="async" loading="lazy" src="architecture pet.jpeg"/>
+<img alt="Sequence Diagram" class="notebook-image" decoding="async" loading="lazy" src="er pet.jpeg"/>
+</div>
+<div class="notebook-page">
+<h2>Page 6: Website Screenshots</h2>
+<img alt="E-Commerce Home Page" class="notebook-image" decoding="async" loading="lazy" src="class pet.jpeg"/>
+<img alt="E-Commerce Product Page" class="notebook-image" decoding="async" loading="lazy" src="home pet.jpeg"/>
+</div>
+</div>
+<button class="prev-btn" onclick="changePage('pages2', -1)">Prev</button>
+<button class="next-btn" onclick="changePage('pages2', 1)">Next</button>
+</div>
+<!-- NOTEBOOK -->
+<div class="notebook" id="notebook6">
+<div class="close-btn" onclick="closeNotebook('notebook6')">
             ✖
         </div>
-
-        <div class="pages" id="pages6">
-
-            <!-- PAGE 1 -->
-            <div class="notebook-page">
-
-                <h2>🧭 Objective</h2>
-
-                <ul class="project-list">
-
-                    <li>Develop an intelligent chatbot for IIIT Tiruchirappalli students, parents, and visitors.</li>
-
-                    <li>Provide instant access to campus, academic, hostel, and facility information.</li>
-
-                    <li>Enable seamless voice-based interaction using speech recognition technology.</li>
-
-                    <li>Reduce manual information lookup through automated responses.</li>
-
-                    <li>Improve accessibility using voice input and speech synthesis features.</li>
-
-                    <li>Create an engaging and responsive chatbot experience with modern UI.</li>
-
-                    <li>Deliver real-time answers through a structured FAQ knowledge base.</li>
-
-                    <li>Support users across desktop, tablet, and mobile devices.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 2 -->
-            <div class="notebook-page">
-
-                <h2>🧩 Features</h2>
-
-                <ul class="project-list">
-
-                    <li>Voice Input using Web Speech API.</li>
-
-                    <li>Voice Output using Speech Synthesis API.</li>
-
-                    <li>Real-Time Chat Interface.</li>
-
-                    <li>Comprehensive IIIT Trichy FAQ System.</li>
-
-                    <li>Smart Keyword-Based Query Matching.</li>
-
-                    <li>Interactive Suggested Questions.</li>
-
-                    <li>Typing Indicators and Message Animations.</li>
-
-                    <li>Responsive Design for All Devices.</li>
-
-                    <li>Accessibility Support with Voice Controls.</li>
-
-                    <li>Modern IIIT Trichy Branded User Interface.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 3 -->
-            <div class="notebook-page">
-
-                <h2>🛠️ Technologies Used</h2>
-
-                <ul class="project-list">
-
-                    <li><strong>Frontend:</strong> React.js</li>
-
-                    <li><strong>Programming Language:</strong> TypeScript</li>
-
-                    <li><strong>Styling:</strong> Tailwind CSS</li>
-
-                    <li><strong>Voice Recognition:</strong> Web Speech API</li>
-
-                    <li><strong>Voice Responses:</strong> Speech Synthesis API</li>
-
-                    <li><strong>Build Tool:</strong> Vite</li>
-
-                    <li><strong>Icons:</strong> Lucide React</li>
-
-                    <li><strong>State Management:</strong> React Hooks</li>
-
-                    <li><strong>Deployment:</strong> GitHub Pages</li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 4 -->
-            <div class="notebook-page">
-
-                <h2>🎓 Information Covered</h2>
-
-                <ul class="project-list">
-
-                    <li>Academic Departments and Programs.</li>
-
-                    <li>Hostel Facilities and Amenities.</li>
-
-                    <li>Mess Timings and Dining Information.</li>
-
-                    <li>Campus Laboratories and Resources.</li>
-
-                    <li>Library and Medical Facilities.</li>
-
-                    <li>Institution Vision and Mission.</li>
-
-                    <li>Student Support Services.</li>
-
-                    <li>General Campus Information.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 5 -->
-            <div class="notebook-page">
-
-                <h2>✅ Functional Requirements</h2>
-
-                <ul class="project-list">
-
-                    <li>Accept user questions through text input.</li>
-
-                    <li>Accept user questions through voice input.</li>
-
-                    <li>Generate instant responses from FAQ database.</li>
-
-                    <li>Convert chatbot responses into speech output.</li>
-
-                    <li>Display chat history in real time.</li>
-
-                    <li>Provide responsive user experience.</li>
-
-                    <li>Support accessibility features.</li>
-
-                    <li>Handle multiple categories of campus information.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 6 -->
-            <div class="notebook-page">
-
-                <h2>📷 Project Screenshot</h2>
-
-                <img src="iiit-chatbot-ui.png" alt="IIIT Trichy Chatbot Interface" class="notebook-image" />
-
-            </div>
-
-            <!-- PAGE 7 -->
-            <div class="notebook-page">
-
-                <h2>⚠️ Limitations</h2>
-
-                <ul class="project-list">
-
-                    <li>Currently relies on predefined FAQ data.</li>
-
-                    <li>Cannot answer questions outside available knowledge base.</li>
-
-                    <li>Voice recognition accuracy depends on browser support.</li>
-
-                    <li>Internet connection required for deployment access.</li>
-
-                    <li>Limited multilingual support.</li>
-
-                </ul>
-
-            </div>
-
-            <!-- PAGE 8 -->
-            <div class="notebook-page">
-
-                <h2>🚀 Future Scope</h2>
-
-                <ul class="project-list">
-
-                    <li>AI-powered Natural Language Processing integration.</li>
-
-                    <li>Support for multiple Indian languages.</li>
-
-                    <li>Student Login and Personalized Responses.</li>
-
-                    <li>Real-Time Event and Placement Updates.</li>
-
-                    <li>Integration with Campus Management Systems.</li>
-
-                    <li>Mobile Application Development.</li>
-
-                    <li>Advanced Voice Assistant Capabilities.</li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-        <button class="prev-btn" onclick="changePage('pages6', -1)">
+<div class="pages" id="pages6">
+<!-- PAGE 1 -->
+<div class="notebook-page">
+<h2>🧭 Objective</h2>
+<ul class="project-list">
+<li>Develop an intelligent chatbot for IIIT Tiruchirappalli students, parents, and visitors.</li>
+<li>Provide instant access to campus, academic, hostel, and facility information.</li>
+<li>Enable seamless voice-based interaction using speech recognition technology.</li>
+<li>Reduce manual information lookup through automated responses.</li>
+<li>Improve accessibility using voice input and speech synthesis features.</li>
+<li>Create an engaging and responsive chatbot experience with modern UI.</li>
+<li>Deliver real-time answers through a structured FAQ knowledge base.</li>
+<li>Support users across desktop, tablet, and mobile devices.</li>
+</ul>
+</div>
+<!-- PAGE 2 -->
+<div class="notebook-page">
+<h2>🧩 Features</h2>
+<ul class="project-list">
+<li>Voice Input using Web Speech API.</li>
+<li>Voice Output using Speech Synthesis API.</li>
+<li>Real-Time Chat Interface.</li>
+<li>Comprehensive IIIT Trichy FAQ System.</li>
+<li>Smart Keyword-Based Query Matching.</li>
+<li>Interactive Suggested Questions.</li>
+<li>Typing Indicators and Message Animations.</li>
+<li>Responsive Design for All Devices.</li>
+<li>Accessibility Support with Voice Controls.</li>
+<li>Modern IIIT Trichy Branded User Interface.</li>
+</ul>
+</div>
+<!-- PAGE 3 -->
+<div class="notebook-page">
+<h2>🛠️ Technologies Used</h2>
+<ul class="project-list">
+<li><strong>Frontend:</strong> React.js</li>
+<li><strong>Programming Language:</strong> TypeScript</li>
+<li><strong>Styling:</strong> Tailwind CSS</li>
+<li><strong>Voice Recognition:</strong> Web Speech API</li>
+<li><strong>Voice Responses:</strong> Speech Synthesis API</li>
+<li><strong>Build Tool:</strong> Vite</li>
+<li><strong>Icons:</strong> Lucide React</li>
+<li><strong>State Management:</strong> React Hooks</li>
+<li><strong>Deployment:</strong> GitHub Pages</li>
+</ul>
+</div>
+<!-- PAGE 4 -->
+<div class="notebook-page">
+<h2>🎓 Information Covered</h2>
+<ul class="project-list">
+<li>Academic Departments and Programs.</li>
+<li>Hostel Facilities and Amenities.</li>
+<li>Mess Timings and Dining Information.</li>
+<li>Campus Laboratories and Resources.</li>
+<li>Library and Medical Facilities.</li>
+<li>Institution Vision and Mission.</li>
+<li>Student Support Services.</li>
+<li>General Campus Information.</li>
+</ul>
+</div>
+<!-- PAGE 5 -->
+<div class="notebook-page">
+<h2>✅ Functional Requirements</h2>
+<ul class="project-list">
+<li>Accept user questions through text input.</li>
+<li>Accept user questions through voice input.</li>
+<li>Generate instant responses from FAQ database.</li>
+<li>Convert chatbot responses into speech output.</li>
+<li>Display chat history in real time.</li>
+<li>Provide responsive user experience.</li>
+<li>Support accessibility features.</li>
+<li>Handle multiple categories of campus information.</li>
+</ul>
+</div>
+<!-- PAGE 6 -->
+<div class="notebook-page">
+<h2>📷 Project Screenshot</h2>
+<img alt="IIIT Trichy Chatbot Interface" class="notebook-image" decoding="async" loading="lazy" src="iiit-chatbot-ui.webp"/>
+</div>
+<!-- PAGE 7 -->
+<div class="notebook-page">
+<h2>⚠️ Limitations</h2>
+<ul class="project-list">
+<li>Currently relies on predefined FAQ data.</li>
+<li>Cannot answer questions outside available knowledge base.</li>
+<li>Voice recognition accuracy depends on browser support.</li>
+<li>Internet connection required for deployment access.</li>
+<li>Limited multilingual support.</li>
+</ul>
+</div>
+<!-- PAGE 8 -->
+<div class="notebook-page">
+<h2>🚀 Future Scope</h2>
+<ul class="project-list">
+<li>AI-powered Natural Language Processing integration.</li>
+<li>Support for multiple Indian languages.</li>
+<li>Student Login and Personalized Responses.</li>
+<li>Real-Time Event and Placement Updates.</li>
+<li>Integration with Campus Management Systems.</li>
+<li>Mobile Application Development.</li>
+<li>Advanced Voice Assistant Capabilities.</li>
+</ul>
+</div>
+</div>
+<button class="prev-btn" onclick="changePage('pages6', -1)">
             Prev
         </button>
-
-        <button class="next-btn" onclick="changePage('pages6', 1)">
+<button class="next-btn" onclick="changePage('pages6', 1)">
             Next
         </button>
-
-    </div>
-
-
-
-
-
-
-
-
-    <section id="education" class="education-section">
-        <h2>🎓 My Education</h2>
-        <p>Click on any card to explore details!</p>
-
-        <div class="edu-card" onclick="openEduPopup('school')">
-            <h3>🧮 School (SSC)</h3>
-            <h4>Sri Vijaya Bharathi High School</h4>
-            <p>Completed in 2020 | CGPA: 9.8/10</p>
-        </div>
-        <div class="edu-card" onclick="openEduPopup('inter')">
-            <h3>📐 Intermediate (MPC)</h3>
-            <h4>Sri Chaitanya Junior Kalasala</h4>
-            <p>Completed in 2022 | Marks: 939/1000</p>
-        </div>
-        <div class="edu-card" onclick="openEduPopup('btech')">
-            <h3>💻 B.Tech – Computer Science</h3>
-            <h4>Indian Institute Of Information Technology Tiruchirappalli</h4>
-            <p>2022 – 2026 | Current CGPA: 7.0</p>
-        </div>
-    </section>
-
-    <div class="edu-popup" id="eduPopup">
-        <div class="edu-popup-content" id="eduPopupContent">
-            <button class="popup-close" onclick="closeEduPopup()">×</button>
-        </div>
-    </div>
-    <div id="imagePopup" onclick="closeImagePopup(event)">
-        <div id="imagePopupContent">
-            <img id="popupImage" src="" alt="Preview" />
-            <button id="closePopupBtn" onclick="closeImagePopup(event)">×</button>
-        </div>
-    </div>
-
-    <section id="certificate" class="certificates-section">
-        <h1 class="certificates-heading">Certificates of Alajingi Ganesh</h1>
-
-        <div class="certificates-grid">
-            <div class="certificate-card" onclick="openCertificate('certificates/summer Internship.jpeg')">Web
+</div>
+        <div class="notebook project-notebook" id="notebook7"><button class="close-btn" onclick="closeNotebook('notebook7')" type="button" aria-label="Close project notebook">×</button><div class="pages" id="pages7">
+        <div class="notebook-page"><h1>Employee Attendance &amp; Analytics</h1><h2>Project overview</h2><p>A full-stack workforce tool for managing employee records and attendance in one place. It keeps an audit trail for attendance corrections and summarizes workforce activity for quick review.</p><p><strong>My focus:</strong> connecting a FastAPI backend to MongoDB and presenting clear attendance analytics through Streamlit.</p></div>
+        <div class="notebook-page"><h2>Features &amp; technology</h2><ul class="project-list"><li>Employee and attendance record management.</li><li>Attendance corrections recorded with audit history.</li><li>Workforce and department-level analytics.</li><li>FastAPI endpoints with Pydantic validation.</li><li>MongoDB persistence and Streamlit dashboards.</li><li>Automated API tests using pytest and HTTPX.</li></ul></div>
+        <div class="notebook-page"><h2>Workflow &amp; next steps</h2><p>Administrators manage employee records, enter or correct attendance, and review summaries. The API validates requests, persists updates and exposes the information used by the dashboard.</p><p>Future improvements could include authentication roles, exportable reports, notifications and broader dashboard filters.</p><p><a href="https://github.com/AlajingiGanesh/employee-attendance-analytics-api" target="_blank" rel="noopener">Open GitHub repository ↗</a></p></div>
+        </div><button class="prev-btn" onclick="changePage('pages7',-1)" type="button">Prev</button><button class="next-btn" onclick="changePage('pages7',1)" type="button">Next</button></div>
+        <div class="notebook project-notebook" id="notebook8"><button class="close-btn" onclick="closeNotebook('notebook8')" type="button" aria-label="Close project notebook">×</button><div class="pages" id="pages8">
+        <div class="notebook-page"><h1>Creative Solutions AI Assistant</h1><h2>Project overview</h2><p>A website-grounded assistant that helps visitors find information through conversational questions. Responses are generated from relevant site content and can point users back to supporting sources.</p><p><strong>My focus:</strong> building a polished, responsive assistant experience with a retrieval-backed server integration.</p></div>
+        <div class="notebook-page"><h2>Features &amp; technology</h2><ul class="project-list"><li>Retrieves relevant website information to ground answers.</li><li>Provides source links alongside responses.</li><li>Responsive chat interface with voice input and theme options.</li><li>Next.js, React, TypeScript and Tailwind CSS.</li><li>Server-side OpenAI API integration.</li></ul></div>
+        <div class="notebook-page"><h2>Product details &amp; next steps</h2><p>The client sends a visitor question to a server-side route, which searches available site context and returns a grounded response. Keeping model access on the server avoids exposing API credentials in the browser.</p><p>Future improvements could include richer source previews, evaluation of answer quality and expanded content ingestion.</p><p><a href="https://creative-solutions-ai-assistant.vercel.app/" target="_blank" rel="noopener">Open live website ↗</a> · <a href="https://github.com/AlajingiGanesh/creative-solutions-ai-assistant" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+        </div><button class="prev-btn" onclick="changePage('pages8',-1)" type="button">Prev</button><button class="next-btn" onclick="changePage('pages8',1)" type="button">Next</button></div>
+        <div class="notebook project-notebook" id="notebook9"><button class="close-btn" onclick="closeNotebook('notebook9')" type="button" aria-label="Close project notebook">×</button><div class="pages" id="pages9">
+        <div class="notebook-page"><h1>Employee Management System</h1><h2>Project overview</h2><p>A Java desktop application for maintaining employee records. It provides a straightforward interface for creating, viewing, updating and removing records while storing the data in MySQL.</p></div>
+        <div class="notebook-page"><h2>Features &amp; technology</h2><ul class="project-list"><li>Java Swing interface for desktop workflows.</li><li>Create, read, update and delete employee records.</li><li>Input validation and employee ID generation.</li><li>JDBC integration with a MySQL database.</li><li>Separates the user interface from database operations.</li></ul></div>
+        <div class="notebook-page"><h2>Workflow &amp; next steps</h2><p>Users enter employee details in the desktop interface. The application validates the input, uses JDBC to persist the requested operation and refreshes the displayed records.</p><p>Future improvements could include role-based access, search and filtering, and exportable employee reports.</p><p><a href="https://github.com/AlajingiGanesh/Employee-Management-System" target="_blank" rel="noopener">Open GitHub repository ↗</a></p></div>
+        </div><button class="prev-btn" onclick="changePage('pages9',-1)" type="button">Prev</button><button class="next-btn" onclick="changePage('pages9',1)" type="button">Next</button></div>
+        <div class="notebook project-notebook" id="notebook10"><button class="close-btn" onclick="closeNotebook('notebook10')" type="button" aria-label="Close project notebook">×</button><div class="pages" id="pages10">
+        <div class="notebook-page"><h1>Custom Ray Tracing Engine</h1><h2>Project overview</h2><p>A CPU-based rendering project exploring how light interacts with geometry and materials. The engine traces rays through a scene to produce rendered images and supports recursive effects.</p><p><strong>My focus:</strong> implementing the rendering pipeline and extending the scene with custom shapes, meshes and materials.</p></div>
+        <div class="notebook-page"><h2>Features &amp; technology</h2><ul class="project-list"><li>C++ implementation with CMake build configuration.</li><li>CPU ray tracing and recursive path tracing.</li><li>Custom triangle, pyramid and cube geometry.</li><li>OBJ mesh support and texture mapping.</li><li>Material handling for glass and metal surfaces.</li></ul></div>
+        <div class="notebook-page"><h2>Rendering workflow &amp; next steps</h2><p>Camera rays are generated for scene pixels, tested against scene geometry and shaded using the material and lighting response. Recursive paths allow reflective or transmissive surfaces to contribute to the final image.</p><p>Future improvements could include acceleration structures, more light types and additional sampling strategies.</p><p><a href="https://github.com/AlajingiGanesh/Ray_Tracing" target="_blank" rel="noopener">Open GitHub repository ↗</a></p></div>
+        </div><button class="prev-btn" onclick="changePage('pages10',-1)" type="button">Prev</button><button class="next-btn" onclick="changePage('pages10',1)" type="button">Next</button></div>
+        <div class="notebook project-notebook" id="notebook11"><button class="close-btn" onclick="closeNotebook('notebook11')" type="button" aria-label="Close project notebook">×</button><div class="pages" id="pages11">
+        <div class="notebook-page"><h1>Smart Expense Tracker API</h1><h2>Project overview</h2><p>A lightweight REST API for recording and reviewing expenses. It supports filtering and total calculations while storing validated entries in JSON-backed persistence.</p></div>
+        <div class="notebook-page"><h2>Features &amp; technology</h2><ul class="project-list"><li>Python API built with FastAPI.</li><li>Pydantic models validate expense data.</li><li>Create, list, filter and delete expense records.</li><li>Calculate totals overall and by category.</li><li>JSON file persistence and pytest coverage.</li></ul></div>
+        <div class="notebook-page"><h2>API workflow &amp; next steps</h2><p>Clients submit expense records to the API. Pydantic validates incoming data, the service persists accepted entries and list or summary operations return filtered results and totals.</p><p>Future improvements could include database-backed storage, authentication, recurring expenses and a dedicated frontend.</p><p><a href="https://github.com/AlajingiGanesh/smart-expense-tracker-api" target="_blank" rel="noopener">Open GitHub repository ↗</a></p></div>
+        </div><button class="prev-btn" onclick="changePage('pages11',-1)" type="button">Prev</button><button class="next-btn" onclick="changePage('pages11',1)" type="button">Next</button></div>
+<section class="experience-section" id="internships">
+<div class="section-eyebrow">EXPERIENCE</div>
+<h2 class="section-heading">Internships &amp; Practical Experience</h2>
+<p class="section-subtitle">Hands-on learning through development, AI and real project work.</p>
+<div class="experience-grid">
+<article class="experience-card">
+<span class="experience-date">May – Aug 2025</span>
+<h3>Web Development Intern</h3><h4>IStudio</h4>
+<p>Worked with HTML, CSS, JavaScript, Bootstrap and PHP. Built and improved website features including search, categories and cart interactions.</p>
+<div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>PHP</span></div>
+<a class="experience-link" href="https://alajingiganesh.github.io/ecommerce-website/" rel="noopener noreferrer" target="_blank">Live Demo ↗</a>
+</article>
+<article class="experience-card">
+<span class="experience-date">June – July 2026</span>
+<h3>Artificial Intelligence Virtual Internship</h3><h4>CodSoft</h4>
+<p>Built a rule-based chatbot, a Tic-Tac-Toe game using Minimax with alpha-beta pruning, and a movie recommendation system using TF-IDF.</p>
+<div class="tag-row"><span>Python</span><span>AI</span><span>Minimax</span><span>TF-IDF</span><span>Streamlit</span></div>
+<div aria-label="CodSoft internship project demos" class="internship-project-links">
+<a class="experience-link" href="https://codsoft-chatbot-ai.streamlit.app/" rel="noopener noreferrer" target="_blank">Rule-Based AI Chatbot ↗</a>
+<a class="experience-link" href="https://codsoft-tictactoe-ai.streamlit.app/" rel="noopener noreferrer" target="_blank">Tic Tac Toe AI ↗</a>
+<a class="experience-link" href="https://codsoft-movie-recommendation.streamlit.app/" rel="noopener noreferrer" target="_blank">Movie Recommendation System ↗</a>
+</div>
+</article>
+</div>
+</section>
+<section class="achievements-section" id="achievements"><div class="section-eyebrow">CAMPUS LIFE &amp; TEAM SPIRIT</div><h2 class="section-heading">Achievements &amp; Leadership</h2><p class="section-subtitle">Campus innovation challenges, sports achievements and the student roles I have been proud to take on.</p><div class="achievement-grid">
+<article class="achievement-card" onclick="openCertificate('achievements/Google_fun_Certificate.pdf')"><div class="achievement-icon">✦</div><span class="achievement-years">2026</span><h3>Freshers' Party Night Challenge</h3><p>Participated in the Google Student Ambassador Program 2026 campus innovation and creativity challenge.</p><span class="achievement-action">View certificate ↗</span></article>
+<article class="achievement-card" onclick="openAchievementGallery('Carroms Cup', ['college/carroms cup.jpg'])"><div class="achievement-icon">♛</div><span class="achievement-years">COLLEGE CUP</span><h3>Carroms Cup</h3><p>Celebrated a college Carroms Cup win with the team.</p><span class="achievement-action">View team photo ↗</span></article>
+<article class="achievement-card" onclick="openAchievementGallery('Cricket Cup', ['college/cricket winners.jpg'])"><div class="achievement-icon">◉</div><span class="achievement-years">COLLEGE CUP</span><h3>Cricket Cup</h3><p>Part of the team that won the college Cricket Cup.</p><span class="achievement-action">View team photo ↗</span></article>
+<article class="achievement-card" onclick="openAchievementGallery('Kabaddi Cup', ['achievements/kabaddi-team.jpeg'])"><div class="achievement-icon">✦</div><span class="achievement-years">COLLEGE CUP</span><h3>Kabaddi Cup</h3><p>Part of the college Kabaddi Cup-winning team.</p><span class="achievement-action">View achievement ↗</span></article>
+<article class="achievement-card" onclick="openAchievementGallery('School Pupil Leader', ['school/all students.jpg','school/scouts and guides.jpg','school/me teachersday.jpg','school/me with principal.jpg','school/me with pt sir.jpg'])"><div class="achievement-icon">♙</div><span class="achievement-years">2 YEARS</span><h3>School Pupil Leader</h3><p>Served for two years, supporting student activities and school events.</p><span class="achievement-action">View photos ↗</span></article>
+<article class="achievement-card" onclick="openAchievementGallery('Carrom Coordinator', ['college/carroms cup.jpg','achievements/carrom-event.jpeg'])"><div class="achievement-icon">♧</div><span class="achievement-years">2 YEARS</span><h3>Carrom Coordinator</h3><p>Coordinated college Carrom Club activities and helped organize events for two years.</p><span class="achievement-action">View photos ↗</span></article>
+<article class="achievement-card" onclick="openAchievementGallery('Dance Coordinator', ['achievements/dance-event-1.png','achievements/dance-event-2.png'])"><div class="achievement-icon">♫</div><span class="achievement-years">2 YEARS</span><h3>Dance Coordinator</h3><p>Coordinated dance activities, event preparations and performances for two years.</p><span class="achievement-action">View photos ↗</span></article>
+</div></section>
+<section class="education-section" id="education">
+<h2>🎓 My Education</h2>
+<p>Click on any card to explore details!</p>
+<div class="edu-card" onclick="openEduPopup('school')">
+<h3>🧮 School (SSC)</h3>
+<h4>Sri Vijaya Bharathi High School</h4>
+<p>Completed in 2020 | 98.0%</p>
+</div>
+<div class="edu-card" onclick="openEduPopup('inter')">
+<h3>📐 Intermediate (MPC)</h3>
+<h4>Sri Chaitanya Junior Kalasala</h4>
+<p>Completed in 2022 | 93.9%</p>
+</div>
+<div class="edu-card" onclick="openEduPopup('btech')">
+<h3>💻 B.Tech – Computer Science</h3>
+<h4>Indian Institute Of Information Technology Tiruchirappalli</h4>
+<p>2022 – 2026 | CGPA: 6.80 | Graduated May 2026</p>
+</div>
+</section>
+<div class="edu-popup" id="eduPopup">
+<div aria-labelledby="eduBookTitle" aria-modal="true" class="edu-popup-content" id="eduPopupContent" role="dialog">
+<button aria-label="Close education notebook" class="popup-close" onclick="closeEduPopup()" type="button">×</button>
+<div class="edu-book">
+<div class="edu-book-heading"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.9-10.9-3.2-3.2L5 15.8 4 20Z"/><path d="m14.7 6.1 3.2 3.2M4 20l5.2-5.2"/></svg></span><div><p class="section-eyebrow">A LITTLE BOOK OF MEMORIES</p><h2 id="eduBookTitle"></h2></div></div>
+<div class="edu-book-page" id="eduBookPage"></div>
+<div class="edu-book-controls"><button id="eduPrev" onclick="changeEduMemory(-1)" type="button">Previous</button><span id="eduPageCount"></span><button id="eduNext" onclick="changeEduMemory(1)" type="button">Next memory</button><button class="edu-close-book" id="eduCloseBook" onclick="closeEduPopup()" type="button">Close book</button></div>
+</div>
+</div>
+</div>
+<div id="imagePopup" onclick="closeImagePopup(event)">
+<div id="imagePopupContent">
+<img alt="Preview" id="popupImage"/>
+<button id="closePopupBtn" onclick="closeImagePopup(event)">×</button>
+</div>
+</div>
+<section class="certificates-section" id="certificate">
+<h1 class="certificates-heading">Certificates of Alajingi Ganesh</h1>
+<div class="certificates-grid">
+<div class="certificate-card" onclick="openCertificate('certificates/summer internship.jpeg')">Web
                 Development Internship Certification</div>
-            <div class="certificate-card" onclick="openCertificate('certificates/besant.jpeg')">Java (Besant Technology)
+<div class="certificate-card" onclick="openCertificate('certificates/besant.jpeg')">Java (Besant Technology)
                 Certification</div>
-            <div class="certificate-card" onclick="openCertificate('certificates/Cloud Computing.jpeg')">Cloud
-                Computing (NPTEL)</div>
-            <div class="certificate-card" onclick="openCertificate('certificates/Data Analytics with Python.jpeg')">Data
-                Analytics with Python (NPTEL)</div>
-            <div class="certificate-card" onclick="openCertificate('certificates/icat.jpeg')">Participation ICAT Exam</div>
-            <div class="certificate-card" onclick="openCertificate('certificates/codsoft.jpeg')">CodSoft Offer Letter</div>
-        </div>
-
-        <div id="certificate-popup" class="certificate-popup">
-            <div class="certificate-popup-content">
-                <span class="close-popup" onclick="closeCertificatePopup()">&times;</span>
-                <img id="certificate-file" src="" alt="Certificate" />
-            </div>
-        </div>
-    </section>
-
-    <section id="Contact" class="contact-section">
-        <h2>📬 Contact Me</h2>
-        <p>
-            I’m a passionate learner, open to opportunities and collaboration.<br>
+<div class="certificate-card" onclick="openCertificate('certificates/icat.jpeg')">Participation ICAT Exam</div>
+<div class="certificate-card" onclick="openCertificate('certificates/codsoft-certificate.pdf')"><span class="certificate-symbol">✦</span><strong>CodSoft Artificial Intelligence Virtual Internship Certificate</strong><small>View certificate</small></div>
+<div class="certificate-card" onclick="openCertificate('certificates/aws-certificate.pdf')"><span class="certificate-symbol">☁️</span><strong>AWS Cloud Practitioner Essentials</strong><small>View certificate</small></div>
+<div class="certificate-card" onclick="openCertificate('certificates/tcs-dataplus.pdf')"><span class="certificate-symbol">📈</span><strong>TCS MasterCraft DataPlus</strong><small>View certificate</small></div>
+<div class="certificate-card" onclick="openCertificate('certificates/ey-certificate.pdf')"><span class="certificate-symbol">🛡️</span><strong>EY Technology Risk Virtual Job Simulation</strong><small>View certificate</small></div>
+<div class="certificate-card" onclick="openCertificate('certificates/deloitte-certificate.pdf')"><span class="certificate-symbol">📊</span><strong>Deloitte Data Analytics Job Simulation</strong><small>View certificate</small></div>
+</div>
+<div class="certificate-popup" id="certificate-popup">
+<div class="certificate-popup-content">
+<span class="close-popup" onclick="closeCertificatePopup()">×</span>
+<img alt="Certificate" id="certificate-file" style="display:none"/>
+</div>
+</div>
+</section>
+<section class="contact-section" id="Contact">
+<h2>📬 Contact Me</h2>
+<p>
+            I’m a passionate learner, open to opportunities and collaboration.<br/>
             Let’s connect and build something exciting together!
         </p>
-
-        <div class="contact-info-container">
-            <div class="contact-card" onclick="triggerContact('📧','mailto:ganeshalajingi123@gmail.com')">
-                <div>📧</div>
-                <h4>Email</h4>
-                <p>ganeshalajingi123@gmail.com</p>
-            </div>
-            <div class="contact-card">
-                <div>📍</div>
-                <h4>Location</h4>
-                <p>Hyderabad, India</p>
-            </div>
-            <div class="contact-card" onclick="triggerContact('📞','tel:+917330767553')">
-                <div>📞</div>
-                <h4>Phone</h4>
-                <p>+91 73307 67553</p>
-            </div>
-        </div>
-
-        <form id="contactForm" onsubmit="handleSubmit(event)" class="contact-form">
-            <input type="text" name="name" placeholder="Your Name" required />
-            <input type="email" name="email" placeholder="Your Email" required />
-            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-            <button type="submit">Let's Connect 🚀</button>
-        </form>
-
-        <div id="popupOverlay" class="popup-overlay">
-            <div id="thankYouPopup" class="popup-container">
-                <span class="close-btn" onclick="closePopup()">×</span>
-                <div class="popup-video">
-                    <video width="100%" autoplay muted loop>
-                        <source src="Thankyou.mp4" type="video/mp4" />
+<div class="contact-info-container">
+<div class="contact-card" onclick="triggerContact('📧','mailto:ganeshalajingi123@gmail.com')">
+<div>📧</div>
+<h4>Email</h4>
+<p>ganeshalajingi123@gmail.com</p>
+</div>
+<div class="contact-card">
+<div>📍</div>
+<h4>Location</h4>
+<p>Hyderabad, India</p>
+</div>
+<div class="contact-card" onclick="triggerContact('📞','tel:+917330767553')">
+<div>📞</div>
+<h4>Phone</h4>
+<p>+91 73307 67553</p>
+</div>
+</div>
+<form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+<input name="name" placeholder="Your Name" required="" type="text"/>
+<input name="email" placeholder="Your Email" required="" type="email"/>
+<textarea name="message" placeholder="Your Message" required="" rows="5"></textarea>
+<button type="submit">Send via WhatsApp ↗</button>
+<p class="contact-email-option">Prefer email? <a href="mailto:ganeshalajingi123@gmail.com">Compose an email to Ganesh</a></p>
+</form>
+<div class="popup-overlay" id="popupOverlay">
+<div class="popup-container" id="thankYouPopup">
+<span class="close-btn" onclick="closePopup()">×</span>
+<div class="popup-video">
+<video autoplay="" loop="" muted="" preload="metadata" width="100%">
+<source src="Thankyou.mp4" type="video/mp4"/>
                         Your browser does not support the video tag.
                     </video>
-                </div>
-                <h2>Thanks for connecting to <span>Alajingi Ganesh</span>!</h2>
-                <p>Ganesh will contact you shortly. Have a great day!</p>
-            </div>
-        </div>
-    </section>
+</div>
+<h2>Thanks for connecting to <span>Alajingi Ganesh</span>!</h2>
+<p>Ganesh will contact you shortly. Have a great day!</p>
+</div>
+</div>
+</section>
+<button id="scrollTopBtn" title="Back to Top">⤴</button>
+<div class="achievement-modal" id="achievementModal" aria-hidden="true"><div class="achievement-modal-panel" role="dialog" aria-modal="true" aria-labelledby="achievementModalTitle"><button class="achievement-modal-close" type="button" onclick="closeAchievementGallery()" aria-label="Close gallery">×</button><div class="achievement-modal-heading"><span class="pen-draw">✍️</span><h2 id="achievementModalTitle">Achievement Photos</h2></div><div class="achievement-gallery" id="achievementGallery"></div><p class="gallery-hint">Swipe or scroll to view photos. Tap any photo to enlarge.</p></div></div>
+<footer>
+<div class="social-icons">
+<a aria-label="GitHub" class="footer-icon" href="https://github.com/AlajingiGanesh" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1.76 2.45 4.65 1.75.1-.73.39-1.23.7-1.52-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.21 1.16-2.99-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.1-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.67.11 2.96.72.78 1.16 1.77 1.16 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+<a aria-label="LinkedIn" class="footer-icon" href="https://linkedin.com/in/alajingiganesh" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.2 3.2a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9h3.7v11.6H3.4V9Zm5.9 0h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.7v6.2h-3.7v-5.5c0-1.3 0-3.1-1.9-3.1s-2.2 1.5-2.2 3v5.6H9.3V9Z"/></svg></a>
+<a aria-label="Email" class="footer-icon" href="mailto:ganeshalajingi123@gmail.com" title="Email"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5.5h18a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 17V7A1.5 1.5 0 0 1 3 5.5Zm9 7.1 8.2-5.4H3.8l8.2 5.4Zm-8.5 4.4h17V9l-8.1 5.3a.8.8 0 0 1-.9 0L3.5 9v8Z"/></svg></a>
+<a aria-label="Facebook" class="footer-icon" href="https://www.facebook.com/profile.php?id=100080448969400" rel="noopener noreferrer" target="_blank" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.6v3.1h2.7v8h3.2Z"/></svg></a>
+<a aria-label="Instagram" class="footer-icon" href="https://www.instagram.com/reel/C-FoNLhudiD/?igsh=MWJtbDNkbnBtcHlnbg==" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.2 2.5h9.6a4.7 4.7 0 0 1 4.7 4.7v9.6a4.7 4.7 0 0 1-4.7 4.7H7.2a4.7 4.7 0 0 1-4.7-4.7V7.2a4.7 4.7 0 0 1 4.7-4.7Zm0 1.8a2.9 2.9 0 0 0-2.9 2.9v9.6a2.9 2.9 0 0 0 2.9 2.9h9.6a2.9 2.9 0 0 0 2.9-2.9V7.2a2.9 2.9 0 0 0-2.9-2.9H7.2Zm4.8 2.4a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6Zm0 1.8a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm5.5-3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
+</div>
+<p>© 2026 <strong>Alajingi Ganesh</strong> — Built with curiosity and code.</p>
 
-    <button id="scrollTopBtn" title="Back to Top">⤴</button>
-
-    <footer>
-        <div class="social-icons">
-            <a href="https://github.com/AlajingiGanesh" target="_blank" title="GitHub" class="footer-icon">🐙</a>
-            <a href="https://linkedin.com/in/alajingiganesh" target="_blank" title="LinkedIn" class="footer-icon">🔗</a>
-            <a href="mailto:ganeshalajingi123@gmail.com" title="Email" class="footer-icon">✉️</a>
-            <a href="https://www.facebook.com/profile.php?id=100080448969400" target="_blank" title="Facebook"
-                class="footer-icon">📘</a>
-            <a href="https://www.instagram.com/reel/C-FoNLhudiD/?igsh=MWJtbDNkbnBtcHlnbg==" target="_blank"
-                title="Instagram" class="footer-icon">📸</a>
-        </div>
-        <p>&copy; 2025 <strong>Alajingi Ganesh</strong> — All rights reserved.</p>
-        <button onclick="scrollToTop()" title="Back to Top" class="footer-scroll-btn">☝️</button>
-    </footer>
-
-    <script src="script.js"></script>
-
-
-    <!-- PERSONAL DOCUMENTS POPUP -->
-    <div id="docPopup" class="popup">
-
-        <div class="popup-content">
-
-            <span class="close-btn" onclick="closeDocuments()">&times;</span>
-
-            <h2>Personal Documents</h2>
-
-            <button onclick="openDoc('documents/Aadhar.pdf')">Aadhar Card</button>
-
-            <button onclick="openDoc('documents/10th.pdf')">10th Certificate</button>
-
-            <button onclick="openDoc('documents/12th.pdf')">Intermediate Certificate</button>
-
-            <button onclick="openDoc('documents/bank passbook.pdf')">Bank Passbook</button>
-
-            <button onclick="openDoc('documents/caste_certificate.pdf')">Caste Certificate</button>
-
-            <button onclick="openDoc('documents/income certificate.pdf')">Income Certificate</button>
-
-            <button onclick="openDoc('documents/medical.pdf')">Medical Certificate</button>
-
-            <button onclick="openDoc('documents/sign.pdf')">Signature</button>
-
-            <button onclick="openDoc('documents/atm and pan.pdf')">ATM and PAN Cards</button>
-
-        </div>
-
-    </div>
-
-    <div id="customAlert" class="custom-alert">
-
-        <div class="custom-alert-box">
-
-            <h2>Please Verify Ganesh</h2>
-
-            <p>Wrong Password!</p>
-
-            <button onclick="closeAlert()">OK</button>
-
-        </div>
-
-    </div>
-
-    <script>
-
-        function openDocuments() {
-
-            let password = prompt("Enter Password");
-
-            if (password === "JMTGN") {
-
-                document.getElementById("docPopup").style.display = "flex";
-
-            }
-            else {
-
-                document.getElementById("customAlert").style.display = "flex";
-
-            }
-        }
-
-        function closeDocuments() {
-
-            document.getElementById("docPopup").style.display = "none";
-
-        }
-
-        function openDoc(filePath) {
-
-            window.open(filePath, "_blank");
-
-        }
-
-        function closeAlert() {
-
-                document.getElementById("customAlert").style.display = "none";
-
-            }
-
-    </script>
-
-</body>
-
+</footer>
+<script src="script.js?v=20261220"></script>
+<script defer="True" src="enhancements.js?v=20261220"></script></body>
 </html>

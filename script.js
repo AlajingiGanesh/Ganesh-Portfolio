@@ -6,32 +6,27 @@ This section handles the curtain, lock, and key animations that play when the pa
 It also includes the logic for the falling flower animation.
 */
 /* 🕒 Automatic Entry Logic */
-window.onload = function() {
-    setTimeout(() => {
-        const leftCurtain = document.getElementById("curtain-left");
-        const rightCurtain = document.getElementById("curtain-right");
-        const loader = document.getElementById("unlock-container");
+document.addEventListener("DOMContentLoaded", function () {
+    const loader = document.getElementById("unlock-container");
+    const leftCurtain = document.getElementById("curtain-left");
+    const rightCurtain = document.getElementById("curtain-right");
 
-        // 1. Move curtains first
-        leftCurtain.classList.add("curtain-open-left");
-        rightCurtain.classList.add("curtain-open-right");
+    // Keep the welcome screen visible for exactly three seconds.
+    window.setTimeout(() => {
+        leftCurtain?.classList.add("curtain-open-left");
+        rightCurtain?.classList.add("curtain-open-right");
+        loader?.classList.add("intro-hidden");
 
-        // 2. Start fading the universe slowly as curtains move
-        setTimeout(() => {
-            loader.style.opacity = "0";
-            loader.style.visibility = "hidden";
-
-            // 3. Show content once fade is almost done
-            setTimeout(() => {
-                loader.style.display = "none";
-                document.getElementById("main-content").style.display = "block";
-                document.getElementById("chatbot-wrapper").style.display = "block";
-                document.body.style.overflow = "auto";
-                if (typeof createFlowers === "function") createFlowers();
-            }, 1000);
-        }, 500); // Universe starts fading shortly after curtains start
-    }, 4000);
-};
+        window.setTimeout(() => {
+            if (loader) loader.style.display = "none";
+            document.getElementById("main-content").style.display = "block";
+            document.getElementById("chatbot-wrapper").style.display = "block";
+            document.body.classList.add("portfolio-ready");
+            document.body.style.overflow = "auto";
+            if (typeof createFlowers === "function") createFlowers();
+        }, 500);
+    }, 2500);
+});
 
 /* 📄 Direct Resume Download (Simplified) */
 function promptDownload() {
@@ -56,102 +51,49 @@ based on a predefined set of questions and answers.
 // ===== Resume-driven Q&A + Smart Options =====
 // Facts pulled from your uploaded resume and prior mappings
 const resumeData = {
-  objective:
-    "Dynamic and committed student pursuing Computer Science and Engineering at IIIT Trichy, eager to apply expertise in real-world projects. Passionate about contributing to innovative initiatives and tackling industry challenges.",
-  education:
-    "B.Tech in Computer Science and Engineering at IIIT Trichy (Nov 2022 – May 2026). Current CGPA: 7.0.",
-  experience:
-    "E-Commerce Website (Internship/Hands-on): Built a responsive client-side platform for product exploration, quick search, and smooth shopping experience using HTML, CSS, JavaScript, and Bootstrap.",
+  objective: "I’m Alajingi Ganesh, a Computer Science and Engineering graduate from IIIT Tiruchirappalli (2022–2026). I enjoy building practical web applications and AI-powered projects. I’m interested in entry-level software development, AI and data-focused roles.",
+  education: "B.Tech in Computer Science and Engineering, IIIT Tiruchirappalli, 2022–2026; graduated on 5 May 2026. CGPA: 6.80. Intermediate MPC: 93.9% at Sri Chaitanya Junior College. SSC: 98.0% at Sri Vijaya Bharathi High School.",
+  experience: "I completed a Web Development Internship at IStudio (May–August 2025), working with HTML, CSS, JavaScript, Bootstrap and PHP. I also completed the CodSoft Artificial Intelligence Virtual Internship (June–July 2026). During CodSoft, I built a rule-based chatbot, a Tic-Tac-Toe game using Minimax with alpha-beta pruning, and a movie recommendation system using TF-IDF. Both internships strengthened my practical development, debugging and project-building skills.",
+  internships: "IStudio — Web Development Intern, May–August 2025. CodSoft — Artificial Intelligence Virtual Internship, June–July 2026.",
   projects: [
-    {
-      name: "Personal Expense Tracker",
-      stack: "PHP, MySQL, JavaScript, HTML/CSS",
-      points: [
-        "Secure logging of income/expenses with balance calculation",
-        "Interactive animated graphs for real-time visualization",
-        "Responsive UI for smooth experience",
-      ],
-    },
-    {
-      name: "Hospital Management System",
-      stack: "PHP, MySQL, JavaScript, HTML/CSS",
-      points: [
-        "Centralized platform for patients, staff, and appointments",
-        "Relational database schema design for operations",
-        "Intuitive interface to simplify scheduling",
-      ],
-    },
-    {
-      name: "Job Portal (Rhize OS Task)",
-      stack: "MERN (MongoDB, Express, React, Node), JWT",
-      points: [
-        "Listings & applications with role-based access (recruiter/applicant)",
-        "JWT authentication & secure flows",
-        "AI-guided features, responsive React frontend",
-      ],
-    },
+    { name: "AI Resume Analyzer & ATS Optimizer", stack: "HTML, CSS, JavaScript, Python, FastAPI, Groq LLM API", points: ["Upload and analyze PDF resumes with AI feedback", "ATS-focused suggestions, resume rewriting and skill-gap guidance", "Mock interview support and PDF report export", "Frontend hosted on GitHub Pages and backend on Render"] },
+    { name: "Smart Dietary Analysis System", stack: "Python, Streamlit, PyTorch, EfficientNetV2-S, OpenCV", points: ["Food image classification across 101 Food-101 categories", "EfficientNetV2-S with GeM pooling", "Reported model accuracy: 87.62%", "Displays food classification and nutrition information"] },
+    { name: "Codex — Coding Contest Platform", stack: "React, Vite, Tailwind CSS, Express, MongoDB, JWT", points: ["Full-stack coding contest platform", "Authentication and role-based workflows", "Contest and leaderboard interface"] },
+    { name: "IIIT Trichy Voice-Enabled Chatbot", stack: "Web technologies and conversational UI", points: ["Built a chatbot experience for institute-related queries", "Includes voice-oriented interaction and chat history"] },
+    { name: "E-commerce Website", stack: "HTML, CSS, JavaScript, Bootstrap", points: ["Responsive product browsing and category navigation", "Search and cart interactions"] },
+    { name: "Employee Attendance & Analytics", stack: "FastAPI, Python, MongoDB, Streamlit, Pydantic", points: ["Employee and attendance management", "Attendance corrections with audit history", "Workforce analytics and department summaries", "Automated API tests with pytest and HTTPX"] },
+    { name: "Creative Solutions AI Assistant", stack: "Next.js, React, TypeScript, Tailwind CSS, OpenAI API", points: ["Website-grounded chatbot using retrieval", "Source links and grounded responses", "Responsive chat UI with voice input and themes", "Hosted on Vercel"] },
+    { name: "Employee Management System", stack: "Java, Java Swing, JDBC, MySQL", points: ["Desktop employee records application", "CRUD operations, validation and ID generation", "MySQL database integration"] },
+    { name: "Custom Ray Tracing Engine", stack: "C++, CMake, MinGW GCC", points: ["CPU ray tracing and recursive path tracing", "Custom triangle, pyramid, cube and OBJ mesh support", "Texture mapping, glass and metal materials"] },
+    { name: "Smart Expense Tracker API", stack: "Python, FastAPI, Pydantic, JSON storage", points: ["Create, list, filter and delete expenses", "Calculate totals overall and by category", "Input validation and pytest test suite"] }
   ],
-  certifications:
-    "Scouts & Guides Certificate; Google Developer Student Club Certificates; Web Development Internship Certification; CodSoft Offer Letter; Participation in ICAT Exam.",
-  achievements:
-    "Won Cricket Cup (2024), Won Carrom Cup (2025), Multiple Kabaddi Cups in school.",
-  activities:
-    "GDSC participant (Jul 2024), Carrom Club Coordinator (Jul 2025), Dance Club Coordinator, School Pupil Leader (2 years).",
-  skillsCore: "C++, Java, HTML, CSS, JavaScript, React, MySQL",
-  skillsPlus:
-    "PHP, Bootstrap, Node.js, Express.js, MongoDB (MERN), JWT Auth, basic Python (Data Analytics with Python), Git/GitHub, Responsive UI, Problem Solving",
-  languagesSpoken:
-    "English, Telugu, Hindi, and basic Tamil.",
-  aim:
-    "To become a skilled full-stack developer and work at a top tech company.",
-  contact: {
-    location: "Hyderabad",
-    email: "ganeshalajingi123@gmail.com",
-    linkedin: "linkedin.com/in/alajingiganesh",
-    github: "github.com/AlajingiGanesh",
-  },
-  keyTraits:
-    "Adaptive Learning, Team Work, Time Management, Positive Attitude, Presentation Skills, Relationship Building, Self-Motivated, Leadership Qualities",
-  strengths:
-    "Self-driven, creative mindset, collaborative, takes ownership, learns fast.",
-  weaknesses:
-    "Tendency to overthink and aim for perfection—actively balancing done vs. perfect.",
-  challengeStory:
-    "In an e-commerce build, implementing a full cart without a backend was tricky. I used client-side JS with localStorage, designed clean state updates, and delivered a user-friendly flow—turning constraints into a learning opportunity.",
-  workStyle:
-    "Thrive in collaborative, learning-oriented teams that value innovation and ownership.",
-  relocation: "Open to relocation and new environments that support growth.",
-  expectedSalary:
-    "Based on skills and market, a starting package around ₹7 LPA is reasonable; I’m confident of delivering value to exceed expectations.",
-  availability: "Available for internships and full-time roles aligned with web/app development and full-stack engineering.",
+  certifications: "Certifications include Web Development Internship, Java training, ICAT participation, and the CodSoft Artificial Intelligence Virtual Internship certificate.",
+  achievements: "I participated in the Freshers' Party Night Challenge under the Google Student Ambassador Program 2026, and was part of the college Carroms, Cricket and Kabaddi Cup-winning teams. I also served as School Pupil Leader for two years, coordinated Carrom Club activities, and coordinated dance activities for two years.",
+  activities: "Freshers' Party Night Challenge – Google Student Ambassador Program 2026, college Carroms/Cricket/Kabaddi Cups, School Pupil Leader for two years, Carrom Coordinator and Dance Coordinator for two years.",
+  skillsCore: "Python, SQL, JavaScript, HTML, CSS",
+  skillsPlus: "Pandas, NumPy, Excel, MySQL, MongoDB, FastAPI, REST APIs, Pydantic, PyTorch, OpenCV, Scikit-learn, Generative AI, LLMs, Prompt Engineering, Groq API, Streamlit, Git and GitHub.",
+  languagesSpoken: "English, Telugu and Hindi.",
+  aim: "To grow as a software engineer and build useful products, especially across software development, AI and data-driven applications.",
+  contact: { location: "Hyderabad, India", email: "ganeshalajingi123@gmail.com", linkedin: "https://www.linkedin.com/in/alajingiganesh", github: "https://github.com/AlajingiGanesh", portfolio: "https://alajingiganesh.github.io/Ganesh-Portfolio/", leetcode: "ADD_YOUR_LEETCODE_PROFILE_URL" },
+  strengths: "I learn quickly, understand new concepts well, use AI tools thoughtfully to accelerate development, and enjoy turning ideas into working projects. I value teamwork, persistence and continuous improvement.",
+  weaknesses: "I am continuing to improve my coding problem-solving speed and independent implementation skills through regular practice.",
+  challengeStory: "One challenge was debugging an older AI Resume Analyzer when an API integration stopped working. I traced the issue to an outdated Groq model configuration and updated the integration and error handling.",
+  workStyle: "I work best in a collaborative environment where I can learn from experienced teammates, contribute to real tasks and gradually take ownership.",
+  relocation: "Open to suitable opportunities and relocation based on the role.",
+  availability: "Available for suitable entry-level full-time opportunities."
 };
 
 // (Keeps your existing variables)
 let resumeText = "";
 
 // ===== Startup: greet + enable inputs + show options =====
-async function loadResume() {
-  // Keep your pdf.js flow intact (non-blocking for Q&A)
-  try {
-    const pdf = await pdfjsLib.getDocument("resume.pdf").promise;
-    let text = "";
-    for (let i = 1; i <= pdf.numPages; i++) {
-      const page = await pdf.getPage(i);
-      const content = await page.getTextContent();
-      text += content.items.map((s) => s.str).join(" ") + " ";
-    }
-    resumeText = text;
-  } catch (e) {
-    // Silent catch—Q&A still works from resumeData
-    console.warn("PDF load issue (resume.pdf). Falling back to structured data.", e);
-  }
-
-  document.getElementById("question").disabled = false;
-  document.getElementById("askBtn").disabled = false;
-
-  appendMessage("Bot", "👋 Hello! Welcome to my Resume Chatbot. Ask anything about me, or pick a quick question below.");
-  showDefaultOptions(); // show clickable interview-style prompts
-  document.getElementById("question").focus();
+function loadResume() {
+  const question = document.getElementById("question");
+  const askBtn = document.getElementById("askBtn");
+  if (question) question.disabled = false;
+  if (askBtn) askBtn.disabled = false;
+  appendMessage("Bot", "Hi! I’m Cherry 🍒 — Ganesh’s portfolio assistant. Cherry is Ganesh’s nickname. Ask me about his projects, skills, internships, achievements or profile links.");
+  showDefaultOptions();
 }
 
 // ===== Quick question chips =====
@@ -159,36 +101,10 @@ function showDefaultOptions() {
   const chat = document.getElementById("chat");
 
   const options = [
-    // High-signal interview quick prompts
-    "Tell about you",
-    "What are your key strengths?",
-    "What is your weakness?",
-    "Education",
-    "Experience",
-    "Projects",
-    "Explain your Job Portal project",
-    "Explain your Expense Tracker project",
-    "Explain your Hospital Management System project",
-    "Skills",
-    "Tech stack you know",
-    "Programming languages you know",
-    "Certifications",
-    "Achievements",
-    "Activities / Leadership",
-    "Languages you speak",
-    "Your Goal / Aim",
-    "What challenges have you faced?",
-    "Preferred work environment",
-    "Are you open to relocation?",
-    "Expected salary",
-    "How can I contact you?",
-    "Share your GitHub / LinkedIn",
-    // Extras often asked in interviews/HR
-    "Why should we hire you?",
-    "What makes you different from other candidates?",
-    "Where do you see yourself in 5 years?",
-    "Hobbies / Interests",
-    "Availability",
+    "Tell me about Ganesh", "Education and CGPA", "Internship experience", "List your projects",
+    "Explain the AI Resume Analyzer", "Explain the Smart Dietary Analysis project", "Technical skills",
+    "Which AI tools and technologies have you used?", "Achievements and activities", "Certifications",
+    "GitHub, LinkedIn and LeetCode links", "Tell me about leadership activities", "Sports achievements", "How can I contact you?", "What are your strengths?", "What are you improving?"
   ];
 
   const container = document.createElement("div");
@@ -201,7 +117,6 @@ function showDefaultOptions() {
       appendMessage("User", opt);
       const a = smartAnswer(opt);
       typeBotResponse(a);
-      speakText(a);
     };
     container.appendChild(btn);
   });
@@ -212,100 +127,34 @@ function showDefaultOptions() {
 // ===== Core smart answer (expanded) =====
 function smartAnswer(q) {
   const question = q.toLowerCase();
-
-  // Category shortcuts
-  if (includesAny(question, ["tell about", "about you", "who are you", "objective"]))
-    return resumeData.objective;
-
-  if (includesAny(question, ["education", "study", "college", "cgpa", "graduation"]))
-    return `${resumeData.education} Graduation year: 2026.`;
-
-  if (includesAny(question, ["experience", "internship", "work experience"]))
-    return resumeData.experience;
-
-  if (includesAny(question, ["skills", "skillset"]))
-    return `Core: ${resumeData.skillsCore}\nAlso worked with: ${resumeData.skillsPlus}`;
-
-  if (includesAny(question, ["tech stack"]))
-    return `${resumeData.skillsCore}; plus ${resumeData.skillsPlus}.`;
-
-  if (includesAny(question, ["programming languages"]))
-    return "C++, Java, JavaScript (React), plus PHP and basic Python.";
-
-  if (includesAny(question, ["projects"]))
-    return formatProjects(resumeData.projects);
-
-  // Project deep-dives
-  if (includesAny(question, ["expense", "tracker"]))
-    return detailProject("Personal Expense Tracker");
-  if (includesAny(question, ["hospital", "management"]))
-    return detailProject("Hospital Management System");
-  if (includesAny(question, ["job portal", "job-portal", "mern"]))
-    return detailProject("Job Portal (Rhize OS Task)");
-
-  if (includesAny(question, ["achievements", "awards", "prizes"]))
-    return resumeData.achievements;
-
-  if (includesAny(question, ["activities", "leadership", "clubs", "positions"]))
-    return resumeData.activities;
-
-  if (includesAny(question, ["certificate", "certifications"]))
-    return resumeData.certifications;
-
-  if (includesAny(question, ["languages you speak", "speak", "communication"]))
-    return resumeData.languagesSpoken;
-
-  if (includesAny(question, ["goal", "aim"]))
-    return resumeData.aim;
-
-  if (includesAny(question, ["challenge", "difficult", "problem faced"]))
-    return resumeData.challengeStory;
-
-  if (includesAny(question, ["work environment", "culture", "team", "collaboration"]))
-    return resumeData.workStyle;
-
-  if (includesAny(question, ["relocation"]))
-    return resumeData.relocation;
-
-  if (includesAny(question, ["expected salary", "ctc", "salary"]))
-    return resumeData.expectedSalary;
-
-  if (includesAny(question, ["availability", "join", "notice"]))
-    return resumeData.availability;
-
-  if (includesAny(question, ["contact", "email", "phone", "reach"]))
-    return `Location: ${resumeData.contact.location}\nEmail: ${resumeData.contact.email}`;
-
-  if (includesAny(question, ["github", "linkedin", "links"]))
-    return `GitHub: ${resumeData.contact.github}\nLinkedIn: ${resumeData.contact.linkedin}`;
-
-  if (includesAny(question, ["strength", "strengths"]))
-    return resumeData.strengths;
-
-  if (includesAny(question, ["weakness", "weaknesses"]))
-    return resumeData.weaknesses;
-
-  if (includesAny(question, ["why should we hire you", "hire you"]))
-    return "I combine solid fundamentals with hands-on projects and a creative, ownership-driven mindset. I adapt quickly, collaborate well, and focus on delivering business value—so I won’t just fill a role, I’ll grow it.";
-
-  if (includesAny(question, ["different from other candidates", "unique", "stand out"]))
-    return "I’m a builder with persistence—comfortable taking end-to-end ownership, learning fast, and shipping usable outcomes. My mix of leadership activities and practical projects gives me both soft skills and technical depth.";
-
-  if (includesAny(question, ["5 years", "five years", "where do you see yourself"]))
-    return "Leading impactful projects as a reliable full-stack engineer, mentoring juniors, and contributing to product decisions while continuously learning.";
-
-  if (includesAny(question, ["hobby", "hobbies", "interests"]))
-    return "Exploring new tech trends, playing carrom, coding challenges, organizing events, and watching motivational content to stay focused.";
-
-  // Math handling (same as your original, guarded)
-  try {
-    if (/^[0-9+\-*/().\s]+$/.test(question)) {
-      // eslint-disable-next-line no-eval
-      return "The answer is " + eval(question);
-    }
-  } catch (e) {}
-
-  return "Sorry, I couldn’t find a precise answer. Try one of the quick questions above or ask about Education, Experience, Projects, Skills, or Achievements.";
+  if (includesAny(question, ["about", "who are you", "introduce", "yourself"]) && !includesAny(question, ["project", "intern", "experience", "skill", "education", "certificate", "achievement", "leadership", "activity", "sport", "carrom", "cricket", "kabaddi"])) return resumeData.objective;
+  if (includesAny(question, ["education", "study", "college", "cgpa", "graduation", "degree"])) return resumeData.education;
+  if (includesAny(question, ["internship", "intern", "experience", "work experience"])) return resumeData.experience;
+  if (includesAny(question, ["skill", "technology", "tech stack", "programming language", "tools"])) return `Core skills: ${resumeData.skillsCore}.\nAdditional tools: ${resumeData.skillsPlus}`;
+  if (includesAny(question, ["resume analyzer", "ats", "groq"])) return detailProject("AI Resume Analyzer");
+  if (includesAny(question, ["dietary", "food", "efficientnet", "nutrition"])) return detailProject("Smart Dietary Analysis System");
+  if (includesAny(question, ["codex", "contest platform"])) return detailProject("Codex");
+  if (includesAny(question, ["employee attendance", "attendance analytics"])) return detailProject("Employee Attendance");
+  if (includesAny(question, ["creative solutions", "website grounded", "creative assistant"])) return detailProject("Creative Solutions AI Assistant");
+  if (includesAny(question, ["employee management system", "java swing"])) return detailProject("Employee Management System");
+  if (includesAny(question, ["ray tracing", "ray tracer"])) return detailProject("Custom Ray Tracing Engine");
+  if (includesAny(question, ["expense tracker", "smart expense"])) return detailProject("Smart Expense Tracker API");
+  if (includesAny(question, ["project", "projects"])) return formatProjects(resumeData.projects);
+  if (includesAny(question, ["certificate", "certification"])) return resumeData.certifications;
+  if (includesAny(question, ["achievement", "award", "sports"])) return resumeData.achievements;
+  if (includesAny(question, ["activity", "leadership", "club", "school pupil leader", "dance coordinator", "carrom", "sprintathon", "kabaddi", "cricket"])) return resumeData.activities + "\n\nAchievements: " + resumeData.achievements;
+  if (includesAny(question, ["language", "speak"])) return resumeData.languagesSpoken;
+  if (includesAny(question, ["goal", "aim", "career"])) return resumeData.aim;
+  if (includesAny(question, ["leetcode"])) return `LeetCode profile: ${resumeData.contact.leetcode === "ADD_YOUR_LEETCODE_PROFILE_URL" ? "Please add your personal LeetCode profile URL in script.js (resumeData.contact.leetcode)." : resumeData.contact.leetcode}\nGitHub: ${resumeData.contact.github}\nLinkedIn: ${resumeData.contact.linkedin}`;
+  if (includesAny(question, ["github", "linkedin", "profile link", "portfolio link", "portfolio", "my website", "social link"])) return `GitHub: ${resumeData.contact.github}\nLinkedIn: ${resumeData.contact.linkedin}\nPortfolio: ${resumeData.contact.portfolio}\nLeetCode: ${resumeData.contact.leetcode === "ADD_YOUR_LEETCODE_PROFILE_URL" ? "Add your personal LeetCode URL in script.js" : resumeData.contact.leetcode}`;
+  if (includesAny(question, ["contact", "email", "phone", "reach", "whatsapp"])) return `Email: ${resumeData.contact.email}\nWhatsApp: +91 73307 67553\nLocation: ${resumeData.contact.location}`;
+  if (includesAny(question, ["strength", "good at"])) return resumeData.strengths;
+  if (includesAny(question, ["weakness", "improve", "challenge"])) return resumeData.weaknesses;
+  if (includesAny(question, ["work environment", "team", "collaboration"])) return resumeData.workStyle;
+  if (includesAny(question, ["relocation", "relocate"])) return resumeData.relocation;
+  if (includesAny(question, ["availability", "join", "notice"])) return resumeData.availability;
+  if (includesAny(question, ["why should we hire", "hire you"])) return "I bring hands-on project experience across web development, Python and AI integrations. I learn quickly, work collaboratively and focus on building useful solutions while continuing to strengthen my fundamentals.";
+  return "I can help with questions about Ganesh’s education, internships, projects, technical skills, certificates, achievements and contact details. Try asking about one of these topics.";
 }
 
 // ===== Helpers =====
@@ -331,11 +180,44 @@ function detailProject(name) {
 // ===== Your existing functions remain unchanged below =====
 
 // Open/close
+let chatOpenTimer = 0;
+let chatCloseTimer = 0;
+
 function openChatbot() {
-  document.getElementById("chatbox").style.display = "flex";
+  const box = document.getElementById("chatbox");
+  const smoke = document.getElementById("chatSmoke");
+  if (!box || !smoke || box.classList.contains("chatbox-open") || chatOpenTimer) return;
+  window.clearTimeout(chatCloseTimer);
+  box.classList.remove("chatbox-open");
+  box.style.display = "none";
+  smoke.classList.remove("smoke-closing");
+  smoke.classList.add("is-visible", "smoke-opening");
+  chatOpenTimer = window.setTimeout(() => {
+    smoke.classList.remove("is-visible", "smoke-opening");
+    box.style.display = "flex";
+    requestAnimationFrame(() => box.classList.add("chatbox-open"));
+    chatOpenTimer = 0;
+  }, 3000);
 }
 function closeChatbot() {
-  document.getElementById("chatbox").style.display = "none";
+  const box = document.getElementById("chatbox");
+  const smoke = document.getElementById("chatSmoke");
+  if (!box || !smoke) return;
+  if (chatOpenTimer) {
+    window.clearTimeout(chatOpenTimer);
+    chatOpenTimer = 0;
+  }
+  if (box.style.display !== "flex" && !smoke.classList.contains("is-visible")) return;
+  appendMessage("Bot", "Thank you for your time!");
+  box.classList.remove("chatbox-open");
+  smoke.classList.remove("smoke-opening");
+  smoke.classList.add("is-visible", "smoke-closing");
+  window.clearTimeout(chatCloseTimer);
+  chatCloseTimer = window.setTimeout(() => {
+    box.style.display = "none";
+    smoke.classList.remove("is-visible", "smoke-closing");
+    chatCloseTimer = 0;
+  }, 1200);
 }
 
 // TTS
@@ -347,10 +229,112 @@ function speakText(text) {
   }
 }
 
-// Theme toggle
-document.getElementById("toggleTheme").addEventListener("click", function () {
-  document.body.classList.toggle("dark-mode");
-});
+// Circular navigation for mobile and tablet.
+const mobileWheel = document.getElementById("mobileWheel");
+const wheelToggle = document.getElementById("wheelToggle");
+const wheelMenu = document.getElementById("wheelMenu");
+let wheelCloseTimer = 0;
+let wheelRotation = 0;
+
+function closeMobileWheel(animate) {
+  if (!mobileWheel || !wheelToggle || !wheelMenu || !mobileWheel.classList.contains("wheel-open")) return;
+  wheelToggle.setAttribute("aria-expanded", "false");
+  wheelToggle.setAttribute("aria-label", "Open circular navigation");
+  if (animate) {
+    if (wheelCloseTimer) return;
+    mobileWheel.classList.add("wheel-closing");
+    wheelCloseTimer = window.setTimeout(() => {
+      mobileWheel.classList.remove("wheel-open", "wheel-closing");
+      wheelToggle.textContent = "☰";
+      wheelMenu.style.removeProperty("--wheel-rotation");
+      wheelRotation = 0;
+      wheelCloseTimer = 0;
+    }, 2000);
+    return;
+  }
+  window.clearTimeout(wheelCloseTimer);
+  wheelCloseTimer = 0;
+  mobileWheel.classList.remove("wheel-open", "wheel-closing");
+  wheelToggle.textContent = "☰";
+  wheelMenu.style.removeProperty("--wheel-rotation");
+  wheelRotation = 0;
+}
+
+window.closeMobileWheel = closeMobileWheel;
+
+if (mobileWheel && wheelToggle && wheelMenu) {
+  wheelToggle.addEventListener("click", () => {
+    if (mobileWheel.classList.contains("wheel-open")) {
+      closeMobileWheel(true);
+      return;
+    }
+    window.clearTimeout(wheelCloseTimer);
+    wheelCloseTimer = 0;
+    mobileWheel.classList.remove("wheel-closing");
+    mobileWheel.classList.add("wheel-open");
+    wheelToggle.setAttribute("aria-expanded", "true");
+    wheelToggle.setAttribute("aria-label", "Close circular navigation");
+    wheelToggle.textContent = "×";
+  });
+
+  let wheelDragging = false;
+  let wheelMoved = false;
+  let activeWheelPointer = null;
+  let wheelStartX = 0;
+  let wheelStartY = 0;
+  let previousAngle = 0;
+  const pointerAngle = (event) => {
+    const rect = wheelMenu.getBoundingClientRect();
+    return Math.atan2(event.clientY - (rect.top + rect.height / 2), event.clientX - (rect.left + rect.width / 2)) * 180 / Math.PI;
+  };
+  wheelMenu.addEventListener("pointerdown", (event) => {
+    if (!mobileWheel.classList.contains("wheel-open")) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    wheelDragging = true;
+    wheelMoved = false;
+    activeWheelPointer = event.pointerId;
+    wheelStartX = event.clientX;
+    wheelStartY = event.clientY;
+    previousAngle = pointerAngle(event);
+  });
+  document.addEventListener("pointermove", (event) => {
+    if (!wheelDragging || event.pointerId !== activeWheelPointer) return;
+    if (!wheelMoved && Math.hypot(event.clientX - wheelStartX, event.clientY - wheelStartY) < 8) return;
+    wheelMoved = true;
+    const angle = pointerAngle(event);
+    let delta = angle - previousAngle;
+    if (delta > 180) delta -= 360;
+    if (delta < -180) delta += 360;
+    wheelRotation += delta;
+    previousAngle = angle;
+    wheelMenu.style.setProperty("--wheel-rotation", `${wheelRotation}deg`);
+  });
+  document.addEventListener("pointerup", (event) => {
+    if (!wheelDragging || event.pointerId !== activeWheelPointer) return;
+    wheelDragging = false;
+    activeWheelPointer = null;
+    if (!wheelMoved) return;
+    const nearestLink = [...wheelMenu.querySelectorAll("a")].reduce((nearest, link) => {
+      const rect = link.getBoundingClientRect();
+      const distance = Math.hypot(event.clientX - (rect.left + rect.width / 2), event.clientY - (rect.top + rect.height / 2));
+      return !nearest || distance < nearest.distance ? { link, distance } : nearest;
+    }, null);
+    if (!nearestLink) return;
+    const href = nearestLink.link.getAttribute("href");
+    const target = href && href.startsWith("#") ? document.getElementById(decodeURIComponent(href.slice(1))) : null;
+    if (!target) return;
+    closeMobileWheel(true);
+    window.history.pushState(null, "", href);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("pointercancel", (event) => {
+    if (event.pointerId !== activeWheelPointer) return;
+    wheelDragging = false;
+    wheelMoved = false;
+    activeWheelPointer = null;
+  });
+  wheelMenu.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => closeMobileWheel(true)));
+}
 
 // Enter to ask
 document.getElementById("question").addEventListener("keydown", function (e) {
@@ -364,9 +348,17 @@ function askQuestion() {
   appendMessage("User", q);
   const a = smartAnswer(q);
   typeBotResponse(a);
-  speakText(a);
   document.getElementById("question").value = "";
   document.getElementById("question").focus();
+}
+
+// Convert profile URLs in Cherry's answers into safe clickable links.
+function makeChatLinksClickable(element) {
+  if (!element || element.dataset.linkified === "true") return;
+  const raw = element.textContent || "";
+  const escaped = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  element.innerHTML = escaped.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  element.dataset.linkified = "true";
 }
 
 // Append message
@@ -374,6 +366,7 @@ function appendMessage(sender, text) {
   const msg = document.createElement("div");
   msg.className = `message ${sender === "User" ? "user-msg" : "bot-msg"}`;
   msg.innerText = text;
+  makeChatLinksClickable(msg);
   document.getElementById("chat").appendChild(msg);
   document.getElementById("chat").scrollTop = 9999;
 }
@@ -393,6 +386,7 @@ function typeBotResponse(text) {
             index++;
         } else {
             clearInterval(interval);
+            makeChatLinksClickable(msg);
 
             // After typing is done → speak
             speakText(text);
@@ -448,49 +442,6 @@ function promptDownload() {
 }
 
 /* ================================================================= */
-/* === SKILL SECTION MODAL & ANIMATION LOGIC === */
-/* ================================================================= */
-/*
-This section manages the popups for the skills section, including a small tooltip-like modal
-and a larger popup for all skills.
-*/
-
-
-// Function to open the small skill modal
-function openModal(title, description, event) {
-    const modal = document.getElementById("skillModal");
-    const modalTitle = document.getElementById("modal-title");
-    const modalDescription = document.getElementById("modal-description");
-
-    modalTitle.textContent = title;
-    modalDescription.textContent = description;
-
-    // Position near clicked skill
-    const rect = event.target.getBoundingClientRect();
-    modal.style.top = (window.scrollY + rect.top + rect.height + 10) + "px";
-    modal.style.left = (window.scrollX + rect.left) + "px";
-
-    modal.style.display = "block";
-}
-
-// Function to close the small skill modal
-function closeModal() {
-    document.getElementById("skillModal").style.display = "none";
-}
-
-// Function to open the large skills popup
-function openSkillPopup() {
-    document.getElementById("skills-popup").style.display = "flex";
-}
-
-// Function to close the large skills popup
-function closeSkillPopup() {
-    document.getElementById("skills-popup").style.display = "none";
-}
-
-
-
-/* ================================================================= */
 /* === PROJECT NOTEBOOK LOGIC === */
 /* ================================================================= */
 /*
@@ -505,6 +456,8 @@ function openNotebook(id) {
     const pagesDiv = document.querySelector(`#${id} .pages`);
     currentPages[pagesDiv.id] = 0;
     pagesDiv.style.transform = 'translateX(0)';
+    const next = document.querySelector(`#${id} .next-btn`);
+    if (next) next.textContent = 'Next';
 }
 
 function closeNotebook(id) {
@@ -514,20 +467,16 @@ function closeNotebook(id) {
 function changePage(containerId, step) {
     const container = document.getElementById(containerId);
     const pages = container.querySelectorAll('.notebook-page');
-
-    if (!(containerId in currentPages))
-        currentPages[containerId] = 0;
-
-    currentPages[containerId] += step;
-
-    if (currentPages[containerId] < 0)
-        currentPages[containerId] = 0;
-
-    if (currentPages[containerId] >= pages.length)
-        currentPages[containerId] = pages.length - 1;
-
-    container.style.transform =
-        `translateX(-${currentPages[containerId] * 100}%)`;
+    const notebook = container.closest('.notebook');
+    if (!(containerId in currentPages)) currentPages[containerId] = 0;
+    if (step > 0 && currentPages[containerId] >= pages.length - 1) {
+        closeNotebook(notebook.id);
+        return;
+    }
+    currentPages[containerId] = Math.max(0, Math.min(pages.length - 1, currentPages[containerId] + step));
+    container.style.transform = `translateX(-${currentPages[containerId] * 100}%)`;
+    const next = notebook.querySelector('.next-btn');
+    if (next) next.textContent = currentPages[containerId] === pages.length - 1 ? 'Close ✕' : 'Next';
 }
 
 
@@ -540,61 +489,101 @@ This section manages the popups for the education section, displaying details
 and a photo gallery for each educational institution.
 */
 
-// Function to open the education popup with dynamic content
-function openEduPopup(type) {
-    let content = '';
-    if (type === 'school') {
-        content = `
-            <h3>🧮 School (SSC) – XYZ High School</h3>
-            <div class="edu-gallery">
-                <img src="school/all students.jpg" onclick="openImagePopup(this.src)" />
-                <img src="school/scouts and guides.jpg" onclick="openImagePopup(this.src)" />
-                <img src="school/me yoga.webp" onclick="openImagePopup(this.src)" />
-                <img src="school/me teachersday.jpg" onclick="openImagePopup(this.src)" />
-                <img src="school/me with pt sir.jpg" onclick="openImagePopup(this.src)" />
-            </div>
-            <p><strong>Address:</strong> Diamond hills , Gachibowli , Hyderabad 500032</p>
-            <p><strong>Achievements:</strong> Class topper, Science fair winner, School Pupil Leader</p>
-        `;
-    } else if (type === 'inter') {
-        content = `
-            <h3>📐 Intermediate (MPC) – Sri Chaitanya Junior Kalasala 500032</h3>
-            <div class="edu-gallery">
-                <img src="inter/college.jpg" onclick="openImagePopup(this.src)" />
-                <img src="inter/me and frds bike.jpg" onclick="openImagePopup(this.src)" />
-                <img src="inter/me in class.jpg" onclick="openImagePopup(this.src)" />
-                <img src="inter/me with frds.jpg" onclick="openImagePopup(this.src)" />
-                <img src="inter/me with snake.jpg" onclick="openImagePopup(this.src)" />
-            </div>
-            <p><strong>Address:</strong> Manikonda, Hyderabad</p>
-            <p><strong>Achievements:</strong> One of the Topper in class</p>
-        `;
-    } else if (type === 'btech') {
-        content = `
-            <h3>💻 B.Tech – IIIT Trichy</h3>
-            <div class="edu-gallery">
-                <img src="college/iiitt.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/college.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/cricket winners.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/carroms cup.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/bday harshith.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/frds.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/cls frds.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/mess anna.jpg" onclick="openImagePopup(this.src)" />
-                <img src="college/cherry.jpg" onclick="openImagePopup(this.src)" />
-            </div>
-            <p><strong>Address:</strong> Sethura patti , Tiruchirappalli, Tamil Nadu 620012</p>
-            <p><strong>Achievements:</strong> GDSC Member, Carrom Club Coordinator </p>
-        `;
+const educationMemories = {
+    school: {
+        title: "School · Sri Vijaya Bharathi High School",
+        description: "SSC completed in 2020 with 98.0%. School was where I first took on leadership, serving as School Pupil Leader for two years and joining activities with teachers and classmates.",
+        memories: [
+            { src: "school/all students.jpg", alt: "School classmates together" },
+            { src: "school/scouts and guides.jpg", alt: "Scouts and Guides school activity" },
+            { src: "school/me yoga.webp", alt: "School yoga activity" },
+            { src: "school/me teachersday.jpg", alt: "Teachers' Day school memory" },
+            { src: "school/me with principal.jpg", alt: "With the school principal" },
+            { src: "school/me with pt sir.jpg", alt: "With the school physical education teacher" }
+        ]
+    },
+    inter: {
+        title: "Intermediate · Sri Chaitanya Junior Kalasala",
+        description: "Completed MPC in 2022 with 93.9%. This chapter brought new friendships, classroom memories and a stronger interest in continuing my studies in computing.",
+        memories: [
+            { src: "inter/college.jpg", alt: "Junior college campus" },
+            { src: "inter/me and frds bike.jpg", alt: "With friends during intermediate" },
+            { src: "inter/me in class.jpg", alt: "In class during intermediate" },
+            { src: "inter/me in clsssss.jpg", alt: "A classroom memory" },
+            { src: "inter/me with frds.jpg", alt: "With intermediate classmates" },
+            { src: "inter/me with snake.jpg", alt: "An outdoor memory with friends" }
+        ]
+    },
+    btech: {
+        title: "B.Tech · IIIT Tiruchirappalli",
+        description: "Studied Computer Science and Engineering from 2022 to 2026 at IIIT Tiruchirappalli. College connected my interests in software and AI with real projects, student communities, sports and campus life.",
+        memories: [
+            { src: "college/iiitt.jpg", alt: "IIIT Tiruchirappalli" },
+            { src: "college/college.jpg", alt: "College campus" },
+            { src: "college/cricket winners.jpg", alt: "College cricket team celebration" },
+            { src: "college/carroms cup.jpg", alt: "College Carroms Cup memory" },
+            { src: "college/bday harshith.jpg", alt: "College friends celebrating" },
+            { src: "college/frds.jpg", alt: "Friends at college" },
+            { src: "college/cls frds.jpg", alt: "Classmates together" },
+            { src: "college/mess anna.jpg", alt: "A campus life memory" },
+            { src: "college/cherry.jpg", alt: "A favorite college memory" }
+        ]
     }
-    document.getElementById("eduPopupContent").innerHTML += content;
-    document.getElementById("eduPopup").style.display = 'flex';
+};
+
+let activeEducationMemory = null;
+
+function openEduPopup(type) {
+    const memory = educationMemories[type];
+    if (!memory) return;
+    activeEducationMemory = { memory, index: 0 };
+    document.getElementById("eduBookTitle").textContent = memory.title;
+    renderEducationMemory();
+    const popup = document.getElementById("eduPopup");
+    popup.style.display = "flex";
+    popup.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
 }
 
-// Function to close the education popup
+function renderEducationMemory() {
+    if (!activeEducationMemory) return;
+    const { memory, index } = activeEducationMemory;
+    const page = document.getElementById("eduBookPage");
+    const isDescription = index === 0;
+    const isLast = index === memory.memories.length;
+    if (isDescription) {
+        page.innerHTML = `<div class="edu-memory-intro"><span aria-hidden="true">✦</span><p>${memory.description}</p><small>Turn the page to see these memories one at a time.</small></div>`;
+    } else {
+        const photo = memory.memories[index - 1];
+        page.innerHTML = `<figure class="edu-memory-photo"><img alt="${photo.alt}" src="${photo.src}" onclick="openImagePopup(this.src)"><figcaption>${photo.alt}</figcaption></figure>`;
+    }
+    page.classList.remove("edu-page-turn");
+    void page.offsetWidth;
+    page.classList.add("edu-page-turn");
+    document.getElementById("eduPageCount").textContent = isDescription ? "Story" : `Memory ${index} of ${memory.memories.length}`;
+    document.getElementById("eduPrev").hidden = isDescription;
+    document.getElementById("eduNext").textContent = isLast ? "Close book" : "Next memory";
+    document.getElementById("eduCloseBook").hidden = !isLast;
+}
+
+function changeEduMemory(step) {
+    if (!activeEducationMemory) return;
+    const { memory, index } = activeEducationMemory;
+    if (step > 0 && index === memory.memories.length) {
+        closeEduPopup();
+        return;
+    }
+    activeEducationMemory.index = Math.max(0, Math.min(memory.memories.length, index + step));
+    renderEducationMemory();
+}
+
 function closeEduPopup() {
-    document.getElementById("eduPopup").style.display = 'none';
-    document.getElementById("eduPopupContent").innerHTML = `<button class="popup-close" onclick="closeEduPopup()">×</button>`;
+    const popup = document.getElementById("eduPopup");
+    if (!popup) return;
+    popup.style.display = "none";
+    popup.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    activeEducationMemory = null;
 }
 
 // Function to open the enlarged image popup
@@ -608,10 +597,46 @@ function openImagePopup(src) {
 function closeImagePopup(event) {
     if (!event || event.target.id === "imagePopup" || event.target.id === "closePopupBtn") {
         document.getElementById("imagePopup").style.display = "none";
-        document.getElementById("popupImage").src = "";
+        document.getElementById("popupImage").removeAttribute("src");
     }
 }
 
+
+// Leadership and sports photo gallery. Images can be replaced or added later.
+function openAchievementGallery(title, imagePaths) {
+    const modal = document.getElementById("achievementModal");
+    const gallery = document.getElementById("achievementGallery");
+    document.getElementById("achievementModalTitle").textContent = title;
+    gallery.innerHTML = "";
+    imagePaths.forEach((src) => {
+        if (/\.pdf$/i.test(src)) {
+            const frame = document.createElement("iframe");
+            frame.src = src;
+            frame.title = title + " PDF";
+            frame.className = "achievement-gallery-file";
+            frame.loading = "lazy";
+            gallery.appendChild(frame);
+            return;
+        }
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = title + " photo";
+        img.loading = "lazy";
+        img.onerror = () => { img.alt = "Photo to be added: " + src; img.classList.add("photo-pending"); img.src = "achievements/photo-to-add.svg"; };
+        img.addEventListener("click", () => openImagePopup(img.src));
+        gallery.appendChild(img);
+    });
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
+function closeAchievementGallery() {
+    const modal = document.getElementById("achievementModal");
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+}
 
 /* ================================================================= */
 /* === Certificate SECTION LOGIC === */
@@ -624,14 +649,34 @@ This section handles the logic for viewing PDF certificates in a popup.
 
     // Function to open a certificate image in a popup
     function openCertificate(fileSrc) {
-        document.getElementById("certificate-file").src = fileSrc;
+            const image = document.getElementById("certificate-file");
+            if (/\.pdf$/i.test(fileSrc)) {
+                image.style.display = "none";
+                image.removeAttribute("src");
+                let pdf = document.getElementById("certificate-pdf");
+                if (!pdf) {
+                    pdf = document.createElement("iframe");
+                    pdf.id = "certificate-pdf";
+                    pdf.title = "Certificate PDF";
+                    document.querySelector(".certificate-popup-content").appendChild(pdf);
+                }
+                pdf.style.display = "block";
+                pdf.src = fileSrc;
+            } else {
+                const pdf = document.getElementById("certificate-pdf");
+                if (pdf) pdf.remove();
+                image.style.display = "block";
+                image.src = fileSrc;
+            }
         document.getElementById("certificate-popup").style.display = "flex";
     }
 
     // Function to close the certificate popup
     function closeCertificatePopup() {
         document.getElementById("certificate-popup").style.display = "none";
-        document.getElementById("certificate-file").src = ""; // clear on close
+        document.getElementById("certificate-file").removeAttribute("src");
+        const pdf = document.getElementById("certificate-pdf");
+        if (pdf) pdf.remove();
     }
 
 
@@ -660,8 +705,12 @@ function triggerContact(emoji, link) {
 // Function to handle the contact form submission
 function handleSubmit(e) {
     e.preventDefault();
-    document.getElementById("popupOverlay").style.display = "block";
-    document.getElementById("contactForm").reset();
+    const form = document.getElementById("contactForm");
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const message = `Portfolio message for Ganesh\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nMessage: ${data.get("message")}`;
+    const whatsappUrl = "https://wa.me/917330767553?text=" + encodeURIComponent(message);
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 }
 
 // Function to close the contact form "thank you" popup
@@ -688,7 +737,7 @@ window.addEventListener("scroll", function () {
 });
 
 // Scroll smoothly to the top when clicked
-document.getElementById("scrollTopBtn").addEventListener("click", function () {
+document.getElementById("scrollTopBtn")?.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
