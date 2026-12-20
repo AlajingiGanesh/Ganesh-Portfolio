@@ -28,14 +28,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 2500);
 });
 
-/* 📄 Direct Resume Download (Simplified) */
-function promptDownload() {
-    const link = document.createElement("a");
-    link.href = "resume.pdf"; // Double check: is the file named resume.pdf in your folder?
-    link.download = "Alajingi_Ganesh_Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+function openResume() {
+    document.getElementById("resumeDialog").showModal();
+}
+
+function closeResume() {
+    document.getElementById("resumeDialog").close();
 }
 
 
@@ -421,25 +419,6 @@ function showMoreQuestionsButton() {
 loadResume();
 
 
-
-/* ================================================================= */
-/* === RESUME PASSKEY LOGIC === */
-/* ================================================================= */
-/*
-This section handles the passkey prompt for downloading the resume.
-It validates the user-entered passkey and triggers the download on success.
-*/
-
-// Function to show the resume download prompt
-/* 📄 Direct Resume Download (Simplified) */
-function promptDownload() {
-    const link = document.createElement("a");
-    link.href = "resume.pdf"; // Double check: is the file named resume.pdf in your folder?
-    link.download = "Alajingi_Ganesh_Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-}
 
 /* ================================================================= */
 /* === PROJECT NOTEBOOK LOGIC === */

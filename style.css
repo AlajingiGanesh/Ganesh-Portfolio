@@ -411,102 +411,83 @@ body.dark-mode .chatbot-container {
 }
 
 
-/* ================================================================= */
-/* === RESUME PASSKEY POPUP === */
-/* ================================================================= */
-
-/* Keyframes for pop-in animation */
-@keyframes fadeInScale {
-    0% {
-        transform: scale(0.8);
-        opacity: 0;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-/* Keyframes for shake animation */
-@keyframes shake {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    20%,
-    60% {
-        transform: translateX(-10px);
-    }
-
-    40%,
-    80% {
-        transform: translateX(10px);
-    }
-}
-
-/* Main popup overlay */
-.resume-prompt {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    backdrop-filter: blur(6px);
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
-}
-
-/* The actual popup box */
-.popup-box {
-    background: white;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    text-align: center;
-    max-width: 90%;
-    animation: fadeInScale 0.3s ease;
-}
-
-/* Popup heading */
-.popup-box h3 {
-    margin-bottom: 10px;
-}
-
-/* Input field in popup */
-.popup-box input {
-    padding: 10px;
-    width: 80%;
-    margin: 10px 0;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-}
-
-/* Submit button in popup */
-.popup-box button {
-    padding: 10px 20px;
-    background: #2575fc;
-    color: white;
-    border: none;
-    border-radius: 6px;
+.resume-view-link {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #e7f2ff;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
     cursor: pointer;
 }
 
-/* Cancel button in popup */
-.popup-box button:last-child {
-    background: #999;
-    margin-left: 10px;
+.resume-view-link:hover {
+    background: #18354b;
 }
 
-/* Error message styling */
-.error-msg {
-    color: red;
-    margin-top: 12px;
+.resume-dialog {
+    width: min(900px, calc(100vw - 32px));
+    height: min(90vh, 1000px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid #2a3a52;
+    border-radius: 16px;
+    background: #101827;
+    color: #eef5ff;
+    overflow: hidden;
+}
+
+.resume-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.resume-dialog::backdrop {
+    background: rgba(3, 7, 18, 0.82);
+    backdrop-filter: blur(5px);
+}
+
+.resume-dialog-header {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+}
+
+.resume-dialog-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.resume-dialog-close {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: #25364c;
+    color: #eef5ff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.resume-dialog iframe {
+    width: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    border: 0;
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    .resume-dialog {
+        width: calc(100vw - 16px);
+        height: 92vh;
+        border-radius: 12px;
+    }
 }
 
 /* Success tick icon styling */

@@ -66,8 +66,15 @@
 <a href="#certificate">Certificates</a>
 <a href="#education">Education</a>
 <a href="#Contact">Contact Me</a>
-<a download="Alajingi_Ganesh_Resume.pdf" href="resume.pdf">Download Resume</a>
+<button class="resume-view-link" onclick="openResume()" type="button">View Resume</button>
 </nav>
+<dialog aria-labelledby="resumeDialogTitle" class="resume-dialog" id="resumeDialog">
+<div class="resume-dialog-header">
+<h2 id="resumeDialogTitle">Resume</h2>
+<button aria-label="Close resume" class="resume-dialog-close" onclick="closeResume()" type="button">×</button>
+</div>
+<iframe src="resume.pdf#toolbar=0&amp;navpanes=0" title="Alajingi Ganesh resume"></iframe>
+</dialog>
 <div aria-label="Circular mobile navigation" class="mobile-wheel" id="mobileWheel">
 <button aria-expanded="false" aria-label="Open circular navigation" class="wheel-toggle" id="wheelToggle" type="button">☰</button>
 <nav aria-label="Quick navigation" class="wheel-menu" id="wheelMenu"><a href="#home" style="--wheel-index:0">Home</a>
