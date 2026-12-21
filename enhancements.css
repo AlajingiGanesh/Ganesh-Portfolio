@@ -241,7 +241,9 @@ footer{background:linear-gradient(120deg,#15283b,#244e55 55%,#3f3567);border-top
 .internship-project-links .experience-link{margin-top:0}
 @media(max-width:900px){
   .mobile-wheel{--wheel-center-x:112px;--wheel-center-y:170px;top:18px;right:18px;left:auto;bottom:auto;z-index:1600}
-  .wheel-toggle{position:fixed;top:18px;right:18px;z-index:3;pointer-events:auto;transition:transform .42s ease,background .2s}
+  .wheel-toggle{position:fixed;top:18px;right:18px;z-index:3;pointer-events:auto;touch-action:none;cursor:grab;transition:transform .42s ease,background .2s}
+  .wheel-toggle:active{cursor:grabbing}
+  .mobile-wheel.wheel-dragging .wheel-toggle{transition:none}
   .wheel-menu{position:fixed;top:72px;right:14px;bottom:auto;left:auto;width:290px;height:290px;margin:0;transform-origin:center}
   .wheel-menu a{transform:translate(-50%,-50%) rotate(calc(var(--wheel-index) * 40deg + var(--wheel-rotation))) translateY(-108px) rotate(calc(-1 * (var(--wheel-index) * 40deg + var(--wheel-rotation))))}
   .wheel-open .wheel-toggle{transform:translate(calc(-1 * var(--wheel-center-x)),var(--wheel-center-y))}

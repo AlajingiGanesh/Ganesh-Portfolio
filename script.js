@@ -261,7 +261,83 @@ function closeMobileWheel(animate) {
 window.closeMobileWheel = closeMobileWheel;
 
 if (mobileWheel && wheelToggle && wheelMenu) {
-  wheelToggle.addEventListener("click", () => {
+  let wheelButtonDragging = false;
+  let wheelButtonMoved = false;
+  let suppressWheelClick = false;
+  let activeWheelButtonPointer = null;
+  let wheelButtonStartX = 0;
+  let wheelButtonStartY = 0;
+  let wheelButtonLeft = 0;
+  let wheelButtonTop = 0;
+  const positionWheelAt = (left, top) => {
+    const buttonCenterX = left + wheelToggle.offsetWidth / 2;
+    const buttonCenterY = top + wheelToggle.offsetHeight / 2;
+    const menuHalfWidth = wheelMenu.offsetWidth / 2;
+    const menuHalfHeight = wheelMenu.offsetHeight / 2;
+    const wheelCenterX = window.innerWidth < menuHalfWidth * 2
+      ? window.innerWidth / 2
+      : Math.max(menuHalfWidth, Math.min(window.innerWidth - menuHalfWidth, buttonCenterX));
+    const wheelCenterY = window.innerHeight < menuHalfHeight * 2
+      ? window.innerHeight / 2
+      : Math.max(menuHalfHeight, Math.min(window.innerHeight - menuHalfHeight, buttonCenterY));
+    mobileWheel.style.setProperty("--wheel-center-x", `${buttonCenterX - wheelCenterX}px`);
+    mobileWheel.style.setProperty("--wheel-center-y", `${wheelCenterY - buttonCenterY}px`);
+    wheelToggle.style.left = `${left}px`;
+    wheelToggle.style.top = `${top}px`;
+    wheelToggle.style.right = "auto";
+    wheelMenu.style.left = `${wheelCenterX - menuHalfWidth}px`;
+    wheelMenu.style.top = `${wheelCenterY - menuHalfHeight}px`;
+    wheelMenu.style.right = "auto";
+  };
+
+  wheelToggle.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    suppressWheelClick = false;
+    const rect = wheelToggle.getBoundingClientRect();
+    wheelButtonLeft = rect.left;
+    wheelButtonTop = rect.top;
+    wheelButtonStartX = event.clientX;
+    wheelButtonStartY = event.clientY;
+    wheelButtonMoved = false;
+    wheelButtonDragging = true;
+    activeWheelButtonPointer = event.pointerId;
+    mobileWheel.classList.add("wheel-dragging");
+    wheelToggle.setPointerCapture(event.pointerId);
+  });
+  document.addEventListener("pointermove", (event) => {
+    if (!wheelButtonDragging || event.pointerId !== activeWheelButtonPointer) return;
+    const deltaX = event.clientX - wheelButtonStartX;
+    const deltaY = event.clientY - wheelButtonStartY;
+    if (!wheelButtonMoved && Math.hypot(deltaX, deltaY) < 8) return;
+    wheelButtonMoved = true;
+    const rect = wheelToggle.getBoundingClientRect();
+    const left = Math.max(0, Math.min(window.innerWidth - rect.width, wheelButtonLeft + deltaX));
+    const top = Math.max(0, Math.min(window.innerHeight - rect.height, wheelButtonTop + deltaY));
+    positionWheelAt(left, top);
+  });
+  document.addEventListener("pointerup", (event) => {
+    if (!wheelButtonDragging || event.pointerId !== activeWheelButtonPointer) return;
+    wheelButtonDragging = false;
+    activeWheelButtonPointer = null;
+    mobileWheel.classList.remove("wheel-dragging");
+    if (wheelButtonMoved) {
+      suppressWheelClick = true;
+    }
+  });
+  document.addEventListener("pointercancel", (event) => {
+    if (event.pointerId !== activeWheelButtonPointer) return;
+    wheelButtonDragging = false;
+    wheelButtonMoved = false;
+    activeWheelButtonPointer = null;
+    mobileWheel.classList.remove("wheel-dragging");
+  });
+
+  wheelToggle.addEventListener("click", (event) => {
+    if (suppressWheelClick) {
+      suppressWheelClick = false;
+      event.preventDefault();
+      return;
+    }
     if (mobileWheel.classList.contains("wheel-open")) {
       closeMobileWheel(true);
       return;
