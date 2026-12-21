@@ -582,6 +582,12 @@ function closeImagePopup(event) {
 
 
 // Leadership and sports photo gallery. Images can be replaced or added later.
+function getPdfPreviewUrl(src) {
+    const url = new URL(src, window.location.href);
+    url.hash = "toolbar=0&navpanes=0";
+    return url.href;
+}
+
 function openAchievementGallery(title, imagePaths) {
     const modal = document.getElementById("achievementModal");
     const gallery = document.getElementById("achievementGallery");
@@ -590,7 +596,7 @@ function openAchievementGallery(title, imagePaths) {
     imagePaths.forEach((src) => {
         if (/\.pdf$/i.test(src)) {
             const frame = document.createElement("iframe");
-            frame.src = src;
+            frame.src = getPdfPreviewUrl(src);
             frame.title = title + " PDF";
             frame.className = "achievement-gallery-file";
             frame.loading = "lazy";
@@ -628,25 +634,25 @@ This section handles the logic for viewing PDF certificates in a popup.
 
     // Function to open a certificate image in a popup
     function openCertificate(fileSrc) {
-            const image = document.getElementById("certificate-file");
-            if (/\.pdf$/i.test(fileSrc)) {
-                image.style.display = "none";
-                image.removeAttribute("src");
-                let pdf = document.getElementById("certificate-pdf");
-                if (!pdf) {
-                    pdf = document.createElement("iframe");
-                    pdf.id = "certificate-pdf";
-                    pdf.title = "Certificate PDF";
-                    document.querySelector(".certificate-popup-content").appendChild(pdf);
-                }
-                pdf.style.display = "block";
-                pdf.src = fileSrc;
-            } else {
-                const pdf = document.getElementById("certificate-pdf");
-                if (pdf) pdf.remove();
-                image.style.display = "block";
-                image.src = fileSrc;
+        const image = document.getElementById("certificate-file");
+        if (/\.pdf$/i.test(fileSrc)) {
+            image.style.display = "none";
+            image.removeAttribute("src");
+            let pdf = document.getElementById("certificate-pdf");
+            if (!pdf) {
+                pdf = document.createElement("iframe");
+                pdf.id = "certificate-pdf";
+                pdf.title = "Certificate PDF";
+                document.querySelector(".certificate-popup-content").appendChild(pdf);
             }
+            pdf.style.display = "block";
+            pdf.src = getPdfPreviewUrl(fileSrc);
+        } else {
+            const pdf = document.getElementById("certificate-pdf");
+            if (pdf) pdf.remove();
+            image.style.display = "block";
+            image.src = fileSrc;
+        }
         document.getElementById("certificate-popup").style.display = "flex";
     }
 
