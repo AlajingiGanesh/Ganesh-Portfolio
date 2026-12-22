@@ -12,6 +12,67 @@ document.addEventListener("DOMContentLoaded", function () {
     const rightCurtain = document.getElementById("curtain-right");
     const skillToggles = document.querySelectorAll(".skill-toggle");
     const introName = document.querySelector(".intro-name");
+    const hero = document.querySelector(".navbar-video-container");
+    const heroVideos = hero ? [...hero.querySelectorAll(".video-bg")] : [];
+    const soundToggle = hero?.querySelector(".hero-sound-toggle");
+
+    if (hero && heroVideos.length === 2 && soundToggle) {
+        let activeVideoIndex = 0;
+        let soundEnabled = false;
+
+        const playActiveVideo = () => {
+            const activeVideo = heroVideos[activeVideoIndex];
+            activeVideo.muted = !soundEnabled;
+            activeVideo.play().catch((error) => {
+                console.error("Unable to play the hero video.", error);
+            });
+        };
+
+        window.muteNavbarVideos = () => {
+            soundEnabled = false;
+            hero.classList.remove("sound-enabled");
+            heroVideos.forEach((video) => {
+                video.muted = true;
+            });
+            soundToggle.setAttribute("aria-pressed", "false");
+            soundToggle.setAttribute("aria-label", "Enable video sound");
+            soundToggle.textContent = "Enable sound";
+        };
+
+        heroVideos.forEach((video, index) => {
+            video.muted = true;
+            video.addEventListener("error", () => {
+                console.error(`Unable to load hero video ${index + 1}.`, video.error);
+            });
+            video.addEventListener("ended", () => {
+                if (index !== activeVideoIndex) return;
+                video.classList.remove("is-active");
+                activeVideoIndex = (activeVideoIndex + 1) % heroVideos.length;
+                const nextVideo = heroVideos[activeVideoIndex];
+                nextVideo.currentTime = 0;
+                nextVideo.classList.add("is-active");
+                playActiveVideo();
+            });
+        });
+
+        soundToggle.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            hero.classList.toggle("sound-enabled", soundEnabled);
+            heroVideos.forEach((video) => {
+                video.muted = !soundEnabled;
+            });
+            soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+            soundToggle.setAttribute("aria-label", soundEnabled ? "Mute video sound" : "Enable video sound");
+            soundToggle.textContent = soundEnabled ? "Mute sound" : "Enable sound";
+            playActiveVideo();
+        });
+
+        if (document.body.classList.contains("portfolio-ready")) {
+            playActiveVideo();
+        } else {
+            document.addEventListener("portfolio:ready", playActiveVideo, { once: true });
+        }
+    }
 
     if (introName) {
         const words = introName.textContent.trim().split(/\s+/);
@@ -128,7 +189,7 @@ function loadResume() {
   const askBtn = document.getElementById("askBtn");
   if (question) question.disabled = false;
   if (askBtn) askBtn.disabled = false;
-  appendMessage("Bot", "Hi! I’m Cherry 🍒 — Ganesh’s portfolio assistant. Cherry is Ganesh’s nickname. Ask me about his projects, skills, internships, achievements or profile links.");
+  appendMessage("Bot", "Hi! I’m Cherry 🤖 — Ganesh’s portfolio assistant. Cherry is Ganesh’s nickname. Ask me about his projects, skills, internships, achievements or profile links.");
   showDefaultOptions();
 }
 
@@ -216,44 +277,69 @@ function detailProject(name) {
 // ===== Your existing functions remain unchanged below =====
 
 // Open/close
-let chatOpenTimer = 0;
-let chatCloseTimer = 0;
+let chatbotState = "closed";
+
+function playChatbotTransition(direction) {
+  const box = document.getElementById("chatbox");
+  const interfacePanel = document.getElementById("chatInterface");
+  const video = document.getElementById("chatTransitionVideo");
+  if (!box || !interfacePanel || !video) {
+    console.error("Unable to find the chatbot transition elements.");
+    chatbotState = direction === "opening" ? "open" : "closed";
+    return;
+  }
+
+  const isOpening = direction === "opening";
+  let finished = false;
+  const finishTransition = () => {
+    if (finished) return;
+    finished = true;
+    video.removeEventListener("ended", finishTransition);
+    video.removeEventListener("error", handleVideoError);
+    video.pause();
+    box.classList.remove("chatbox-transitioning");
+    interfacePanel.setAttribute("aria-hidden", String(!isOpening));
+    box.setAttribute("aria-hidden", String(!isOpening));
+    if (isOpening) {
+      chatbotState = "open";
+      document.getElementById("question")?.focus();
+    } else {
+      box.classList.remove("chatbox-open");
+      box.style.display = "none";
+      chatbotState = "closed";
+    }
+  };
+  const handleVideoError = () => {
+    console.error(`Unable to play the chatbot ${direction} video.`, video.error);
+    finishTransition();
+  };
+
+  box.style.display = "flex";
+  box.setAttribute("aria-hidden", "true");
+  interfacePanel.setAttribute("aria-hidden", "true");
+  box.classList.add("chatbox-open", "chatbox-transitioning");
+  video.addEventListener("ended", finishTransition);
+  video.addEventListener("error", handleVideoError);
+  video.src = isOpening ? "intro_cherry.mp4" : "exit_cherry.mp4";
+  video.load();
+  video.play().catch((error) => {
+    console.error(`Unable to start the chatbot ${direction} video.`, error);
+    finishTransition();
+  });
+}
 
 function openChatbot() {
-  const box = document.getElementById("chatbox");
-  const smoke = document.getElementById("chatSmoke");
-  if (!box || !smoke || box.classList.contains("chatbox-open") || chatOpenTimer) return;
-  window.clearTimeout(chatCloseTimer);
-  box.classList.remove("chatbox-open");
-  box.style.display = "none";
-  smoke.classList.remove("smoke-closing");
-  smoke.classList.add("is-visible", "smoke-opening");
-  chatOpenTimer = window.setTimeout(() => {
-    smoke.classList.remove("is-visible", "smoke-opening");
-    box.style.display = "flex";
-    requestAnimationFrame(() => box.classList.add("chatbox-open"));
-    chatOpenTimer = 0;
-  }, 3000);
+  if (chatbotState !== "closed") return;
+  window.muteNavbarVideos?.();
+  chatbotState = "opening";
+  playChatbotTransition("opening");
 }
+
 function closeChatbot() {
-  const box = document.getElementById("chatbox");
-  const smoke = document.getElementById("chatSmoke");
-  if (!box || !smoke) return;
-  if (chatOpenTimer) {
-    window.clearTimeout(chatOpenTimer);
-    chatOpenTimer = 0;
-  }
-  if (box.style.display !== "flex" && !smoke.classList.contains("is-visible")) return;
+  if (chatbotState !== "open") return;
   appendMessage("Bot", "Thank you for your time!");
-  box.classList.remove("chatbox-open");
-  smoke.classList.remove("smoke-opening");
-  smoke.classList.add("is-visible", "smoke-closing");
-  window.clearTimeout(chatCloseTimer);
-  chatCloseTimer = window.setTimeout(() => {
-    box.style.display = "none";
-    smoke.classList.remove("is-visible", "smoke-closing");
-    chatCloseTimer = 0;
-  }, 1200);
+  chatbotState = "closing";
+  playChatbotTransition("closing");
 }
 
 // TTS
