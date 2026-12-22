@@ -11,12 +11,38 @@ document.addEventListener("DOMContentLoaded", function () {
     const leftCurtain = document.getElementById("curtain-left");
     const rightCurtain = document.getElementById("curtain-right");
     const skillToggles = document.querySelectorAll(".skill-toggle");
+    const introName = document.querySelector(".intro-name");
+
+    if (introName) {
+        const words = introName.textContent.trim().split(/\s+/);
+        introName.replaceChildren();
+        let glyphIndex = 0;
+        words.forEach((word, wordIndex) => {
+            if (wordIndex > 0) introName.append(document.createTextNode(" "));
+            for (const character of word) {
+                const glyph = document.createElement("span");
+                glyph.className = "intro-glyph";
+                glyph.dataset.glyph = character;
+                glyph.textContent = character;
+                glyph.style.setProperty("--glyph-index", glyphIndex++);
+                introName.appendChild(glyph);
+            }
+        });
+    }
 
     skillToggles.forEach((toggle) => {
         toggle.addEventListener("click", () => {
             const expanded = toggle.getAttribute("aria-expanded") === "true";
             const skillList = document.getElementById(toggle.getAttribute("aria-controls"));
             if (!skillList) return;
+            if (!expanded) {
+                skillToggles.forEach((otherToggle) => {
+                    if (otherToggle === toggle) return;
+                    otherToggle.setAttribute("aria-expanded", "false");
+                    const otherList = document.getElementById(otherToggle.getAttribute("aria-controls"));
+                    if (otherList) otherList.hidden = true;
+                });
+            }
             toggle.setAttribute("aria-expanded", String(!expanded));
             skillList.hidden = expanded;
         });
@@ -671,9 +697,19 @@ function closeImagePopup(event) {
 // Leadership and sports photo gallery. Images can be replaced or added later.
 function getPdfPreviewUrl(src) {
     const url = new URL(src, window.location.href);
-    url.hash = "toolbar=0&navpanes=0";
+    url.hash = "toolbar=0&navpanes=0&view=FitH";
     return url.href;
 }
+
+const certificatePageRatios = {
+    "certificates/codsoft-certificate.pdf": 576 / 405,
+    "certificates/aws-certificate.pdf": 792 / 612,
+    "certificates/tcs-dataplus.pdf": 859 / 612,
+    "certificates/ey-certificate.pdf": 842 / 595,
+    "certificates/deloitte-certificate.pdf": 842 / 595,
+    "achievements/Google_fun_Certificate.pdf": 720 / 405,
+    "achievements/Sprintathon.pdf": 577 / 792
+};
 
 function openAchievementGallery(title, imagePaths) {
     const modal = document.getElementById("achievementModal");
@@ -723,9 +759,12 @@ This section handles the logic for viewing PDF certificates in a popup.
     function openCertificate(fileSrc) {
         const image = document.getElementById("certificate-file");
         const openFileLink = document.querySelector(".certificate-open-file");
+        const content = document.querySelector(".certificate-popup-content");
         if (/\.pdf$/i.test(fileSrc)) {
             image.style.display = "none";
             image.removeAttribute("src");
+            content.classList.add("is-pdf");
+            content.style.setProperty("--pdf-page-ratio", certificatePageRatios[fileSrc] || 1.414);
             openFileLink.href = fileSrc;
             openFileLink.style.display = "inline-flex";
             let pdf = document.getElementById("certificate-pdf");
@@ -738,6 +777,8 @@ This section handles the logic for viewing PDF certificates in a popup.
             pdf.style.display = "block";
             pdf.src = getPdfPreviewUrl(fileSrc);
         } else {
+            content.classList.remove("is-pdf");
+            content.style.removeProperty("--pdf-page-ratio");
             openFileLink.removeAttribute("href");
             openFileLink.style.display = "none";
             const pdf = document.getElementById("certificate-pdf");
@@ -754,6 +795,8 @@ This section handles the logic for viewing PDF certificates in a popup.
     // Function to close the certificate popup
     function closeCertificatePopup() {
         const popup = document.getElementById("certificate-popup");
+        document.querySelector(".certificate-popup-content").classList.remove("is-pdf");
+        document.querySelector(".certificate-popup-content").style.removeProperty("--pdf-page-ratio");
         popup.style.display = "none";
         document.getElementById("certificate-file").removeAttribute("src");
         const openFileLink = document.querySelector(".certificate-open-file");

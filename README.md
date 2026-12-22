@@ -3,10 +3,10 @@
 A responsive personal portfolio hosted with GitHub Pages. Built with HTML, CSS and vanilla JavaScript; no React build step or paid hosting is required.
 
 ## Updated features
-- 6.5-second star-sparkle name-writing introduction (shortened for reduced-motion preferences) with soft edge lighting and a refreshed, responsive dark-only design.
+- 6.5-second aurora intro with a glowing, glitch-ignition name effect (shortened for reduced-motion preferences) and a responsive dark design.
 - Desktop navigation and a circular mobile/tablet menu that supports swipe-to-section navigation.
 - About, skills, projects, internships, leadership, education, certificates and contact sections.
-- Skill groups start collapsed and expand on click; resume and certificate PDF viewers include a phone-friendly direct-open fallback.
+- Skill groups start collapsed and expand one at a time; resume and certificate PDF viewers include a phone-friendly direct-open fallback.
 - Cherry portfolio assistant with profile, project, internship and social-link answers, plus a localized 3-second smoke entrance and thank-you close.
 - Leadership, campus and sports achievements combined in one ordered section.
 - Education cards that open a notebook with a short introduction and one memory photo per page.
@@ -28,3 +28,4 @@ The form opens WhatsApp with a pre-filled message to +91 73307 67553. The separa
 
 ## Deployment
 Commit and push the portfolio files to the existing GitHub Pages repository. No React, npm install, or paid hosting is required.
+PDFs linked from the static site must be regular Git files rather than Git LFS pointers so GitHub Pages can serve the document bytes.
