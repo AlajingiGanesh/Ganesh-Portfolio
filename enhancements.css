@@ -308,3 +308,15 @@ footer{background:linear-gradient(120deg,#15283b,#244e55 55%,#3f3567);border-top
 .profile-pic:hover img{transform:scale(1.03)}
 @media(prefers-reduced-motion:reduce){.about-content::before,.profile-pic::before,.skill-category::before,.projects-container>div:not(.project-extra-card)::before,.project-extra-card::before,.experience-card::after,.achievement-card::before,.edu-card::before,.certificate-card::before,.contact-card::before,.contact-form::before,.cricket-challenge::before{animation:none}}
 
+section.scroll-reveal{opacity:0;transform:translateY(38px) scale(.985);transition:opacity .7s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+section.scroll-reveal.is-revealed{opacity:1;transform:translateY(0) scale(1)}
+section#Contact.scroll-reveal{transform:perspective(1100px) rotateX(7deg) translateY(42px) scale(.96);transform-origin:50% 100%;filter:blur(8px);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.8,.2,1),filter .75s ease}
+section#Contact.scroll-reveal.is-revealed{transform:perspective(1100px) rotateX(0) translateY(0) scale(1);filter:blur(0)}
+section#Contact.scroll-reveal.is-revealed .contact-card{animation:contactCardOpen .65s cubic-bezier(.2,.8,.2,1) backwards}
+section#Contact.scroll-reveal.is-revealed .contact-info-container .contact-card:nth-child(2){animation-delay:.1s}
+section#Contact.scroll-reveal.is-revealed .contact-info-container .contact-card:nth-child(3){animation-delay:.2s}
+section#Contact.scroll-reveal.is-revealed .contact-form{animation:contactFormOpen .75s .2s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes contactCardOpen{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes contactFormOpen{from{opacity:0;transform:translateY(18px) perspective(800px) rotateX(-4deg)}to{opacity:1;transform:translateY(0) perspective(800px) rotateX(0)}}
+@media(prefers-reduced-motion:reduce){section.scroll-reveal,section#Contact.scroll-reveal{opacity:1;transform:none;filter:none;transition:none}section#Contact.scroll-reveal.is-revealed .contact-card,section#Contact.scroll-reveal.is-revealed .contact-form{animation:none}}
+

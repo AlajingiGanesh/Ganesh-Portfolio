@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("main-content").style.display = "block";
             document.getElementById("chatbot-wrapper").style.display = "block";
             document.body.classList.add("portfolio-ready");
+            document.dispatchEvent(new Event("portfolio:ready"));
             document.body.style.overflow = "auto";
             if (typeof createFlowers === "function") createFlowers();
         }, 500);
