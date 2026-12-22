@@ -18,17 +18,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="style.css?v=20261220" rel="stylesheet"/>
-<link href="enhancements.css?v=20261220" rel="stylesheet"/>
+<link href="style.css?v=20261222" rel="stylesheet"/>
+<link href="enhancements.css?v=20261222" rel="stylesheet"/>
 </head>
 <body class="dark-mode">
 <div id="curtain-left"></div>
 <div id="curtain-right"></div>
 <div aria-hidden="true" id="intro-edge-light"></div>
 <div aria-label="Welcome to my portfolio" id="unlock-container">
+<div aria-hidden="true" class="intro-stars"><span>✦</span><span>✧</span><span>✦</span><span>·</span><span>✧</span><span>✦</span><span>·</span><span>✧</span><span>✦</span><span>·</span><span>✧</span><span>✦</span></div>
 <div class="loader-content intro-content">
 <p class="intro-kicker">WELCOME TO MY DIGITAL SPACE</p>
-<h1 class="intro-name">Alajingi <span>Ganesh</span></h1>
+<h1 aria-label="Alajingi Ganesh" class="intro-name">Alajingi <span>Ganesh</span></h1>
 <p class="intro-caption">Developer · Creator · Lifelong Learner</p>
 <div aria-hidden="true" class="intro-loader"><span></span></div>
 </div>
@@ -71,6 +72,7 @@
 <dialog aria-labelledby="resumeDialogTitle" class="resume-dialog" id="resumeDialog">
 <div class="resume-dialog-header">
 <h2 id="resumeDialogTitle">Resume</h2>
+<a class="resume-open-file" href="resume.pdf" rel="noopener" target="_blank">Open PDF separately</a>
 <button aria-label="Close resume" class="resume-dialog-close" onclick="closeResume()" type="button">×</button>
 </div>
 <iframe src="resume.pdf#toolbar=0&amp;navpanes=0" title="Alajingi Ganesh resume"></iframe>
@@ -110,44 +112,44 @@
 </div>
 <div class="skills-categories">
 <article class="skill-category">
-<h2><span class="skill-category-number">01</span>Programming Languages</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-programming" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">01</span>Programming Languages</button></h2>
+<ul class="skill-list" hidden id="skills-programming">
 <li class="skill-chip core">Python</li><li class="skill-chip core">SQL</li><li class="skill-chip">C</li><li class="skill-chip">C++ (Basics)</li><li class="skill-chip">JavaScript (Basics)</li>
 </ul>
 </article>
 <article class="skill-category">
-<h2><span class="skill-category-number">02</span>Software &amp; Web Development</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-web" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">02</span>Software &amp; Web Development</button></h2>
+<ul class="skill-list" hidden id="skills-web">
 <li class="skill-chip core">FastAPI</li><li class="skill-chip core">REST API Development</li><li class="skill-chip core">HTML</li><li class="skill-chip core">CSS</li><li class="skill-chip">Responsive Web Design</li><li class="skill-chip">API Integration</li><li class="skill-chip">JSON</li><li class="skill-chip">JWT Authentication</li>
 </ul>
 </article>
 <article class="skill-category">
-<h2><span class="skill-category-number">03</span>Database Management</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-databases" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">03</span>Database Management</button></h2>
+<ul class="skill-list" hidden id="skills-databases">
 <li class="skill-chip core">MySQL</li><li class="skill-chip core">MongoDB</li><li class="skill-chip">JSON-based Data Storage</li>
 </ul>
 </article>
 <article class="skill-category">
-<h2><span class="skill-category-number">04</span>AI &amp; Machine Learning</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-ai" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">04</span>AI &amp; Machine Learning</button></h2>
+<ul class="skill-list" hidden id="skills-ai">
 <li class="skill-chip ai-data">Machine Learning</li><li class="skill-chip ai-data">Deep Learning</li><li class="skill-chip ai-data">Generative AI</li><li class="skill-chip ai-data">Large Language Models (LLMs)</li><li class="skill-chip ai-data">Prompt Engineering</li><li class="skill-chip">Natural Language Processing (NLP)</li><li class="skill-chip">Computer Vision</li><li class="skill-chip ai-data">PyTorch</li><li class="skill-chip ai-data">OpenCV</li><li class="skill-chip">Scikit-learn</li>
 </ul>
 </article>
 <article class="skill-category">
-<h2><span class="skill-category-number">05</span>Data Analytics</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-analytics" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">05</span>Data Analytics</button></h2>
+<ul class="skill-list" hidden id="skills-analytics">
 <li class="skill-chip ai-data">Data Analysis</li><li class="skill-chip ai-data">Pandas</li><li class="skill-chip ai-data">NumPy</li><li class="skill-chip">Data Visualization</li><li class="skill-chip ai-data">Tableau</li><li class="skill-chip">Data Preprocessing</li><li class="skill-chip">Exploratory Data Analysis (EDA)</li>
 </ul>
 </article>
 <article class="skill-category">
-<h2><span class="skill-category-number">06</span>Developer Tools</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-tools" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">06</span>Developer Tools</button></h2>
+<ul class="skill-list" hidden id="skills-tools">
 <li class="skill-chip core">Git</li><li class="skill-chip core">GitHub</li><li class="skill-chip">VS Code</li><li class="skill-chip">Postman</li><li class="skill-chip">Jupyter Notebook</li><li class="skill-chip">Streamlit</li><li class="skill-chip">Linux (Basics)</li>
 </ul>
 </article>
 <article class="skill-category">
-<h2><span class="skill-category-number">07</span>Professional Skills</h2>
-<ul class="skill-list">
+<h2><button aria-controls="skills-professional" aria-expanded="false" class="skill-toggle" type="button"><span class="skill-category-number">07</span>Professional Skills</button></h2>
+<ul class="skill-list" hidden id="skills-professional">
 <li class="skill-chip">Problem-Solving</li><li class="skill-chip">Analytical Thinking</li><li class="skill-chip">Communication</li><li class="skill-chip">Teamwork</li><li class="skill-chip">Adaptability</li><li class="skill-chip">Leadership</li>
 </ul>
 </article>
@@ -1083,7 +1085,8 @@
 </div>
 <div class="certificate-popup" id="certificate-popup">
 <div class="certificate-popup-content">
-<span class="close-popup" onclick="closeCertificatePopup()">×</span>
+<a class="certificate-open-file" href="#" rel="noopener" target="_blank">Open PDF separately</a>
+<button aria-label="Close certificate" class="close-popup" onclick="closeCertificatePopup()" type="button">×</button>
 <img alt="Certificate" id="certificate-file" style="display:none"/>
 </div>
 </div>
@@ -1145,6 +1148,6 @@
 <p>© 2026 <strong>Alajingi Ganesh</strong> — Built with curiosity and code.</p>
 
 </footer>
-<script src="script.js?v=20261220"></script>
+<script src="script.js?v=20261222"></script>
 <script defer="True" src="enhancements.js?v=20261220"></script></body>
 </html>

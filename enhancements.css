@@ -56,8 +56,8 @@ img{max-width:100%;height:auto}video{max-width:100%}
 .wheel-menu a{transform:translate(-50%,-50%) rotate(calc(var(--wheel-index) * 40deg + var(--wheel-rotation))) translateY(-112px) rotate(calc(-1 * (var(--wheel-index) * 40deg + var(--wheel-rotation))))}
 
 /* ===== APPROVED PORTFOLIO POLISH: EDGE LIGHT, ACTIVITIES, SPORTS ===== */
-#intro-edge-light{position:fixed;inset:7px;z-index:26;pointer-events:none;border-radius:22px;opacity:1;animation:introEdgeFade 3s ease forwards}
-#intro-edge-light::before{content:"";position:absolute;inset:0;padding:3px;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0 64%,#00eaff 73%,#b64cff 80%,#ff4fc8 86%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 8px #00dfff) drop-shadow(0 0 16px #a855f7);animation:introEdgeSpin 1s linear 3}
+#intro-edge-light{position:fixed;inset:7px;z-index:26;pointer-events:none;border-radius:22px;opacity:1;animation:introEdgeFade 6.5s ease forwards}
+#intro-edge-light::before{content:"";position:absolute;inset:0;padding:3px;border-radius:inherit;background:conic-gradient(from 0deg,transparent 0 64%,#00eaff 73%,#b64cff 80%,#ff4fc8 86%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 8px #00dfff) drop-shadow(0 0 16px #a855f7);animation:introEdgeSpin .93s linear 7}
 @keyframes introEdgeSpin{to{transform:rotate(360deg)}}
 @keyframes introEdgeFade{0%,78%{opacity:1}100%{opacity:0;visibility:hidden}}
 @media(min-width:1025px){#intro-edge-light{inset:10px}}
@@ -278,8 +278,13 @@ footer{background:linear-gradient(120deg,#15283b,#244e55 55%,#3f3567);border-top
 .skill-category{min-width:0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#111d30,#101827);box-shadow:var(--shadow);transition:transform .22s,border-color .22s,box-shadow .22s}
 .skill-category:hover{transform:translateY(-4px);border-color:#38d9ff88;box-shadow:0 16px 38px #0005,0 0 22px #38d9ff15}
 .skill-category h2{display:flex;align-items:center;gap:11px;margin:0 0 17px;padding-bottom:13px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1.04rem;line-height:1.4}
+.skill-toggle{width:100%;display:flex;align-items:center;gap:11px;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.skill-toggle:after{content:"+";display:grid;place-items:center;flex:none;width:26px;height:26px;margin-left:auto;border:1px solid #38d9ff55;border-radius:50%;color:#8ff7ff;font-size:1rem;transition:transform .2s,background .2s}
+.skill-toggle[aria-expanded="true"]:after{content:"−";background:#38d9ff20;transform:rotate(180deg)}
+.skill-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:5px}
 .skill-category-number{flex:none;color:#38d9ff;font-size:.74rem;font-weight:900;letter-spacing:.08em}
 .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.skill-list[hidden]{display:none}
 .skill-chip{display:inline-flex;align-items:center;min-height:34px;padding:6px 11px;border:1px solid #ffffff1a;border-radius:999px;background:#1a2639;color:#dce7f7;font-size:.78rem;font-weight:600;line-height:1.35;transition:transform .18s,border-color .18s,background .18s,color .18s}
 .skill-chip:hover{transform:translateY(-2px);border-color:#ffffff55;background:#24344b;color:#fff}
 .skill-chip.core{border-color:#38d9ff65;background:#123346;color:#a8efff}

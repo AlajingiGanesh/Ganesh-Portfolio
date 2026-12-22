@@ -10,8 +10,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const loader = document.getElementById("unlock-container");
     const leftCurtain = document.getElementById("curtain-left");
     const rightCurtain = document.getElementById("curtain-right");
+    const skillToggles = document.querySelectorAll(".skill-toggle");
 
-    // Keep the welcome screen visible for exactly three seconds.
+    skillToggles.forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+            const expanded = toggle.getAttribute("aria-expanded") === "true";
+            const skillList = document.getElementById(toggle.getAttribute("aria-controls"));
+            if (!skillList) return;
+            toggle.setAttribute("aria-expanded", String(!expanded));
+            skillList.hidden = expanded;
+        });
+    });
+
+    const introDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 700 : 6500;
     window.setTimeout(() => {
         leftCurtain?.classList.add("curtain-open-left");
         rightCurtain?.classList.add("curtain-open-right");
@@ -25,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
             document.body.style.overflow = "auto";
             if (typeof createFlowers === "function") createFlowers();
         }, 500);
-    }, 2500);
+    }, introDuration);
 });
 
 function openResume() {
@@ -711,9 +722,12 @@ This section handles the logic for viewing PDF certificates in a popup.
     // Function to open a certificate image in a popup
     function openCertificate(fileSrc) {
         const image = document.getElementById("certificate-file");
+        const openFileLink = document.querySelector(".certificate-open-file");
         if (/\.pdf$/i.test(fileSrc)) {
             image.style.display = "none";
             image.removeAttribute("src");
+            openFileLink.href = fileSrc;
+            openFileLink.style.display = "inline-flex";
             let pdf = document.getElementById("certificate-pdf");
             if (!pdf) {
                 pdf = document.createElement("iframe");
@@ -724,21 +738,40 @@ This section handles the logic for viewing PDF certificates in a popup.
             pdf.style.display = "block";
             pdf.src = getPdfPreviewUrl(fileSrc);
         } else {
+            openFileLink.removeAttribute("href");
+            openFileLink.style.display = "none";
             const pdf = document.getElementById("certificate-pdf");
             if (pdf) pdf.remove();
             image.style.display = "block";
             image.src = fileSrc;
         }
-        document.getElementById("certificate-popup").style.display = "flex";
+        const popup = document.getElementById("certificate-popup");
+        popup.dataset.previousOverflow = document.body.style.overflow;
+        popup.style.display = "flex";
+        document.body.style.overflow = "hidden";
     }
 
     // Function to close the certificate popup
     function closeCertificatePopup() {
-        document.getElementById("certificate-popup").style.display = "none";
+        const popup = document.getElementById("certificate-popup");
+        popup.style.display = "none";
         document.getElementById("certificate-file").removeAttribute("src");
+        const openFileLink = document.querySelector(".certificate-open-file");
+        openFileLink.removeAttribute("href");
+        openFileLink.style.display = "none";
         const pdf = document.getElementById("certificate-pdf");
         if (pdf) pdf.remove();
+        document.body.style.overflow = popup.dataset.previousOverflow || "";
     }
+
+    document.getElementById("certificate-popup").addEventListener("click", (event) => {
+        if (event.target.id === "certificate-popup") closeCertificatePopup();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && document.getElementById("certificate-popup").style.display === "flex") {
+            closeCertificatePopup();
+        }
+    });
 
 
 /* ================================================================= */
