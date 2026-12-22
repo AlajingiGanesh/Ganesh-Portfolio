@@ -234,7 +234,7 @@ footer{background:linear-gradient(120deg,#15283b,#244e55 55%,#3f3567);border-top
 
 .welcome-text-container{box-sizing:border-box;width:min(100%,1000px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
 .welcome-text-container h1{margin:0;color:#fff;text-shadow:0 3px 20px #000b;transition:transform .25s ease,color .25s ease,text-shadow .25s ease}
-.hero-tagline{align-self:flex-end;margin:0 8px 0 0;color:#d9e8ff;font-size:clamp(.92rem,2vw,1.22rem);font-weight:600;letter-spacing:.035em;text-align:right;text-shadow:0 2px 14px #0009;transition:transform .25s ease,color .25s ease,text-shadow .25s ease}
+.hero-tagline{align-self:center;width:100%;margin:0;color:#d9e8ff;font-size:clamp(.92rem,2vw,1.22rem);font-weight:600;letter-spacing:.035em;text-align:center;text-shadow:0 2px 14px #0009;transition:transform .25s ease,color .25s ease,text-shadow .25s ease}
 .welcome-text-container h1:hover{transform:translateY(-4px) scale(1.025);color:#b9f4ff;text-shadow:0 0 24px #38d9ff99,0 3px 20px #000b}
 .hero-tagline:hover{transform:translateY(-3px);color:#fff;text-shadow:0 0 18px #38d9ff99,0 2px 14px #0009}
 .internship-project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
