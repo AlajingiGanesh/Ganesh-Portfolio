@@ -106,6 +106,8 @@ Repository: [Ganesh-Portfolio](https://github.com/AlajingiGanesh/Ganesh-Portfoli
 
 Live Website: [Visit Portfolio](https://alajingiganesh.github.io/Ganesh-Portfolio/)
 
+Media files served by GitHub Pages, including the portfolio's MP4 videos, must be committed as regular Git files rather than Git LFS pointers.
+
 ## 📬 Connect With Me
 
 - **GitHub:** [AlajingiGanesh](https://github.com/AlajingiGanesh)
